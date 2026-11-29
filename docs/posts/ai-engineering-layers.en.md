@@ -9,13 +9,13 @@ description: "While testing LTX video, I heard the story of five layers: prompt,
 
 # From Prompt to Graph: Holding the Five Layers of AI Engineering Up to My Workbench
 
-It started with a comment under a YouTube video comparing LTX and MiniMax. LTX has an extension (MSR) that takes several reference images, the commenter said, and if you swap the light distilled model for the dev model with the right settings, you get something close to MiniMax. My GPU happened to be free, so I tried it.
+It started with a comment under a YouTube video comparing LTX and MiniMax. A community-built extension (MSR) lets LTX take several reference images, the commenter said, and if you swap the light distilled model for the dev model with the right settings, you get something close to MiniMax. My GPU happened to be free, so I tried it.
 
-I gave it two references: a golfer in a white cap, and a photo of the wrist sensor I built. The golfer's face and clothes held up the whole way. The sensor's hand case did not. It kept turning into a small box she held in her fingers. The dev model added only about 20% to the render time and sharpened the glove and strap a little, but the case problem stayed. With the same references, H3 finished in under a minute, kept one continuous shot, and put the case on the back of her hand.
+I gave it two references: a golfer in a white cap, and a photo of the wrist sensor I built. The golfer's face and clothes held up the whole way. The sensor's hand case did not. It kept turning into a small box she held in her fingers. The dev model added only about 20% to the render time and sharpened the glove and strap a little, but the case problem stayed. With the same references, H3 worked at half the resolution but finished in under a minute, kept one continuous shot, and put the case on the back of her hand.
 
 ![The same golfer and sensor references. Left, LTX dev with MSR has her holding the case; right, H3 puts the case on the back of her gloved hand](../assets/diagrams_en/layers-ltx-vs-h3.jpg)
 
-Around then I heard that the craft of getting work out of AI has been renamed five times in about three years: prompt, context, harness, loop, graph. Each new name wraps the one before instead of replacing it. Martin Fowler's site sums it up in one line: "Agent = Model + Harness." You rent the model; what makes it dependable is everything around it.
+Around then I heard that the name for the craft of getting work out of AI has moved through five stages: prompt, context, harness, loop, graph. Each new name wraps the one before instead of replacing it. Martin Fowler's site sums it up in one line: "Agent = Model + Harness." You rent the model; what makes it dependable is everything around it.
 
 ![Five nested boxes: context wraps prompt, harness wraps context, loop wraps harness, graph wraps loop](../assets/diagrams_en/layers-nest.png)
 
@@ -29,25 +29,25 @@ None of it sounded new. Handing work to Codex, having Qwen do the long reading, 
 | Codex builds, another Codex reviews, then fix | Loop engineering |
 | Job IDs, handoff notes, approval before publishing | Graph engineering |
 
-With names attached, scattered habits lined up into one picture. The video test I had just run touched every layer, so I followed it through each one.
+With names attached, scattered habits lined up into one picture. The video test I had just run touched every layer, so I used it to walk through each one.
 
 ## In 30 seconds
 
 - The way we get work out of AI widened in five steps: prompt, context, harness, loop, graph. Earlier layers stay inside the later ones.
 - My workbench was already doing most of it without the names. Claude sets the scope, Codex builds, a second Codex reviews, and local Qwen does the long reading. Now each habit lines up with an industry term.
-- What was missing was a stop rule for loops. Now any repeating job starts with a success criterion, a checker who isn't the maker, and a stop after three tries.
+- What was missing was a stop rule for loops. Now any repeating job starts with a success criterion, a checker who isn't the maker, and a stop after three tries or the same failure twice.
 
 ## Prompt: write "no tripod" and you get a tripod
 
 The first layer is saying exactly what you want. Split it into role, task, constraints, an example and an output format, and the results gather where you expect.
 
-In the LTX test a tripod kept appearing in the corner. It was my own sentence. I had described "a camera locked on a tripod", and when the tripod showed up I added "no tripod". Video models handle negation poorly; the word alone is enough to draw one. Dropping both words and writing only "static locked-off shot" made it go away.
+In the LTX test a tripod kept appearing in the corner. It was my own sentence. I had described "a camera locked on a tripod", and when the tripod showed up I added "no tripod". In this LTX test, writing "no tripod" still produced a tripod. The word alone seemed to pull the picture that way. Dropping both words and writing only "static locked-off shot" made it go away.
 
 A good prompt still can't supply facts the model never saw. No description of my sensor beats a photo of it, which is where the next layer comes in. [Anthropic prompt engineering guide](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview)
 
 ## Context: the window is small, and it blurs as it fills
 
-The second layer is feeding the model what it doesn't know, in the right amount. Anthropic calls context a finite "attention budget": every token spends some of it, and recall drops as the window fills. Picking only what the job needs matters more than adding more.
+The second layer is feeding the model what it doesn't know, in the right amount. Anthropic calls context a finite "attention budget": every token (a small chunk of text) spends some of it, and finding earlier details gets harder as the window fills. Picking only what the job needs matters more than adding more.
 
 The reference photos were context too. My first sensor photo showed it on my wrist, and that arm appeared in the opening frames of the video. A photo cropped to just the sensor made the arm disappear.
 
@@ -63,7 +63,7 @@ During this test, Claude itself hit Claude Code's permission check twice. Once w
 
 ## Loop: decide when to stop before you start
 
-The fourth layer turns human checking into a repeating structure: build, check, fix, until the result passes. Anthropic describes it as splitting an evaluator from an optimizer, and recommends stopping conditions such as a maximum number of iterations.
+The fourth layer turns human checking into a repeating structure: build, check, fix, until the result passes. Anthropic describes it as splitting an evaluator from an optimizer. For autonomous agents, it notes that stopping conditions such as a maximum number of iterations are common.
 
 My video test had exactly this shape. Render, look at the frames, fix the prompt, render again. What I hadn't set was when to stop. Only after three rounds and a dev-model download did I admit the same miss kept coming back. Had I written the following down first, I'd have moved to H3 sooner.
 
