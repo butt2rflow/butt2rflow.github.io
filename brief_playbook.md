@@ -76,6 +76,7 @@ Daily rows overlap (10/20-session windows), so judge by **episodes** (runs more 
     - VIX rule: −2.8%, and +5.1% (6 sessions after).
     - 200-day MA: −8.3%, and +10.1% (36 sessions after).
     - Both vol detectors catch the shoulder about 6pp of SPX earlier and the knee about 30 sessions earlier than the 200-day MA. But false alarms are frequent: 71% of VolVol risk-off switches and 74% of VIX-rule switches were not followed by a ≥5% decline within 40 sessions. Read a dead switch as "shoulder candidate", not a confirmed decline.
+    - **Sitting out dead crosses doesn't pay (2026-12-03, `study_volvol.py` golden-only test, 2007-01 → 2026-12, price-only SPX, cash 0%, 5bp/switch):** holding SPX only after a golden cross gave CAGR 3.6%, Sharpe 0.34, maxDD −30.1% at 50% average equity and 17 switches a year. A constant 50% equity gave CAGR 4.8%, Sharpe 0.48, maxDD −32.6%; Sharpe gap CI [−0.54, +0.21], same sign ≤2019 (0.21 vs 0.38) and 2020– (0.58 vs 0.66). SPX earned the same on dead days as on golden days (10.5% vs 10.0%/yr) with higher vol (23% vs 15%). The dead cross sorts volatility, not returns, so as an exit rule it is no better than holding less equity.
   - **In the brief:**
     - Shows the VolVol state (golden/dead, days in state) with the meaning above, display only.
     - Also shows the "VIX option premium" (VVIX residual vs VIX), which has no predictive power and only compares hedge costs.

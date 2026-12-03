@@ -168,6 +168,24 @@ def backtest_table(d: pd.DataFrame) -> pd.DataFrame:
 # ------------------------------------------------------------------
 # 3. (A-2) lower-band dip then recovery → first buy / V-shape?
 # ------------------------------------------------------------------
+def cash_switch(d: pd.DataFrame) -> None:
+    """Hold SPX only after a golden cross, cash after a dead cross (Jae, 2026-12-03),
+    against a constant equity weight equal to the switch's average (the playbook
+    baseline for any sizing rule). Cash earns 0 in both, so the comparison is fair."""
+    r = backtest(d, "vv_on", 1, 0)
+    on = d.vv_on.shift(1).fillna(False).astype(bool)
+    const = d.ret.fillna(0) * on.mean()
+    for label, x in (("golden only", r), (f"constant {on.mean():.0%}", const)):
+        s, a, b = stats(x), stats(x[d.index < "2020"]), stats(x[d.index >= "2020"])
+        print(f"  {label:14s} CAGR {s['CAGR']:.1%}  vol {s['vol']:.1%}  Sharpe {s['Sharpe(0rf)']:.2f}  "
+              f"MaxDD {s['MaxDD']:.1%}  Sharpe ≤2019 {a['Sharpe(0rf)']:.2f} / 2020– {b['Sharpe(0rf)']:.2f}")
+    both = pd.DataFrame({"a": r, "b": const, "pos": d.pos})
+    lo, hi = block_ci(both, lambda y: stats(y.a)["Sharpe(0rf)"] - stats(y.b)["Sharpe(0rf)"])
+    print(f"  Sharpe gap golden-only − constant: 95% CI [{lo:+.2f}, {hi:+.2f}]")
+    print(f"  SPX return on golden days {d.ret[on].mean() * 252:.1%}/yr (vol {d.ret[on].std() * np.sqrt(252):.1%}), "
+          f"dead days {d.ret[~on].mean() * 252:.1%}/yr (vol {d.ret[~on].std() * np.sqrt(252):.1%})")
+
+
 def a2_events(d: pd.DataFrame, name: str) -> pd.DataFrame:
     below = d[f"{name}_ma5"] < d[f"{name}_lo"] if name == "vv" else d[f"{name}_ma5"] > d[f"{name}_hi"]
     # VolVol: dip below lower band then back above; VIX analog: spike above upper band then back below
@@ -471,6 +489,9 @@ def main():
     print(fmt.to_string())
     lo, hi = t.attrs["sharpe_gap_ci"]
     print(f"Sharpe gap VolVol − VIX-only (2x/1x): 95% CI [{lo:+.2f}, {hi:+.2f}]")
+
+    print("\n-- golden-only (cash on dead) vs a constant weight of the same average --")
+    cash_switch(d)
 
     print("\n== 3. (A-2) dip/recover events, de-clustered ==")
     print(a2_table(d).to_string(index=False))
