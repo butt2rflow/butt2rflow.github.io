@@ -159,7 +159,15 @@ def base_rate(vix: pd.Series, skew: pd.Series, spx: pd.Series) -> dict:
 
 
 PUTCALL_URL = "https://cdn.cboe.com/data/us/options/market_statistics/daily/{}_daily_options"
-PUTCALL_KEYS = {"EQUITY PUT/CALL RATIO": "equity", "SPX + SPXW PUT/CALL RATIO": "spx"}
+# Matched by prefix: Cboe renamed "SPX + SPXW" to "SPX + SPXW + SPXO" on 2026-11-09, and the
+# exact-name match then dropped every new session (the brief showed 11-06 values for weeks).
+PUTCALL_KEYS = (("EQUITY PUT/CALL RATIO", "equity"), ("SPX + SPXW", "spx"),
+                ("CBOE VOLATILITY INDEX (VIX) PUT/CALL RATIO", "vix"))
+PUTCALL_REQUIRED = ("equity", "spx")
+
+
+def _putcall_key(name: str) -> str | None:
+    return next((k for prefix, k in PUTCALL_KEYS if name.startswith(prefix)), None)
 
 
 def fetch_putcall(dates: list[pd.Timestamp]) -> dict | None:
@@ -173,9 +181,9 @@ def fetch_putcall(dates: list[pd.Timestamp]) -> dict | None:
                                          headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=15) as r:
                 ratios = json.load(r).get("ratios", [])
-            vals = {PUTCALL_KEYS[x["name"]]: float(x["value"])
-                    for x in ratios if x.get("name") in PUTCALL_KEYS}
-            if len(vals) == len(PUTCALL_KEYS):
+            vals = {_putcall_key(x.get("name", "")): float(x["value"]) for x in ratios}
+            vals.pop(None, None)
+            if all(k in vals for k in PUTCALL_REQUIRED):
                 rows[t] = vals
         except Exception:  # noqa: BLE001
             continue
@@ -184,11 +192,17 @@ def fetch_putcall(dates: list[pd.Timestamp]) -> dict | None:
         return None
     df = pd.DataFrame.from_dict(rows, orient="index").sort_index()
     last = df.iloc[-1]
-    return {"date": df.index[-1].strftime("%Y-%m-%d"),
-            "equity": float(last["equity"]), "spx": float(last["spx"]),
-            "equity_5d": float(df.equity.tail(5).mean()), "spx_5d": float(df.spx.tail(5).mean()),
-            "equity_20d": float(df.equity.mean()), "spx_20d": float(df.spx.mean()),
-            "n": len(df)}
+    out = {"date": df.index[-1].strftime("%Y-%m-%d"),
+           "stale": df.index[-1] != dates[-1],
+           "equity": float(last["equity"]), "spx": float(last["spx"]),
+           "equity_5d": float(df.equity.tail(5).mean()), "spx_5d": float(df.spx.tail(5).mean()),
+           "equity_20d": float(df.equity.mean()), "spx_20d": float(df.spx.mean()),
+           "n": len(df)}
+    if "vix" in df and pd.notna(last.get("vix")):
+        out.update(vix=float(last["vix"]), vix_5d=float(df.vix.tail(5).mean()), vix_20d=float(df.vix.mean()))
+    if out["stale"]:
+        print(f"  [WARN] Cboe put/call is stale: latest {out['date']}, expected {dates[-1]:%Y-%m-%d}")
+    return out
 
 
 VVIX_RICH, VVIX_CHEAP = 0.80, 0.20     # residual 1y-percentile bands
@@ -587,8 +601,11 @@ def build_text(d: dict) -> str:
         L.append(f"• 0DTE: {z}")
     pc = d.get("pc")
     if pc:
+        vix_pc = (f" · VIX {pc['vix']:.2f} (5일 {pc['vix_5d']:.2f}, 20일 {pc['vix_20d']:.2f})"
+                  if "vix" in pc else "")
+        stale = f" ⚠️ {pc['date'][5:]} 기준 (최신 자료 없음)" if pc.get("stale") else ""
         L.append(f"• 보험 거래량 (풋/콜): SPX {pc['spx']:.2f} (5일 {pc['spx_5d']:.2f}, 20일 {pc['spx_20d']:.2f}) · "
-                 f"Equity {pc['equity']:.2f} (5일 {pc['equity_5d']:.2f}, 20일 {pc['equity_20d']:.2f})")
+                 f"Equity {pc['equity']:.2f} (5일 {pc['equity_5d']:.2f}, 20일 {pc['equity_20d']:.2f}){vix_pc}{stale}")
     cheap = "보험이 실제 위험보다 싸다 — 실현변동성이 옵션 가격을 앞지름" if m["vrp"] < 0 else         ("보험료 비쌈" if m["vrp_pct"] >= 0.8 else "보험료 보통" if m["vrp_pct"] >= 0.3 else "보험료 쌈")
     L.append(f"• 보험료 수준 (VRP): VIX − 20일 실현 {m['rv20']:.1f} = {m['vrp']:+.1f}pt "
              f"(5일 {m['vrp_5d']:+.1f}, 1년 {m['vrp_pct']:.0%}) → {cheap}")
@@ -675,6 +692,9 @@ COMMENTARY_SYSTEM = """당신은 변동성 지표를 읽는 옵션 투자자의 
    −2%·−5% 확률을 같은 VIX대 전체(p2_all·p5_all)와 비교해, 신호의 신뢰도를 과장하지 않습니다.
 
 보험 지표는 가격(SKEW·COR90D), 거래량(pc: 풋/콜 비율), 보험료 수준(m.vrp: VIX − 실현변동성)을 함께 봅니다.
+pc.vix는 VIX 옵션의 풋/콜 거래량 비율입니다. 낮을수록 VIX 콜(보험의 보험) 거래가 많다는 뜻이고, VVIX(그 가격)와 짝으로 읽습니다.
+과거 데이터로 검증하지 않은 표시용 지표라, 20일 평균과 크게 다를 때만 짚고 방향 근거로 쓰지 않습니다.
+pc.stale이 true면 풋/콜 값이 최신이 아니므로 해설에서 쓰지 않습니다.
 VRP가 음수면 실현변동성이 옵션 가격을 앞지른 상태로, 보험이 위험을 따라가지 못한다는 뜻입니다.
 m.vvix_resid_pct는 VIX 수준 대비 VVIX(VIX 옵션 보험료)가 얼마나 비싼지입니다. 어떤 보험(VIX 콜 vs SPX 풋)이
 상대적으로 싼지를 말할 때만 쓰고, 방향이나 급등 예측 근거로 쓰지 않습니다(과거 데이터에서 예측력 없음).
