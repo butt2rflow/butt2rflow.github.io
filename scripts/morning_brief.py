@@ -682,7 +682,14 @@ amp와 amp_pre가 다르면 '종가 기준으로는 OFF지만 프리마켓 환�
 조건으로 씁니다. 개장가나 방향을 예측하지 않습니다.
 gex0은 오늘 만기(0DTE) 옵션만의 감마이고 전일 미결제약정 기준입니다(전체 GEX에는 오늘 만기가 없습니다). 0DTE 거래는 대부분
 장중에 새로 열려 이 값에 잡히지 않고, 그 한계는 브리핑 본문 줄에 이미 적혀 있습니다. 해설에서는 0DTE가 전체 GEX와 부호가 다를 때만
-한 문장으로 짚고, 그 밖에는 언급하지 않습니다. '전일 포지션 기준이라 무게를 두지 않는다'는 문장을 매일 반복하지 않습니다."""
+한 문장으로 짚고, 그 밖에는 언급하지 않습니다. '전일 포지션 기준이라 무게를 두지 않는다'는 문장을 매일 반복하지 않습니다.
+매일 같은 말을 되풀이하지 않습니다. previous에 직전 브리핑의 해설과 상태가 있으면, 그때와 같은 상태로 이어지는 것
+(예: 볼볼 데드 지속, 보험료 음수 지속, 증폭 구조 OFF 지속, VIX 콜이 상대적으로 쌈, 신용 하위 등급 격차, MOVE 보통 구간,
+다가오는 같은 이벤트)은 다시 풀어 설명하지 않습니다. 해설은 바뀐 것부터 씁니다: 켜지거나 꺼진 신호, 경계(75%·95% 백분위,
+MOVE 80·120, flip)를 넘은 것, 1년 최고·최저 갱신, 지난 5일 큰 변화, 새로 가까워진 이벤트. 그대로인 것은 맨 끝에
+'그대로: 볼볼 데드 23일째, 보험료 음수, CCC 격차 확대, MOVE 보통'처럼 한 줄로만 묶습니다. 지표 뜻풀이
+(예: 'HY가 낮다는 건 보상이 얇다는 뜻', '오경보가 잦은 신호', '이벤트 뒤 풀릴 수 있다')는 그 신호가 새로 켜진 날에만 씁니다.
+과거 확률 비교도 결론이 직전과 같으면(같은 VIX대 전체와 비슷함) 한 구절로 줄입니다. previous가 없으면 평소처럼 씁니다."""
 
 
 def playbook_section() -> str:
@@ -691,6 +698,22 @@ def playbook_section() -> str:
                 + PLAYBOOK.read_text(encoding="utf-8"))
     except OSError:
         return ""
+
+
+def previous_brief(date: str) -> dict | None:
+    """The last logged brief before `date` (its commentary and state), so the
+    commentary can say what changed instead of repeating standing conditions."""
+    for f in sorted(LOG_DIR.glob("20??-??-??.json"), reverse=True):
+        if f.stem >= date:
+            continue
+        try:
+            log = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if log.get("commentary"):
+            return {"data_date": log.get("data_date", f.stem), "state": log.get("state"),
+                    "commentary": log["commentary"]}
+    return None
 
 
 def commentary(d: dict) -> str | None:
@@ -709,6 +732,7 @@ def commentary(d: dict) -> str | None:
     pa = amplifier_pre(d)
     payload["amp_pre"] = {"on": pa[0], "desc": pa[1]} if pa else None
     payload["state"] = classify(d)[1]
+    payload["previous"] = previous_brief(d["m"]["date"])
     try:
         client = anthropic.Anthropic()
         resp = client.beta.messages.create(
