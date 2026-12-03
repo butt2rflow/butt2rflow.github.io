@@ -9,9 +9,9 @@ description: "The craft of getting useful work out of AI has widened from prompt
 
 # From Prompt to Graph: The Five Layers of AI Engineering
 
-The craft of getting useful work out of an LLM (large language model) has gone by five names so far: prompt, context, harness, loop and graph engineering. Each new name appeared when people hit a new wall. None of them replaced the one before. Each wrapped the previous layer from the outside.
+The craft of getting useful work out of an LLM (large language model) is split here into five layers: prompt, context, harness, loop and graph. The first three already appear in industry writing; the last two extend the same line. Each layer marks a wall people ran into. None of them replaced the one before. Each wrapped the previous layer from the outside.
 
-Martin Fowler's site, known for software design, sums it up in one line: "Agent = Model + Harness." The model is something you rent, and you can't decide how fast it gets smarter. Everything around the model, though, is yours to design, and that is where an AI either works reliably or doesn't.
+An article by Birgitta Böckeler on Martin Fowler's site, known for software design, sums it up in one line: "Agent = Model + Harness." The model is something you rent, and you can't decide how fast it gets smarter. Everything around the model, though, is yours to design, and that is where an AI either works reliably or doesn't.
 
 ![Five nested boxes: context wraps prompt, harness wraps context, loop wraps harness, graph wraps loop](../assets/diagrams_en/layers-nest.png)
 
@@ -35,7 +35,7 @@ Three methods stand out: search that looks things up with a tool when needed, no
 
 The third layer handles a model that knows the rule and breaks it anyway, usually while fixing some other error. You can write "never delete production data," and a model rushing to fix a bug may still delete it.
 
-A harness is originally the gear you put on a horse. In AI it means everything around the model: rule files, tools and permissions, and checks. Fowler's article splits it into guides, which steer before the model acts, and sensors, which let it correct itself after. The point is to enforce through the environment instead of asking in the prompt.
+A harness is originally the gear you put on a horse. In AI it means everything around the model: rule files, tools and permissions, and checks. Böckeler's article splits it into guides, which steer before the model acts, and sensors, which let it correct itself after. The point is to enforce through the environment instead of asking in the prompt.
 
 In practice it looks like this. The OpenAI Codex team keeps its rule file (AGENTS.md) to about 100 lines and points to an organized docs folder for details. Claude Code has hooks that check a tool call just before it runs and can block a dangerous command outright. Long-running agents leave a progress log and git commits so a new session can pick up the work, or roll it back. [Fowler, harness engineering](https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html) · [OpenAI, harness engineering](https://openai.com/index/harness-engineering/) · [Claude Code hooks](https://code.claude.com/docs/en/hooks) · [Anthropic, harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 
@@ -53,7 +53,7 @@ Decide three things before you start: a measurable success criterion (tests pass
 
 The last layer solves one agent doing everything. Early mistakes spread downstream, and it gets hard to tell where things went wrong.
 
-A graph lays out who does what, in what order, and under what conditions. The LangGraph docs set out the terms well. A node is one unit of work: an agent, an ordinary program, or a person. An edge is the path to the next step, and it can branch on a condition. State is the shared record every node reads and updates, and an interrupt is a point where the flow pauses for human approval.
+A graph lays out who does what, in what order, and under what conditions. The LangGraph docs set out the terms well. A node is one unit of work: an agent or an ordinary program. An edge is the path to the next step, and it can branch on a condition. State is the shared record every node reads and updates, and an interrupt is a point where the flow pauses for human approval.
 
 ![Market research and competitor analysis feed planning, planning goes to build, build goes to review. A failed review goes back to build only; a pass goes through human approval to launch. Planning and review share state](../assets/diagrams_en/layers-graph.png)
 
