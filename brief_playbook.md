@@ -6,6 +6,7 @@ The monthly review (`scripts/review_briefs.py`) proposes changes to it as a PR, 
 ## Scope
 - Read only volatility and insurance premiums: option premium, skew, put/call volume, dealer gamma, VIX curve, VVIX, bond vol (MOVE), credit spreads.
 - No earnings, valuation, news or macro calls. No direction forecasts or trade advice.
+- No price-trend indicators either (e.g. SPX vs its 200-day MA): Jae 2026-12-03, "변동성 보험료 관점에서만 집중". Tested once anyway: holding SPX only above the 200-day MA did not beat a constant 76% weight (Sharpe gap CI [−0.37, +0.51], lost on the 2024-12 → holdout); its edge was mostly 2008.
 
 ## Three lenses
 1. **Insurance and downside amplification:** hedging demand (SKEW and COR90D up, SPX put/call above its 20-day average) means the big players are already prepared. Treat it as a **signal to be careful, not a crash forecast**. The dealers who sold that insurance are short gamma on the downside. When GEX is short and SPX sits below the flip, their hedge selling can add to a decline that real selling starts. It amplifies the move; it doesn't drive it (see the GEX rule below).
