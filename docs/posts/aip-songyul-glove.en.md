@@ -71,15 +71,15 @@ Now each row reads: this is how I swung, and this is how it flew. The R10 is rea
 
 ## Without taking out the phone
 
-![Phone screens: swing table, voice commands, fat-shot recorder](../assets/aip/songyul/phone-screens.png)
+![Phone screens: swing table and fat-shot recorder](../assets/aip/songyul/phone-screens-swing-fat.png)
 
 *Real screenshots from my phone, in Korean. The app also runs in English.*
 
 At the range there's no time to look at a screen, and pulling out a phone with a glove on is a hassle. So the glove does it all.
 
-You change clubs the way you switch weapons in a game. Tap the back of your hand four times and club selection starts. Turn your wrist like a dial and it steps through 7-iron, 8-iron, 9-iron. A small turn steps slowly, a big turn flicks through fast. Tap four times again on the club you want, and you're done. Honestly, the four taps still miss more often than I'd like, so I'm working on that.
+You change clubs the way you switch weapons in a game. Hold your hand still for a moment, tap the back of it twice, and club selection starts. Turn your wrist like a dial and it steps through 7-iron, 8-iron, 9-iron. A small turn moves one club; hold the turn and it keeps going, faster the further you turn. Tap twice again on the club you want, and you're done. Honestly, the taps still miss now and then, so I'm working on that.
 
-Voice works too. Double-tap the glove and say “seven iron, half” to switch clubs, or “last one was fat” to tag the shot. If you like, it reads back the tempo and shoulder turn after each swing. Along the way it learned English as well as Korean.
+Voice works too. Tap the back of your hand four times and say “seven iron, half” to switch clubs, or “last one was fat” to tag the shot. If you like, it reads back the tempo and shoulder turn after each swing. Along the way it learned English as well as Korean.
 
 The screen kept changing as I used it at the range. It started out packed with numbers. Now it shows just the swing you hit, big, and keeps it there until the next one, so a glance after the shot is enough.
 
