@@ -245,9 +245,25 @@ def _third_friday(y: int, mth: int) -> pd.Timestamp:
     return first + pd.Timedelta(days=(4 - first.weekday()) % 7 + 14)
 
 
+# Scheduled releases that put short-dated hedges on (BLS schedule, 8:30 ET; checked
+# 2026-12-03 against bls.gov/schedule). Shown only within SCHEDULED_WINDOW weekdays.
+# Add other dated one-offs here too (e.g. a US election day: the 2026-11-03 midterm
+# was missing, so the brief could not call that week's stress an event hedge).
+SCHEDULED_EVENTS = [
+    ("2026-12-04", "고용지표", "NFP"), ("2026-12-10", "CPI", "CPI"),
+    ("2027-01-08", "고용지표", "NFP"), ("2027-01-13", "CPI", "CPI"),
+    ("2027-02-05", "고용지표", "NFP"), ("2027-02-11", "CPI", "CPI"),
+    ("2027-03-05", "고용지표", "NFP"), ("2027-03-10", "CPI", "CPI"),
+    ("2027-04-02", "고용지표", "NFP"), ("2027-04-13", "CPI", "CPI"),
+    ("2027-05-07", "고용지표", "NFP"), ("2027-05-12", "CPI", "CPI"),
+    ("2027-06-04", "고용지표", "NFP"), ("2027-06-10", "CPI", "CPI"),
+]
+SCHEDULED_WINDOW = 9  # weekdays, the VIX9D horizon
+
+
 def event_calendar(today: pd.Timestamp, vs: dict | None) -> list[dict]:
     """Events that put option hedges on for a reason that expires — FOMC,
-    earnings season, monthly opex, VIX expiry. Same SKEW reads differently
+    earnings season, monthly opex, VIX expiry, CPI/jobs within 9 weekdays. Same SKEW reads differently
     when an event explains it (the hedge unwinds once the event passes).
     Each item: ko (display), en (chart label — no Korean font on CI), date.
     D-N counts weekdays only (US holidays not excluded)."""
@@ -270,6 +286,12 @@ def event_calendar(today: pd.Timestamp, vs: dict | None) -> list[dict]:
         opex = _third_friday(nxt.year, nxt.month)
     out.append({"ko": f"월물 만기 {opex:%m/%d} (D-{bd(opex)})", "en": "OPEX",
                 "date": opex.strftime("%Y-%m-%d")})
+    for date, ko, en in SCHEDULED_EVENTS:
+        t = pd.Timestamp(date)
+        if today <= t and bd(t) <= SCHEDULED_WINDOW:
+            out.append({"ko": f"{ko} {t:%m/%d} (D-{bd(t)})", "en": en, "date": date})
+    if SCHEDULED_EVENTS and pd.Timestamp(SCHEDULED_EVENTS[-1][0]) < today:
+        print("  [WARN] SCHEDULED_EVENTS in morning_brief.py has no future dates — extend it")
     if vs and vs.get("front_expiry"):
         vxe = pd.Timestamp(vs["front_expiry"])
         if vxe >= today:
@@ -647,7 +669,7 @@ COMMENTARY_SYSTEM = """당신은 변동성 지표를 읽는 옵션 투자자의 
    가격이 떨어질수록 헤지 매도를 늘립니다. 그래서 GEX가 short이고 지수가 flip 아래면
    실제 매도가 시작한 하락을 딜러 헤지가 더 키울 수 있습니다. 감마는 파도를 키우는 쪽이지 파도를 만드는 쪽이
    아니므로 '딜러가 하락을 일으킨다'고 쓰지 않습니다. amp 필드로 이 구조가 켜져 있는지 말합니다.
-2. 이벤트 맥락: 누가 왜 샀는지는 SKEW만으로 알 수 없습니다. events의 FOMC·어닝 시즌·만기가 가까우면
+2. 이벤트 맥락: 누가 왜 샀는지는 SKEW만으로 알 수 없습니다. events의 FOMC·CPI·고용지표·어닝 시즌·만기가 가까우면
    이벤트 헤지가 섞였을 수 있고, 이벤트 헤지는 이벤트가 지나면 풀립니다. 그 가능성을 짚습니다.
 3. 과거 확률: 보험 신호만으로 하락을 예측할 수는 없습니다. base 필드의
    −2%·−5% 확률을 같은 VIX대 전체(p2_all·p5_all)와 비교해, 신호의 신뢰도를 과장하지 않습니다.

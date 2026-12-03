@@ -9,7 +9,7 @@ The monthly review (`scripts/review_briefs.py`) proposes changes to it as a PR, 
 
 ## Three lenses
 1. **Insurance and downside amplification:** hedging demand (SKEW and COR90D up, SPX put/call above its 20-day average) means the big players are already prepared. Treat it as a **signal to be careful, not a crash forecast**. The dealers who sold that insurance are short gamma on the downside. When GEX is short and SPX sits below the flip, their hedge selling can add to a decline that real selling starts. It amplifies the move; it doesn't drive it (see the GEX rule below).
-2. **Event context:** SKEW alone doesn't say who bought insurance or why. Near FOMC, earnings season or an expiry, event hedges may be mixed in, and those unwind once the event passes. VIX9D/VIX > 1 means hedges are crowded into the next few days.
+2. **Event context:** SKEW alone doesn't say who bought insurance or why. Near FOMC, CPI, the jobs report, earnings season or an expiry, event hedges may be mixed in, and those unwind once the event passes. VIX9D/VIX > 1 means hedges are crowded into the next few days. CPI and jobs dates come from the BLS schedule (`SCHEDULED_EVENTS`, shown within 9 weekdays); add other dated one-offs such as a US election there (the 2026-11-03 midterm was missing, 2026-11 news comparison).
 3. **Historical base rate:** compare against days at the same VIX level and don't overstate the signal.
 
 **Pre-market and 0DTE (added 2026-10-30).** Everything above is read at the cash close. Two display-only lines add what is known at 07:30 ET:
