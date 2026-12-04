@@ -11,7 +11,7 @@ description: "I brought Qwen4-35B-A3B onto my RTX 3090 about three hours after i
 
 In [Reading a 1,069-page book with local AI](local-llm-reading.md) my RTX 3090 was raising two Qwens. Qwen3.8 27B took the jobs that had to stay faithful to the source, and Qwen3.6 35B took the ones that had to be fast. After I built the [work bridge](ai-workbench-routing.md), long reading went to the bridge's "local Qwen" slot.
 
-Then Qwen4-35B-A3B came out. I started downloading about three hours after release, and sighed as soon as I saw the file: the 4-bit Ollama build was 36 GB. A 3090 has 24 GB. My first call was "this one won't fit in the house."
+Then Qwen4-35B-A3B came out. I started downloading about three hours after release, and sighed as soon as I saw the file: the 4-bit Ollama build (numbers squeezed down to shrink the model) was 36 GB. A 3090 has 24 GB. My first call was "this one won't fit in the house."
 
 It fit. And on the way I got a present I hadn't expected.
 
@@ -79,7 +79,7 @@ So the local tools got a checker. If a Korean answer contains Chinese characters
 
 ![Before: Qwen3.8 27B for faithfulness, Qwen3.6 35B for speed. Now one local Qwen4; coding goes to Codex and the backup is hosted Claude Code](../assets/diagrams_en/qwen4-roles.svg)
 
-With Qwen4 about as fast as 3.6 and as accurate as 3.8, there was no reason to keep choosing between two models. I deleted 3.8 and 3.6.
+With Qwen4 nearly as fast as 3.6 and, photo checks aside, as accurate as 3.8, there was no reason to keep choosing between two models. I deleted 3.8 and 3.6.
 
 I thought about keeping one as a spare and decided not to. Coding already goes to Codex through the [work bridge](ai-workbench-routing.md), and when the local model is busy or stuck, hosted Claude Code takes over. With one local model there is also only one way it can claim the GPU, which keeps things simple.
 
@@ -112,6 +112,7 @@ Model structure, licence (Apache-2.0) and official benchmarks follow Qwen's Hugg
 
 ### Glossary
 
+- *4-bit (quantization)*: a build whose numbers are stored in 4 bits so the file and memory are smaller. UD-IQ4_XS is the name of Unsloth's 4-bit build
 - *Tokens per second*: how many pieces of text a model produces per second
 - *MoE (mixture of experts)*: a model split into many "experts", using only some for each token. Only about 3B of the 35B work at a time, so it's fast
 - *n-gram table*: a large table of precomputed values looked up by character groups. It's only looked up, not computed, so it can stay on disk
