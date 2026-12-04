@@ -9,9 +9,9 @@ description: "If you believe Physical AI is real, how do you invest? There's no 
 
 # Investing in Physical AI — There's No Pure-Play, and the Value Is Moving
 
-> **Investing in Physical AI · Part 1.** The two-part cobot series covered what a cobot is ([Part 1](cobot-basics.md)) and why "openness" is what divides UR and FANUC ([Part 2](cobot-ur-vs-fanuc.md)). This post turns that story into **investing**: if Physical AI is real, how can we buy it?
+> **Investing in Physical AI · Part 1.** A chapter read apart from the technical story. In Chapter 2, the two cobot posts covered what a cobot is ([Part 1](cobot-basics.md)) and why "openness" is what divides UR and FANUC ([Part 2](cobot-ur-vs-fanuc.md)). This post turns that story into **investing**: if Physical AI is real, how can we buy it?
 
-Suppose the first two parts convinced you Physical AI is real. AI becomes the robot's eyes and hands (the [Robot Vision series](stereo-to-grasp.md)), and what decides the contest isn't specs but openness (Part 2).
+Suppose the first two parts convinced you Physical AI is real. AI becomes the robot's eyes and hands ([Chapter 1, How robots see](stereo-to-grasp.md)), and what decides the contest isn't specs but openness (Part 2).
 
 Then the natural next question: **"So — where do I invest?"**
 
@@ -129,7 +129,7 @@ Stopping at three tickers is only half the picture. The real Physical AI story i
 - **Open force control** — Part 2's axis. The side, like UR (Teradyne), that lets AI reach the force loop.
 
 **What it presses (pressured):**
-- **The robot-guidance premium of traditional 3D machine vision** — the "tell the robot where to grab" work that firms like Cognex (CGNX) and Keyence (6861) solved with expensive proprietary 3D vision. Now **cheap stereo cameras + foundation models** (the very pipeline you saw in the [Robot Vision series](stereo-to-grasp.md)) undercut it. The old "expensive 3D scanner + proprietary software + vision engineer" bundle thins out.
+- **The robot-guidance premium of traditional 3D machine vision** — the "tell the robot where to grab" work that firms like Cognex (CGNX) and Keyence (6861) solved with expensive proprietary 3D vision. Now **cheap stereo cameras + foundation models** (the very pipeline you saw in [Chapter 1, How robots see](stereo-to-grasp.md)) undercut it. The old "expensive 3D scanner + proprietary software + vision engineer" bundle thins out.
 
 ![Physical AI value-shift map — what it lifts vs what it presses](../assets/diagrams_en/invest-value-shift.svg)
 

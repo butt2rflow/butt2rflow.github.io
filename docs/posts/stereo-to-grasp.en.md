@@ -9,7 +9,7 @@ description: "Two camera photos become a precise 3D grasp — the beginner's wal
 
 # From Stereo to Grasp — How a Robot Learns to See a Part
 
-> **Chapter 1 · How robots see · first post (1/4).** This one is about how the robot *sees*. Basics Part 2, [Frames & Transforms](frames-transforms.md), is about how it turns that into *where to grab*. The insides of the three models are in the [deep dive](inside-the-models.md), and running this pipeline on a real edge computer is in the [Field Notes](jetson-isaac-foundation-models.md).
+> **Chapter 1 · How robots see · first post (1/4).** This one is about how the robot *sees*. The next post, [Frames & Transforms](frames-transforms.md), is about how it turns that into *where to grab*. The insides of the three models are in the [deep dive](inside-the-models.md), and running this pipeline on a real edge computer is in the [Field Notes](jetson-isaac-foundation-models.md).
 
 I learned this the hard way. I started where most of us do — photographing a part by hand and drawing a box around it, image after image, in a labelling tool. Then I spent weeks fighting the results: depth maps full of holes on the shiny metal, a model that worked under one set of lights and fell apart under the next, and — once — a gripper that drove straight into the part because a single bad depth reading told it to.
 

@@ -163,7 +163,7 @@ Write the result as one line, "this camera is within ○ % from ○ to ○ cm". 
 
 The D405 is still the default for close wrist work, and the Gemini 305 is a candidate for the same slot that is slightly more accurate and costs less. Either way, trust the numbers you measure on the camera you received over the spec sheet.
 
-That's the end of the Robot Vision chapter. The next chapter, [Cobots](cobot-basics.md), looks at the arm this camera will be mounted on.
+That's the end of Chapter 1, How robots see. Chapter 2, [How robots move](cobot-basics.md), starts with the arm this camera will be mounted on: the cobot.
 
 ---
 

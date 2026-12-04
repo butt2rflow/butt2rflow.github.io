@@ -13,7 +13,7 @@ description: "A robot-vision pipeline ultimately has to run on a small computer 
 
 First, a word on how this piece was written. A good share of the setup below, I **didn't type myself.** The first thing I did at the start was **open SSH on the Jetson so an agentic AI (2nd-gen — Claude) could reach the edge computer directly**, and from there the AI ran the commands, read the logs, and worked through the blockers faster than my own hands. Walls that would have cost me days alone, I got past with an AI sitting beside me. How I wired that up comes in a moment; first, what we're building and why.
 
-The [Robot Vision series](stereo-to-grasp.md) was about how a robot *sees* — the pipeline that measures depth from stereo, cuts out the object with a mask, and pins down a 6-DoF pose. But all of that has to **actually run somewhere** — not in the cloud, but on a palm-sized computer bolted to the cell.
+[Chapter 1, How robots see](stereo-to-grasp.md) was about how a robot *sees* — the pipeline that measures depth from stereo, cuts out the object with a mask, and pins down a 6-DoF pose. But all of that has to **actually run somewhere** — not in the cloud, but on a palm-sized computer bolted to the cell.
 
 This is the story of building that "somewhere." Standing up the stack that becomes a robot's brain, from scratch, on a small edge computer called a **Jetson Orin NX**. And the honest version: the walls I hit between unboxing the edge computer and getting ROS 2 to run.
 
@@ -36,7 +36,7 @@ That **one setup changed the speed of everything after it.** The walls coming up
 
 ![Letting an agentic AI into the edge computer over SSH](../assets/diagrams_en/jetson-ssh-agent.svg)
 
-There's a nice nesting here. The generations from the Robot Vision series — 1st-gen generative (text, images), 2nd-gen agentic (decides for itself and uses tools), 3rd-gen physical (AI that moves into the robot). I used **2nd-gen agentic AI to stand up the edge box where 3rd-gen Physical AI will land.** The 2nd generation laid the runway for the 3rd. So this isn't an experts-only story: with the AI on the edge computer, I got past work that was beyond my own knowledge.
+There's a nice nesting here. The generations from Chapter 1 — 1st-gen generative (text, images), 2nd-gen agentic (decides for itself and uses tools), 3rd-gen physical (AI that moves into the robot). I used **2nd-gen agentic AI to stand up the edge box where 3rd-gen Physical AI will land.** The 2nd generation laid the runway for the 3rd. So this isn't an experts-only story: with the AI on the edge computer, I got past work that was beyond my own knowledge.
 
 ---
 
@@ -115,7 +115,7 @@ And an honest confession. **The control loop that actually runs today is plain P
 
 ## Next — Isaac ROS
 
-Now that ROS 2 is up, the next step is **Isaac ROS** — NVIDIA's collection of GPU-accelerated ROS 2 perception packages. Think of it as the on-Jetson implementation of the very pipeline from the Robot Vision series — stereo depth, segmentation, 6-DoF pose — running fast and zero-copy on the edge computer.
+Now that ROS 2 is up, the next step is **Isaac ROS** — NVIDIA's collection of GPU-accelerated ROS 2 perception packages. Think of it as the on-Jetson implementation of the very pipeline from Chapter 1 — stereo depth, segmentation, 6-DoF pose — running fast and zero-copy on the edge computer.
 
 One fork worth flagging ahead of time: Isaac ROS recently **split into two tracks** — an older JetPack 6 / ROS 2 Humble line, and a newest JetPack 7 / ROS 2 Jazzy line. On my **JetPack 6.2.2**, by the same "stable and supported" logic I used to pick 6, the **Humble side** is the natural choice. Part 2 builds the perception stack on top of it.
 

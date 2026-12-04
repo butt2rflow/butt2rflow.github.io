@@ -9,7 +9,7 @@ description: 로봇 비전 파이프라인의 세 모델(FoundationStereo·SAM 2
 
 # 세 모델의 안쪽 — FoundationStereo · SAM 2 · FoundationPose를 뜯어보다
 
-> **심화 · 모델 안쪽 1/3.** 본편 흐름과 따로 읽는 글이에요. 기본편 [1부](stereo-to-grasp.md)·[2부](frames-transforms.md)가 상자들이 **무엇을 하는지**였다면, 이 글은 그 상자의 **뚜껑을 열어요.**
+> **심화 · 모델 안쪽 1/3.** 본편 흐름과 따로 읽는 글이에요. 1장의 [스테레오 비전](stereo-to-grasp.md)·[좌표계와 변환](frames-transforms.md) 글이 상자들이 **무엇을 하는지**였다면, 이 글은 그 상자의 **뚜껑을 열어요.**
 
 > **이 글을 읽는 법**
 >

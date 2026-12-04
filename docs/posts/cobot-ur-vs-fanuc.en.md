@@ -12,7 +12,7 @@ description: "Two 10 kg-class cobots, nearly identical on paper — so why does 
 
 Set two 10 kg-class cobots side by side: UR's **UR10e** and FANUC's **CRX-10iA/L**. Payload, reach, repeatability… on the spec sheet they're near twins. The prices are close too. So — same thing, right?
 
-Then you put **Physical AI** in front of them — the flow from the [Robot Vision series](stereo-to-grasp.md), where AI becomes the robot's eyes and hands — and the two arms become completely different machines. One lets the AI reach far into it; the other hits a wall. And the difference isn't the arm's performance. It's **how open the robot is.**
+Then you put **Physical AI** in front of them — the flow from [Chapter 1, How robots see](stereo-to-grasp.md), where AI becomes the robot's eyes and hands — and the two arms become completely different machines. One lets the AI reach far into it; the other hits a wall. And the difference isn't the arm's performance. It's **how open the robot is.**
 
 This is the story of why that openness is decisive.
 

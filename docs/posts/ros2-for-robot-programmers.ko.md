@@ -9,7 +9,7 @@ description: "TP나 URScript로 로봇을 다뤄 본 사람을 위한 ROS 2 입�
 
 # 티치 펜던트에서 ROS 2로 (1) — 로봇 프로그램 하나가 여러 프로그램의 대화가 된다
 
-> **2장 · 움직이는 법 · 3/6 (티치 펜던트에서 ROS 2로 1부).** 로봇 프로그램은 짜 봤지만 ROS는 처음인 사람을 위한 시리즈예요. [협동로봇](cobot-ur-vs-fanuc.md) 장에서 UR이 외부에 열어 둔 통로를 봤다면, 이 장은 그 통로 위에서 동작하는 소프트웨어 이야기예요. 1부는 ROS 2 자체, [2부](ros2-robot-description.md)는 로봇을 ROS에 설명하는 법(URDF·TF2·ros2_control·RViz), [3부](moveit2-goals-not-points.md)는 MoveIt 2로 경로를 계획하는 법, [4부](isaac-ros-gpu.md)는 Isaac ROS와 cuMotion(GPU로 하는 인식과 경로 계획)이에요.
+> **2장 · 움직이는 법 · 3/6 (티치 펜던트에서 ROS 2로 1부).** 로봇 프로그램은 짜 봤지만 ROS는 처음인 사람을 위한 시리즈예요. 앞 글 [UR vs 화낙](cobot-ur-vs-fanuc.md)에서 UR이 외부에 열어 둔 통로를 봤다면, 이 시리즈는 그 통로 위에서 동작하는 소프트웨어 이야기예요. 1부는 ROS 2 자체, [2부](ros2-robot-description.md)는 로봇을 ROS에 설명하는 법(URDF·TF2·ros2_control·RViz), [3부](moveit2-goals-not-points.md)는 MoveIt 2로 경로를 계획하는 법, [4부](isaac-ros-gpu.md)는 Isaac ROS와 cuMotion(GPU로 하는 인식과 경로 계획)이에요.
 
 화낙(FANUC) 펜던트로 `J P[1] 100% FINE`을 치거나 UR에서 `movej`를 써 본 사람이라면 로봇 프로그래밍의 기본은 이미 알아요. 점을 가르치고, 순서를 짜고, 입출력 신호로 주변 장비와 타이밍을 맞추는 일이죠.
 

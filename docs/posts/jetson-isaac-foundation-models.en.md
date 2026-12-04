@@ -13,7 +13,7 @@ description: "We put the 'grab a new part with no training' foundation-model pip
 >
 > **Correction note:** this post's hardware verdict ("production wants 64 GB") was later reversed in the [correction](jetson-foundationpose-16gb.md).
 
-In the [robot-vision series](stereo-to-grasp.md) we traced, as concepts, the path a robot walks to pick something up: read depth from stereo → cut out the object with a mask → find its 6-DoF pose → plan the robot arm's path. And in the [deep dive](inside-the-models.md) we opened up the models behind each stage — FoundationStereo, SAM 2, FoundationPose.
+In [Chapter 1, How robots see](stereo-to-grasp.md) we traced, as concepts, the path a robot walks to pick something up: read depth from stereo → cut out the object with a mask → find its 6-DoF pose → plan the robot arm's path. And in the [deep dive](inside-the-models.md) we opened up the models behind each stage — FoundationStereo, SAM 2, FoundationPose.
 
 This post is about running those models **on electricity, not on paper.** NVIDIA paints a "**zero-shot**" picture — *pick an object you've never seen, with no extra training, given just its CAD.* There are slick demo videos, too. But whether that runs on a palm-sized computer bolted to a work cell, rather than on a big cloud GPU, is an entirely separate question.
 
@@ -27,7 +27,7 @@ This time I put Isaac ROS and the foundation-model pipeline (depth → mask → 
 
 ## Starting with Isaac ROS — ROS 2 that runs on the GPU
 
-Part 1 ended with ROS 2 installed and "next up: Isaac ROS." To recap: **Isaac ROS is NVIDIA's set of GPU-accelerated ROS 2 perception packages.** It's the production version that runs the pipeline from the robot-vision series on the Jetson's GPU — and does it zero-copy, without shuffling data back and forth between the camera and the models.
+Part 1 ended with ROS 2 installed and "next up: Isaac ROS." To recap: **Isaac ROS is NVIDIA's set of GPU-accelerated ROS 2 perception packages.** It's the production version that runs the pipeline from Chapter 1, How robots see on the Jetson's GPU — and does it zero-copy, without shuffling data back and forth between the camera and the models.
 
 Here's where the fork Part 1 warned about becomes real. Isaac ROS now comes in **two lines.**
 
