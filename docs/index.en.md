@@ -202,31 +202,24 @@ Math- and data-driven investment principles. In an age where AI dominates market
 
 ### Physical AI
 
-**Start Here**
+**Start here**
 
 - [**Choosing a Physical AI Approach**](posts/choosing-physical-ai.md) — from deterministic automation to learned behavior, three designs
-- [**Learned Policies**](posts/learned-policy-track-b.md) — robots that copy what you show them, and where that breaks
 
-**Robot Vision**
+**1 · How robots see**
 
 - [**From Stereo to Grasp**](posts/stereo-to-grasp.md) — How a robot learns to see a part
 - [**Frames & Transforms**](posts/frames-transforms.md) — How a robot knows where to grab
-- [**Inside the Three Models**](posts/inside-the-models.md) — FoundationStereo · SAM 2 · FoundationPose, opened up (deep dive)
-- [**Model Anatomy**](posts/model-anatomy.md) — Unfolding three networks' blueprints (deep dive)
-- [**Why Robots Learn in a 'Fake World' First**](posts/robot-simulation.md) — Simulation and sim-to-real
 - [**How Many Cameras, and Where**](posts/camera-placement.md) — when one wrist camera is enough and when you need an overhead
 - [**Which Depth Camera**](posts/depth-camera-selection.md) — from mounting position to distance, from distance to camera
 
-**Cobots**
+**2 · How robots move**
 
 - [**What Is a Collaborative Robot?**](posts/cobot-basics.md) — The basics of robots that work beside people
 - [**UR vs FANUC: Openness**](posts/cobot-ur-vs-fanuc.md) — Comparing the two camps' openness and ecosystems
-
-**From Teach Pendant to ROS 2 (Parts 1–4)**
-
 - [**Part 1 · ROS 2 nodes and the graph**](posts/ros2-for-robot-programmers.md) — ROS 2 for pendant programmers · [Part 2 URDF, TF2](posts/ros2-robot-description.md) · [Part 3 MoveIt 2](posts/moveit2-goals-not-points.md) · [Part 4 Isaac ROS](posts/isaac-ros-gpu.md)
 
-**Field Notes: The Robot's Brain at the Edge**
+**3 · Field Notes**
 
 - [**Part 1 · Jetson & ROS 2**](posts/jetson-ros2-setup.md) — setting up a Jetson Orin NX
 - [**Part 2 · Isaac ROS & Foundation Models**](posts/jetson-isaac-foundation-models.md) — running it on the edge
@@ -239,9 +232,16 @@ Math- and data-driven investment principles. In an age where AI dominates market
 - [**Isaac Sim**](posts/isaac-sim-pc-and-cloud.md) — a virtual work cell on an RTX 3090 PC and a cloud L4; a synthetic-data memory leak; the cloud wasn't faster
 - [**The Memory Budget**](posts/jetson-memory-budget.md) — perception and motion on one 16 GB Jetson: continuous tracking lasts about an hour, and perception, not cuMotion, fills the memory
 
-**Hands-on Notes**
+**4 · Teaching by showing**
 
+- [**Learned Policies**](posts/learned-policy-track-b.md) — robots that copy what you show them, and where that breaks
 - [**Part 0 · Learning Without a Real Industrial Robot**](posts/learn-without-industrial-robot.md) — choosing practice grounds with SO-101 and URSim
+
+**Deep dives**
+
+- [**Inside the Three Models**](posts/inside-the-models.md) — FoundationStereo · SAM 2 · FoundationPose, opened up (deep dive)
+- [**Model Anatomy**](posts/model-anatomy.md) — Unfolding three networks' blueprints (deep dive)
+- [**Why Robots Learn in a 'Fake World' First**](posts/robot-simulation.md) — Simulation and sim-to-real
 
 **Physical AI Investing**
 

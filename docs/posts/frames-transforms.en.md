@@ -163,7 +163,7 @@ And that closes the loop from Part 1: the pipeline *sees* the part in the camera
 
 In ROS 2 this whole chain is managed by a library called TF2; how it maps onto the pendant's UFRAME and UTOOL is in [Pendant to ROS 2, Part 2](ros2-robot-description.md).
 
-**Series** · [← From Stereo to Grasp](stereo-to-grasp.md) · [Next: Inside the Three Models (deep dive 1) →](inside-the-models.md)
+**Series** · [← From Stereo to Grasp](stereo-to-grasp.md) · [Next: How Many Cameras, and Where →](camera-placement.md) · Curious about the models inside: [Deep dive 1, Inside the Three Models](inside-the-models.md)
 
 *Related: [Pendant to ROS 2, Part 2: URDF, TF2](ros2-robot-description.md) · [Field Notes: The Real Robot](jetson-real-robot-first-move.md) · [Scanning: the lens-value (K) trap](jetson-scan-no-cad.md) · [Which Depth Camera](depth-camera-selection.md)*
 

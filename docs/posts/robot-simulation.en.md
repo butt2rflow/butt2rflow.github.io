@@ -159,7 +159,7 @@ A small hands-on run of this sequence with one phone is [AI in Pictures, Part 6:
 
 ---
 
-**Series** · [← Model Anatomy (deep dive 2)](model-anatomy.md) · [Next: How Many Cameras, and Where →](camera-placement.md)
+**Series** · [← Model Anatomy (deep dive 2)](model-anatomy.md) · [Back to the main line: How Many Cameras, and Where →](camera-placement.md)
 
 *Related: [From Stereo to Grasp](stereo-to-grasp.md) · [Learned Policies](learned-policy-track-b.md) · [Pendant to ROS 2, Part 2: mock hardware](ros2-robot-description.md) · [Field Notes: The Real Robot](jetson-real-robot-first-move.md)*
 

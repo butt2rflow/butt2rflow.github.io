@@ -41,6 +41,11 @@ plugins:
             "Field Notes": 현장 노트
             "Pendant to ROS 2": 펜던트에서 ROS 2로
             "Start Here": 시작하기
+            "1 · How Robots See": "1장 · 보는 법"
+            "2 · How Robots Move": "2장 · 움직이는 법"
+            "3 · Field Notes": "3장 · 현장 노트"
+            "4 · Teaching by Showing": "4장 · 보여 주며 가르치기"
+            "Deep Dives": "심화 · 모델 안쪽"
             "Hands-on Notes": 실습 노트
             "Physical AI Investing": Physical AI 투자
             "AI in Pictures": 보는 AI
@@ -131,24 +136,19 @@ nav:
   - "Physical AI":
     - "Start Here":
       - posts/choosing-physical-ai.md
-      - posts/learned-policy-track-b.md
-    - "Robot Vision":
+    - "1 · How Robots See":
       - posts/stereo-to-grasp.md
       - posts/frames-transforms.md
-      - posts/inside-the-models.md
-      - posts/model-anatomy.md
-      - posts/robot-simulation.md
       - posts/camera-placement.md
       - posts/depth-camera-selection.md
-    - "Cobots":
+    - "2 · How Robots Move":
       - posts/cobot-basics.md
       - posts/cobot-ur-vs-fanuc.md
-    - "Pendant to ROS 2":
       - posts/ros2-for-robot-programmers.md
       - posts/ros2-robot-description.md
       - posts/moveit2-goals-not-points.md
       - posts/isaac-ros-gpu.md
-    - "Field Notes":
+    - "3 · Field Notes":
       - posts/jetson-ros2-setup.md
       - posts/jetson-isaac-foundation-models.md
       - posts/jetson-foundationpose-16gb.md
@@ -159,8 +159,13 @@ nav:
       - posts/jetson-ursim-planners.md
       - posts/isaac-sim-pc-and-cloud.md
       - posts/jetson-memory-budget.md
-    - "Hands-on Notes":
+    - "4 · Teaching by Showing":
+      - posts/learned-policy-track-b.md
       - posts/learn-without-industrial-robot.md
+    - "Deep Dives":
+      - posts/inside-the-models.md
+      - posts/model-anatomy.md
+      - posts/robot-simulation.md
     - "Physical AI Investing":
       - posts/cobot-investing.md
       - posts/physical-ai-investing-actuators.md

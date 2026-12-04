@@ -163,7 +163,7 @@ Y = 1.000 + 3 = 4.000</p>
 
 ---
 
-**시리즈** · [← 스테레오 비전에서 목표물 잡기까지](stereo-to-grasp.md) · [다음: 세 모델의 안쪽(심화 1부) →](inside-the-models.md)
+**시리즈** · [← 스테레오 비전에서 목표물 잡기까지](stereo-to-grasp.md) · [다음: 카메라는 몇 대, 어디에 →](camera-placement.md) · 모델 안쪽이 궁금하면: [심화 1부, 세 모델의 안쪽](inside-the-models.md)
 
 *관련: [펜던트에서 ROS 2로 2부: URDF·TF2](ros2-robot-description.md) · [현장 노트 실물편](jetson-real-robot-first-move.md) · [스캔편: 렌즈 값(K) 함정](jetson-scan-no-cad.md) · [어떤 3D 카메라를](depth-camera-selection.md)*
 

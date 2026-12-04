@@ -290,4 +290,4 @@ That's the end of the Field Notes. They started from an empty Jetson and went th
 
 ---
 
-**Series** · [← Previous: Isaac Sim, a virtual work cell on an RTX 3090 PC and a cloud GPU](isaac-sim-pc-and-cloud.md) · [Next chapter: Hands-on Notes, Part 0, learning without a real robot →](learn-without-industrial-robot.md)
+**Series** · [← Previous: Isaac Sim, a virtual work cell on an RTX 3090 PC and a cloud GPU](isaac-sim-pc-and-cloud.md) · [Next chapter: Teaching by showing, Learned Policies →](learned-policy-track-b.md)

@@ -8,7 +8,7 @@ description: "Learned policies let a robot learn tasks a person can show but nob
 
 # Learned Policies — Robots That Copy What You Show Them, and Where That Breaks
 
-> **Physical AI · Learned policies.** [Choosing a Physical AI Approach](choosing-physical-ai.md) put three designs on one axis. This post is about the far right end, step 4 of the staircase: learned policies. Step 3 below it is geometry or neural perception, where geometry or a neural network finds the part's pose and a planner computes the path.
+> **Chapter 4 · Teaching by showing.** In the [Field Notes](jetson-ros2-setup.md) the jobs could be written as coordinates: find the object's pose, plan a path, move. Jobs like pushing a cable into a jig can't. [Choosing a Physical AI Approach](choosing-physical-ai.md) put three designs on one axis. This post is about the far right end, step 4 of the staircase: learned policies. Step 3 below it is geometry or neural perception, where geometry or a neural network finds the part's pose and a planner computes the path.
 
 Imagine writing a TP program that routes a cable into a fixture's groove. The cable bends a little differently every time, and you have to push it in by feel. A handful of points can't capture that. Yet ask a person to show it and anyone can do it in a few seconds.
 
@@ -100,7 +100,7 @@ The much-discussed VLA (vision-language-action) models belong to the same family
 
 ---
 
-**Series** · [← Choosing a Physical AI Approach](choosing-physical-ai.md) · [Next chapter: Robot Vision basics, Part 1, From Stereo to Grasp →](stereo-to-grasp.md)
+**Series** · [← Previous chapter: Field Notes, the Memory Budget](jetson-memory-budget.md) · [Next: Hands-on Notes, Part 0, learning without a real robot →](learn-without-industrial-robot.md)
 
 *Related: [Pendant to ROS 2, Part 1](ros2-for-robot-programmers.md) · [UR vs FANUC (openness)](cobot-ur-vs-fanuc.md) · [Why Robots Learn in a 'Fake World' First](robot-simulation.md) · [Try it: Hands-on Notes (0), SO-101 and URSim](learn-without-industrial-robot.md)*
 

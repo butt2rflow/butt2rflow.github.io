@@ -205,28 +205,21 @@ title: Home
 **시작하기**
 
 - [**Physical AI를 고르는 법**](posts/choosing-physical-ai.md) — 결정론적 자동화에서 학습된 행동까지, 세 가지 설계
-- [**학습 정책**](posts/learned-policy-track-b.md) — 보여 준 대로 따라 하는 로봇과 그 한계
 
-**로봇 비전**
+**1장 · 보는 법**
 
 - [**스테레오 비전에서 목표물 잡기까지**](posts/stereo-to-grasp.md) — 로봇은 목표한 사물을 어떻게 발견하는가
 - [**좌표계와 변환**](posts/frames-transforms.md) — 로봇은 어디를 잡을지 어떻게 아는가
-- [**세 모델의 안쪽**](posts/inside-the-models.md) — FoundationStereo · SAM 2 · FoundationPose를 뜯어보다 (심화)
-- [**모델 해부**](posts/model-anatomy.md) — 세 네트워크의 설계도를 펼치다 (심화)
-- [**로봇은 왜 '가짜 세계'에서 먼저 배우나**](posts/robot-simulation.md) — 시뮬레이션과 sim-to-real
 - [**카메라는 몇 대, 어디에**](posts/camera-placement.md) — 손목 하나로 충분할 때와 오버헤드가 필요할 때
 - [**어떤 3D 카메라를**](posts/depth-camera-selection.md) — 장착 위치에서 거리로, 거리에서 카메라로
 
-**협동로봇**
+**2장 · 움직이는 법**
 
 - [**협동로봇(cobot)이란**](posts/cobot-basics.md) — 사람 옆에서 일하는 로봇의 기초
 - [**UR vs 화낙: 개방성**](posts/cobot-ur-vs-fanuc.md) — 두 진영의 개방성과 생태계 비교
-
-**펜던트에서 ROS 2로 (1~4부)**
-
 - [**1부 · ROS 2 노드와 그래프**](posts/ros2-for-robot-programmers.md) — 펜던트 프로그래머를 위한 ROS 2 · [2부 URDF·TF2](posts/ros2-robot-description.md) · [3부 MoveIt 2](posts/moveit2-goals-not-points.md) · [4부 Isaac ROS](posts/isaac-ros-gpu.md)
 
-**현장 노트: 로봇의 뇌를 엣지에**
+**3장 · 현장 노트**
 
 - [**1부 · Jetson과 ROS 2**](posts/jetson-ros2-setup.md) — Jetson Orin NX 셋업
 - [**2부 · Isaac ROS와 파운데이션 모델**](posts/jetson-isaac-foundation-models.md) — 엣지에서 실행해 보다
@@ -239,9 +232,16 @@ title: Home
 - [**Isaac Sim편**](posts/isaac-sim-pc-and-cloud.md) — RTX 3090 PC와 클라우드 L4에 가상 작업 셀, 합성 데이터 메모리 누수, 클라우드는 더 빠르지 않았다
 - [**메모리편**](posts/jetson-memory-budget.md) — 인식과 모션을 16 GB Jetson 한 대에: 계속 추적은 한 시간 남짓, 메모리를 채운 건 cuMotion이 아니라 인식
 
-**실습 노트**
+**4장 · 보여 주며 가르치기**
 
+- [**학습 정책**](posts/learned-policy-track-b.md) — 보여 준 대로 따라 하는 로봇과 그 한계
 - [**0부 · 실물 산업용 로봇 없이 배우기**](posts/learn-without-industrial-robot.md) — SO-101과 URSim으로 연습장 고르기
+
+**심화 · 모델 안쪽**
+
+- [**세 모델의 안쪽**](posts/inside-the-models.md) — FoundationStereo · SAM 2 · FoundationPose를 뜯어보다 (심화)
+- [**모델 해부**](posts/model-anatomy.md) — 세 네트워크의 설계도를 펼치다 (심화)
+- [**로봇은 왜 '가짜 세계'에서 먼저 배우나**](posts/robot-simulation.md) — 시뮬레이션과 sim-to-real
 
 **Physical AI 투자**
 

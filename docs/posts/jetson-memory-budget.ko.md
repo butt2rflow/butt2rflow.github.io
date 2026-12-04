@@ -290,4 +290,4 @@ FoundationPose, cuMotion, UR 드라이버를 Jetson 한 대에서 몇 시간씩 
 
 ---
 
-**시리즈** · [← 이전 글: Isaac Sim편, RTX 3090 PC와 클라우드 GPU에 가상 작업 셀](isaac-sim-pc-and-cloud.md) · [다음 장: 실습 노트 0부, 실물 로봇 없이 배우기 →](learn-without-industrial-robot.md)
+**시리즈** · [← 이전 글: Isaac Sim편, RTX 3090 PC와 클라우드 GPU에 가상 작업 셀](isaac-sim-pc-and-cloud.md) · [다음 장: 4장 보여 주며 가르치기, 학습 정책 →](learned-policy-track-b.md)
