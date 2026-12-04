@@ -9,7 +9,7 @@ description: "Learning on a real UR or FANUC is hard to arrange. Using virtual c
 
 # Hands-on Notes (0) — Learning Without a Real Industrial Robot: SO-101 and URSim
 
-> **Hands-on Notes · Part 0.** The first post of a series that records actually doing what the concept posts ([Pendant to ROS 2](ros2-for-robot-programmers.md), [Choosing a Physical AI Approach](choosing-physical-ai.md)) explain. This part is a plan for choosing practice grounds; results will be written after they're done.
+> **Chapter 4 · Teaching by showing · 2/2 (Hands-on Notes, Part 0).** The first post of a series that records actually doing what the concept posts ([Pendant to ROS 2](ros2-for-robot-programmers.md), [Choosing a Physical AI Approach](choosing-physical-ai.md)) explain. This part is a plan for choosing practice grounds; results will be written after they're done.
 
 Once you've read about ROS 2, MoveIt 2 and Isaac ROS, the next step is moving a robot yourself. But while you're learning, hooking up a real UR or FANUC isn't easy.
 
@@ -81,7 +81,7 @@ My reasoning for the order: seeing an arm copy a demo first should give the stam
 
 ---
 
-**Series** · [← Previous: Learned Policies](learned-policy-track-b.md) · Next: Hands-on Notes, Part 1: Building the SO-101 and Recording Demos (in preparation) · [Next chapter: Investing in Physical AI, Part 1 →](cobot-investing.md)
+**Series** · [← Previous: Learned Policies](learned-policy-track-b.md) · Next: Hands-on Notes, Part 1: Building the SO-101 and Recording Demos (in preparation) · The story continues in [AI in Pictures](aip-robot-senses.md) · The whole map: [Choosing a Physical AI Approach](choosing-physical-ai.md) · A separate chapter: [Investing in Physical AI, Part 1](cobot-investing.md)
 
 *Related: [Pendant to ROS 2, Part 1](ros2-for-robot-programmers.md) · [Choosing a Physical AI Approach](choosing-physical-ai.md) · [Learned Policies](learned-policy-track-b.md) · [Putting the Robot's Brain on the Edge (1)](jetson-ros2-setup.md) · [How Many Cameras, and Where](camera-placement.md) · [AI in Pictures, Part 0: How Robots Feel](aip-robot-senses.md)*
 

@@ -9,7 +9,7 @@ description: "FoundationPose needs an object's CAD file to find its pose. What i
 
 # Putting the Robot's Brain on the Edge — Scanning: No CAD, Twenty Photos
 
-> **Field Notes · Scanning.** In [the correction post](jetson-foundationpose-16gb.md) and [the tuning post](jetson-tuning-licensing.md), FoundationPose found a mini PC's 6-DoF pose (position and orientation) from the maker's public CAD file. The mouse on the desk had no CAD, so its chain stopped at a 3D position. This post fills that gap. **No CAD? Photograph it and build one.**
+> **Chapter 3 · Field Notes · 5/10 (Scanning).** In [the correction post](jetson-foundationpose-16gb.md) and [the tuning post](jetson-tuning-licensing.md), FoundationPose found a mini PC's 6-DoF pose (position and orientation) from the maker's public CAD file. The mouse on the desk had no CAD, so its chain stopped at a 3D position. This post fills that gap. **No CAD? Photograph it and build one.**
 
 Model-based pose estimation like FoundationPose takes a 3D model of "what this object looks like" as input. With a model, it handles objects it has never seen, with no training; without one, it can't start. Factory parts usually have CAD, but objects without it are common too: suppliers' parts, old jigs.
 

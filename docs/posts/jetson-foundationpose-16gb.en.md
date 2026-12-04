@@ -9,7 +9,7 @@ description: "In Part 2 I wrote that a 16 GB edge computer was proof-of-concept 
 
 # Putting the Robot's Brain on the Edge — A Correction: Reversing the "16 GB Can't Do It" Verdict
 
-> **Field notes · a correction to the "brain on the edge" series.** In [Part 1](jetson-ros2-setup.md) we brought a bare board up to **ROS 2**; in [Part 2](jetson-isaac-foundation-models.md) we stacked **Isaac ROS** and a foundation-model pipeline on top and proved the "grab a new part with no training" picture. And at the end of Part 2 I wrote: *"The proof is done on 16 GB; production wants the next tier up, an AGX Orin 64 GB."* **This post reverses that verdict.**
+> **Chapter 3 · Field Notes · 3/10 (a correction).** In [Part 1](jetson-ros2-setup.md) we brought a bare board up to **ROS 2**; in [Part 2](jetson-isaac-foundation-models.md) we stacked **Isaac ROS** and a foundation-model pipeline on top and proved the "grab a new part with no training" picture. And at the end of Part 2 I wrote: *"The proof is done on 16 GB; production wants the next tier up, an AGX Orin 64 GB."* **This post reverses that verdict.**
 
 Something nagged at me after Part 2. The two heavy models (FoundationStereo, FoundationPose) ran at "walking speed" on the 16 GB edge computer only because the **accelerated engine** (a TensorRT engine — a model pre-baked and optimized for the specific hardware) wouldn't build on 16 GB. So they fell back to a slow, generic path, and I wrote that up as "the 16 GB limit."
 

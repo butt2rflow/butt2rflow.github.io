@@ -9,7 +9,7 @@ description: "How many cameras should a robot cell have, and where? Put fixed th
 
 # How Many Cameras, and Where — When One Wrist Camera Is Enough and When You Need Overhead
 
-> **Robot vision · a design choice.** [Pendant to ROS 2, Part 2](ros2-robot-description.md) covered the design file (URDF), and [Part 4](isaac-ros-gpu.md) GPU planners such as cuMotion. This post takes the question between them: should a camera watch the whole cell so the planner sees everything, or do more cameras only add confusion?
+> **Chapter 1 · How robots see · 3/4.** [Pendant to ROS 2, Part 2](ros2-robot-description.md) covered the design file (URDF), and [Part 4](isaac-ros-gpu.md) GPU planners such as cuMotion. This post takes the question between them: should a camera watch the whole cell so the planner sees everything, or do more cameras only add confusion?
 
 A camera looking down on the whole cell feels reassuring. It sees the table, the jig and the robot, so it seems the planner could just look and avoid everything. Cells that work well on the floor usually go the other way: they narrow what the camera has to see and write the rest down in advance.
 

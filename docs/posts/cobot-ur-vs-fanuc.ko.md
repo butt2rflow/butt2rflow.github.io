@@ -8,7 +8,7 @@ description: "같은 10kg급 코봇인데 Physical AI 준비도는 왜 갈리나
 
 # UR vs 화낙(FANUC) — Physical AI를 가르는 건 스펙이 아니라 '개방성'
 
-> **협동로봇 · 2부.** [1부](cobot-basics.md)에서는 코봇이 무엇이고 왜 다른지를 봤어요. 이번에는 대표 제조사인 **Universal Robots(UR)**와 **화낙(FANUC)**을 나란히 놓고 비교해요. 이 비교를 투자와 연결하는 이야기는 [Physical AI 투자 1부](cobot-investing.md)에서 이어져요.
+> **2장 · 움직이는 법 · 2/6 (협동로봇 2부).** [1부](cobot-basics.md)에서는 코봇이 무엇이고 왜 다른지를 봤어요. 이번에는 대표 제조사인 **Universal Robots(UR)**와 **화낙(FANUC)**을 나란히 놓고 비교해요. 이 비교를 투자와 연결하는 이야기는 [Physical AI 투자 1부](cobot-investing.md)에서 이어져요.
 
 같은 10kg급 협동로봇 두 대를 나란히 놓아봅시다. UR의 **UR10e**와 화낙의 **CRX-10iA/L**. 가반하중, 리치, 반복정밀도… 스펙표만 보면 거의 쌍둥이예요. 가격도 비슷해요. 그러니 "그게 그거 아니야?" 싶죠.
 

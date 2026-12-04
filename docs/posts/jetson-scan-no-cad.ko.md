@@ -9,7 +9,7 @@ description: "FoundationPose는 물체의 CAD 파일이 있어야 자세를 잡�
 
 # 로봇의 뇌를 엣지에 올리기 — 스캔편: CAD 없는 물체를 사진 스무 장으로
 
-> **현장 노트 · 스캔편.** [정정편](jetson-foundationpose-16gb.md)과 [튜닝편](jetson-tuning-licensing.md)에서 FoundationPose는 제조사가 공개한 CAD 파일로 미니 PC의 6-DoF 자세(위치와 방향 모두)를 잡았어요. 그런데 책상 위 마우스는 CAD가 없어서 3D 위치까지만 구하고 멈췄죠. 이번 글은 그 빈칸을 채워요. **CAD가 없으면, 찍어서 만든다.**
+> **3장 · 현장 노트 · 5/10 (스캔편).** [정정편](jetson-foundationpose-16gb.md)과 [튜닝편](jetson-tuning-licensing.md)에서 FoundationPose는 제조사가 공개한 CAD 파일로 미니 PC의 6-DoF 자세(위치와 방향 모두)를 잡았어요. 그런데 책상 위 마우스는 CAD가 없어서 3D 위치까지만 구하고 멈췄죠. 이번 글은 그 빈칸을 채워요. **CAD가 없으면, 찍어서 만든다.**
 
 FoundationPose 같은 모델 기반 자세 추정은 "이 물체가 이렇게 생겼다"는 3D 모델을 입력으로 받아요. 모델이 있으면 처음 보는 물체도 학습 없이 잡지만, 모델이 없으면 시작을 못 해요. 공장 부품은 대개 CAD가 있지만, 협력사 부품이나 오래된 지그처럼 CAD를 구할 수 없는 물체도 흔해요.
 

@@ -8,7 +8,7 @@ description: "Learned policies let a robot learn tasks a person can show but nob
 
 # Learned Policies — Robots That Copy What You Show Them, and Where That Breaks
 
-> **Chapter 4 · Teaching by showing.** In the [Field Notes](jetson-ros2-setup.md) the jobs could be written as coordinates: find the object's pose, plan a path, move. Jobs like pushing a cable into a jig can't. [Choosing a Physical AI Approach](choosing-physical-ai.md) put three designs on one axis. This post is about the far right end, step 4 of the staircase: learned policies. Step 3 below it is geometry or neural perception, where geometry or a neural network finds the part's pose and a planner computes the path.
+> **Chapter 4 · Teaching by showing · 1/2.** In the [Field Notes](jetson-ros2-setup.md) the jobs could be written as coordinates: find the object's pose, plan a path, move. Jobs like pushing a cable into a jig can't. [Choosing a Physical AI Approach](choosing-physical-ai.md) put three designs on one axis. This post is about the far right end, step 4 of the staircase: learned policies. Step 3 below it is geometry or neural perception, where geometry or a neural network finds the part's pose and a planner computes the path.
 
 Imagine writing a TP program that routes a cable into a fixture's groove. The cable bends a little differently every time, and you have to push it in by feel. A handful of points can't capture that. Yet ask a person to show it and anyone can do it in a few seconds.
 

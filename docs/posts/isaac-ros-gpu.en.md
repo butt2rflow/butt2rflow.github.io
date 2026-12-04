@@ -9,7 +9,7 @@ description: "Perception that runs a neural network on every frame and planning 
 
 # From Teach Pendant to ROS 2 (4) — Isaac ROS and cuMotion: Moving the Slow Parts to the GPU
 
-> **From Teach Pendant to ROS 2 · Part 4 of 4 (final).** After [Part 1](ros2-for-robot-programmers.md) on ROS 2's wiring, [Part 2](ros2-robot-description.md) on describing the robot and [Part 3](moveit2-goals-not-points.md) on MoveIt 2, this last part looks at NVIDIA's Isaac ROS, which moves the slow parts to the GPU.
+> **Chapter 2 · How robots move · 6/6 (From Teach Pendant to ROS 2, Part 4, last).** After [Part 1](ros2-for-robot-programmers.md) on ROS 2's wiring, [Part 2](ros2-robot-description.md) on describing the robot and [Part 3](moveit2-goals-not-points.md) on MoveIt 2, this last part looks at NVIDIA's Isaac ROS, which moves the slow parts to the GPU.
 
 Two of the five steps from Part 3 take a long time. Step 1, perception, has to run a neural network (an AI model trained to judge pictures) every time a camera picture comes in, and step 4, planning, has more path candidates to try the more crowded the cell gets. Both repeat the same kind of calculation an enormous number of times, which is exactly what a graphics card (GPU) is good at.
 

@@ -9,7 +9,7 @@ description: "경로 계획이 정말 필요한지부터(자동화 사다리, �
 
 # 티치 펜던트에서 ROS 2로 (3) — MoveIt 2: 점을 가르치는 대신 목표를 준다
 
-> **티치 펜던트에서 ROS 2로 · 4부작 중 3부.** [1부](ros2-for-robot-programmers.md)는 ROS 2의 배선, [2부](ros2-robot-description.md)는 로봇을 ROS에 설명하는 법이었어요. 이번에는 로봇을 목표로 보내는 MoveIt 2예요. [4부](isaac-ros-gpu.md)는 Isaac ROS와 cuMotion이에요.
+> **2장 · 움직이는 법 · 5/6 (티치 펜던트에서 ROS 2로 3부).** [1부](ros2-for-robot-programmers.md)는 ROS 2의 배선, [2부](ros2-robot-description.md)는 로봇을 ROS에 설명하는 법이었어요. 이번에는 로봇을 목표로 보내는 MoveIt 2예요. [4부](isaac-ros-gpu.md)는 Isaac ROS와 cuMotion이에요.
 
 지그를 피해서 부품 위로 가는 TP 프로그램을 짜 본 사람은 경유점을 몇 개씩 넣어 본 적이 있을 거예요. P[2]는 지그 왼쪽 위, P[3]는 지그 바로 위, P[4]는 오른쪽 위. 어느 쪽으로 비켜 갈지 사람이 머릿속으로 정하고, 그 점들을 하나하나 가르치죠.
 

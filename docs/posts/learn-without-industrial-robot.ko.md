@@ -9,7 +9,7 @@ description: "실물 UR이나 화낙을 붙여 배우기는 어렵다. 가상 �
 
 # 실습 노트 (0) — 실물 산업용 로봇 없이 배우기: SO-101과 URSim
 
-> **실습 노트 · 0부.** [현장 노트](jetson-ros2-setup.md)가 제가 가진 장비로 해 본 기록이었다면, 실습 노트는 실물 산업용 로봇 없이도 따라 할 수 있는 연습장 이야기예요. 개념 글([펜던트에서 ROS 2로](ros2-for-robot-programmers.md), [Physical AI를 고르는 법](choosing-physical-ai.md))에서 설명한 것을 직접 해 보며 기록하는 시리즈의 첫 글이에요. 이 글은 연습장을 고르는 계획 글이고, 결과는 해 본 뒤에 써요.
+> **4장 · 보여 주며 가르치기 · 2/2 (실습 노트 0부).** [현장 노트](jetson-ros2-setup.md)가 제가 가진 장비로 해 본 기록이었다면, 실습 노트는 실물 산업용 로봇 없이도 따라 할 수 있는 연습장 이야기예요. 개념 글([펜던트에서 ROS 2로](ros2-for-robot-programmers.md), [Physical AI를 고르는 법](choosing-physical-ai.md))에서 설명한 것을 직접 해 보며 기록하는 시리즈의 첫 글이에요. 이 글은 연습장을 고르는 계획 글이고, 결과는 해 본 뒤에 써요.
 
 ROS 2, MoveIt 2, Isaac ROS를 글로 읽었다면, 다음은 로봇을 직접 움직여 볼 차례예요. 그런데 배우는 단계에서 실물 UR이나 화낙을 붙이기는 쉽지 않아요.
 
@@ -81,7 +81,7 @@ SO-101에서 집기가 실패하면, 비전이 틀렸는지 팔이 부정확했�
 
 ---
 
-**시리즈** · [← 이전 글: 학습 정책](learned-policy-track-b.md) · 다음: 실습 노트 1부, SO-101 조립과 시연 기록 (준비 중) · [다음 장: Physical AI 투자 1부 →](cobot-investing.md)
+**시리즈** · [← 이전 글: 학습 정책](learned-policy-track-b.md) · 다음: 실습 노트 1부, SO-101 조립과 시연 기록 (준비 중) · 이어지는 이야기: [보는 AI 시리즈](aip-robot-senses.md) · 전체 정리: [Physical AI를 고르는 법](choosing-physical-ai.md) · 따로 읽는 장: [Physical AI 투자 1부](cobot-investing.md)
 
 *관련: [펜던트에서 ROS 2로 1부](ros2-for-robot-programmers.md) · [Physical AI를 고르는 법](choosing-physical-ai.md) · [학습 정책](learned-policy-track-b.md) · [현장 노트 1부](jetson-ros2-setup.md) · [실물편](jetson-real-robot-first-move.md) · [카메라는 몇 대, 어디에](camera-placement.md) · [보는 AI 0편, 로봇은 무엇으로 세상을 느낄까](aip-robot-senses.md)*
 

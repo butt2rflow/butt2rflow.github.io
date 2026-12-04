@@ -9,7 +9,7 @@ description: "Pick a robot's depth camera by where it's mounted and how far away
 
 # Which Depth Camera — From Mount Position to Distance, From Distance to Camera
 
-> **Robot Vision · design choices, Part 2.** [How Many Cameras, and Where](camera-placement.md) settled how many cameras to use and where they go. This post picks **which depth camera** to put there.
+> **Chapter 1 · How robots see · 4/4.** [How Many Cameras, and Where](camera-placement.md) settled how many cameras to use and where they go. This post picks **which depth camera** to put there.
 
 On a depth camera's spec sheet the eye goes first to numbers like "up to 10 m" and "1280×800". Pick a camera for a robot's wrist by those numbers and you'll often get it wrong. A wrist camera sees the object at roughly 15–40 cm, and the cameras that see farthest often give no depth at all at that distance. Turn the order around: decide where the camera goes and how far the object will be from there, then pick a camera that suits that distance.
 

@@ -9,7 +9,7 @@ description: "The stack that moved a real UR20 in The Real Robot was attached, u
 
 # Putting the Robot's Brain on the Edge — The Simulators: Three Planners and the Joint Charts
 
-> **Field Notes · The Simulators.** In [The Real Robot](jetson-real-robot-first-move.md) the edge computer moved a real UR20 for the first time, but only by lifting the tool 5 cm and lowering it again, a move kept deliberately tiny. Large detours around obstacles, or comparing planners against each other, are risky to try first on a real arm. So the same stack was attached to two of UR's virtual controllers, **URSim**, to try big moves and planner comparisons in simulation first.
+> **Chapter 3 · Field Notes · 8/10 (The Simulators).** In [The Real Robot](jetson-real-robot-first-move.md) the edge computer moved a real UR20 for the first time, but only by lifting the tool 5 cm and lowering it again, a move kept deliberately tiny. Large detours around obstacles, or comparing planners against each other, are risky to try first on a real arm. So the same stack was attached to two of UR's virtual controllers, **URSim**, to try big moves and planner comparisons in simulation first.
 
 The short version: judged by the tool tip, all three planners reached the goal. The difference showed up in the **joint charts**. This post is about those charts, and about what it took to connect simulators running on a PC to the edge computer.
 

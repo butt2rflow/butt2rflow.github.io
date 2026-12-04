@@ -9,7 +9,7 @@ description: "매 프레임 신경망을 실행하는 인식과 복잡한 경로
 
 # 티치 펜던트에서 ROS 2로 (4) — Isaac ROS와 cuMotion: 느린 부분을 GPU로
 
-> **티치 펜던트에서 ROS 2로 · 4부작 중 4부(완결).** [1부](ros2-for-robot-programmers.md) ROS 2의 배선, [2부](ros2-robot-description.md) 로봇을 ROS에 설명하기, [3부](moveit2-goals-not-points.md) MoveIt 2에 이어, 마지막으로 느린 부분을 GPU로 옮기는 NVIDIA의 Isaac ROS를 봐요.
+> **2장 · 움직이는 법 · 6/6 (티치 펜던트에서 ROS 2로 4부, 마지막).** [1부](ros2-for-robot-programmers.md) ROS 2의 배선, [2부](ros2-robot-description.md) 로봇을 ROS에 설명하기, [3부](moveit2-goals-not-points.md) MoveIt 2에 이어, 마지막으로 느린 부분을 GPU로 옮기는 NVIDIA의 Isaac ROS를 봐요.
 
 3부의 다섯 단계 중 두 곳이 오래 걸려요. 1단계 인식은 카메라 사진이 들어올 때마다 신경망(사진을 보고 판단하도록 학습시킨 AI 모델)을 실행해야 하고, 4단계 계획은 셀이 복잡할수록 시험해 볼 경로 후보가 많아지죠. 둘 다 같은 계산을 엄청나게 많이 반복하는 일이라, 그래픽 카드(GPU)가 잘하는 일이에요.
 

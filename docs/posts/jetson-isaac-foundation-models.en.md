@@ -9,7 +9,7 @@ description: "We put the 'grab a new part with no training' foundation-model pip
 
 # Putting the Robot's Brain on the Edge (2) — Isaac ROS, Foundation Models, Running on the Edge
 
-> **Field notes · "brain on the edge," Part 2.** In [Part 1](jetson-ros2-setup.md) we brought a bare Jetson board up on JetPack and got **ROS 2 running**. This time we stack **Isaac ROS** and a **foundation-model pipeline** on top of it, to see for ourselves whether the "grab a new part with no training" promise really runs on the **small edge computer we already have**.
+> **Chapter 3 · Field Notes · 2/10 ("brain on the edge," Part 2).** In [Part 1](jetson-ros2-setup.md) we brought a bare Jetson board up on JetPack and got **ROS 2 running**. This time we stack **Isaac ROS** and a **foundation-model pipeline** on top of it, to see for ourselves whether the "grab a new part with no training" promise really runs on the **small edge computer we already have**.
 >
 > **Correction note:** this post's hardware verdict ("production wants 64 GB") was later reversed in the [correction](jetson-foundationpose-16gb.md).
 

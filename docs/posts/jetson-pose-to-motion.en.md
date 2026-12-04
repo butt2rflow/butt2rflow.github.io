@@ -9,7 +9,7 @@ description: "Once you know the object's pose, the arm has to move. On the same 
 
 # Putting the Robot's Brain on the Edge — Motion: After the Pose Comes Movement
 
-> **Field Notes · Motion.** From [the correction post](jetson-foundationpose-16gb.md) to [the scanning post](jetson-scan-no-cad.md), everything was on the camera side: give an instruction in words, find the object, and output its 6-DoF pose (position and orientation). But a pose is just numbers, and the robot hasn't moved an inch. This post records tests of **the side that turns a pose into motion**, on the same edge computer.
+> **Chapter 3 · Field Notes · 6/10 (Motion).** From [the correction post](jetson-foundationpose-16gb.md) to [the scanning post](jetson-scan-no-cad.md), everything was on the camera side: give an instruction in words, find the object, and output its 6-DoF pose (position and orientation). But a pose is just numbers, and the robot hasn't moved an inch. This post records tests of **the side that turns a pose into motion**, on the same edge computer.
 
 The [From Teach Pendant to ROS 2](ros2-for-robot-programmers.md) series covered the concepts: MoveIt 2 and planners in [Part 3](moveit2-goals-not-points.md), the GPU planner cuMotion and the nvblox obstacle map in [Part 4](isaac-ros-gpu.md). This time I ran them on the Orin NX 16GB and checked them **with numbers**. For one day I thought the obstacle map was wrong; the next day it turned out the check was wrong. That detour is here too.
 

@@ -9,7 +9,7 @@ description: "컨트롤러는 자기 로봇을 이미 알지만 ROS에는 알려
 
 # 티치 펜던트에서 ROS 2로 (2) — 로봇을 ROS에 설명하기
 
-> **티치 펜던트에서 ROS 2로 · 4부작 중 2부.** [1부](ros2-for-robot-programmers.md)에서 ROS 2가 노드와 메시지로 된 배선이라는 걸 봤어요. 이번에는 그 배선에 로봇을 연결하는 법이에요. [3부](moveit2-goals-not-points.md)는 MoveIt 2, [4부](isaac-ros-gpu.md)는 Isaac ROS와 cuMotion이에요.
+> **2장 · 움직이는 법 · 4/6 (티치 펜던트에서 ROS 2로 2부).** [1부](ros2-for-robot-programmers.md)에서 ROS 2가 노드와 메시지로 된 배선이라는 걸 봤어요. 이번에는 그 배선에 로봇을 연결하는 법이에요. [3부](moveit2-goals-not-points.md)는 MoveIt 2, [4부](isaac-ros-gpu.md)는 Isaac ROS와 cuMotion이에요.
 
 화낙 컨트롤러는 자기가 어떤 로봇에 붙어 있는지 이미 알아요. 팔 길이, 관절 범위, 모터 특성이 출고 때부터 입력돼 있고, 펜던트에서는 UFRAME과 UTOOL만 정해 주면 되죠.
 

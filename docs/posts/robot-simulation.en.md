@@ -9,7 +9,7 @@ description: What "trained in simulation" really means for FoundationStereo and 
 
 # Why Robots Learn in a 'Fake World' First
 
-*A deep-dive side-branch of the robot-vision series. It digs into the aside that [Inside the Models](inside-the-models.md) and [Model Anatomy](model-anatomy.md) kept dropping — "these models were trained in simulation."*
+*Deep dive · inside the models 3/3. It digs into the aside that [Inside the Models](inside-the-models.md) and [Model Anatomy](model-anatomy.md) kept dropping — "these models were trained in simulation."*
 
 Across the earlier posts I kept slipping past one sentence: "FoundationStereo and FoundationPose
 were trained in simulation." It nagged at me every time. Here I was, telling a story about robots

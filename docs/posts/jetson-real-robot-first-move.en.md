@@ -9,7 +9,7 @@ description: "Up to the motion post, the robot was simulated hardware. This time
 
 # Putting the Robot's Brain on the Edge — The Real Robot: An Edge Computer Moves a Real Arm for the First Time
 
-> **Field Notes · real robot.** The [motion post](jetson-pose-to-motion.md) checked planning, the obstacle map and the link between them, but the robot stayed **simulated hardware** to the end: a stand-in that only pretends to follow commands. Then a UR20 happened to be sitting idle, so I connected the same edge computer to it. This is the record of an edge computer moving a real robot arm for the first time.
+> **Chapter 3 · Field Notes · 7/10 (The Real Robot).** The [motion post](jetson-pose-to-motion.md) checked planning, the obstacle map and the link between them, but the robot stayed **simulated hardware** to the end: a stand-in that only pretends to follow commands. Then a UR20 happened to be sitting idle, so I connected the same edge computer to it. This is the record of an edge computer moving a real robot arm for the first time.
 
 With a real robot, one mistake can hurt a person or the equipment. So instead of connecting everything at once, I broke it into small steps. It started with a link that can't send commands at all, went as far as moving one joint by 5°, and only then executed a cuMotion-planned move. Here are the steps and what caught me on each.
 

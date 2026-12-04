@@ -8,7 +8,7 @@ description: "Two 10 kg-class cobots, nearly identical on paper — so why does 
 
 # UR vs FANUC — For Physical AI, What Decides Isn't Specs, It's Openness
 
-> **Cobot series · Part 2 of 2.** [Part 1](cobot-basics.md) covered what a cobot is and why it's different. This part puts the two leading makers, **Universal Robots (UR)** and **FANUC**, side by side. Turning this comparison into an investing view continues in [Investing in Physical AI, Part 1](cobot-investing.md).
+> **Chapter 2 · How robots move · 2/6 (Cobots, Part 2).** [Part 1](cobot-basics.md) covered what a cobot is and why it's different. This part puts the two leading makers, **Universal Robots (UR)** and **FANUC**, side by side. Turning this comparison into an investing view continues in [Investing in Physical AI, Part 1](cobot-investing.md).
 
 Set two 10 kg-class cobots side by side: UR's **UR10e** and FANUC's **CRX-10iA/L**. Payload, reach, repeatability… on the spec sheet they're near twins. The prices are close too. So — same thing, right?
 

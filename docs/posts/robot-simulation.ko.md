@@ -9,7 +9,7 @@ description: FoundationStereo·FoundationPose가 "시뮬레이션으로 배웠�
 
 # 로봇은 왜 '가짜 세계'에서 먼저 배우나 — 시뮬레이션과 sim-to-real
 
-> **로봇 비전 · 심화편 곁가지.** [심화 1부](inside-the-models.md)와 [심화 2부](model-anatomy.md)에서 여러 번 지나가듯 나온 한마디, "이 모델들은 시뮬레이션으로 배웠다"를 정면으로 파고들어요.
+> **심화 · 모델 안쪽 3/3.** [심화 1부](inside-the-models.md)와 [심화 2부](model-anatomy.md)에서 여러 번 지나가듯 나온 한마디, "이 모델들은 시뮬레이션으로 배웠다"를 정면으로 파고들어요.
 
 앞선 글들에서 "FoundationStereo와 FoundationPose는 시뮬레이션으로 학습했다"는 문장을
 여러 번 설명 없이 지나갔어요. 로봇이 현실에서 물체를 잡는 이야기를 하면서, 정작 그 능력은

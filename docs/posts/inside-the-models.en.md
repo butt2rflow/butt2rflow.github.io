@@ -9,7 +9,7 @@ description: What the three models in a robot-vision pipeline (FoundationStereo,
 
 # Inside the Three Models — Prying the Lids Off Three Boxes
 
-*Robot vision · Deep dive, Part 1. If the [overview](stereo-to-grasp.md) told you **what** the boxes do, this piece **opens the lids.***
+*Deep dive · inside the models 1/3, read apart from the main line. If the [overview](stereo-to-grasp.md) told you **what** the boxes do, this piece **opens the lids.***
 
 > **How to read this**
 >

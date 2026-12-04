@@ -8,7 +8,7 @@ description: "The same spot has different numbers depending on who you ask — t
 
 # Frames & Transforms — How a Robot Knows Where to Grab
 
-> **Robot Vision · basics, Part 2.** [Part 1](stereo-to-grasp.md) was about how the robot *sees* a part. This one is about how it turns "I see it there" into "…so my arm should move *here*."
+> **Chapter 1 · How robots see · 2/4.** [Part 1](stereo-to-grasp.md) was about how the robot *sees* a part. This one is about how it turns "I see it there" into "…so my arm should move *here*."
 
 In [Part 1](stereo-to-grasp.md), the pipeline gave us the part's position and orientation — its **pose** — but in the *camera's* point of view. That's not where the robot lives. The robot moves in its *own* frame. So there's one more idea to cross, and it's the same geometry behind self-driving cars, AR filters, and every camera-guided arm — worked out long before any of them existed.
 

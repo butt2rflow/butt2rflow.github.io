@@ -9,7 +9,7 @@ description: The inner workings of FoundationStereo, SAM 2, and FoundationPose, 
 
 # Model Anatomy — Unfolding Three Networks' Blueprints
 
-*Robot vision · Deep dive, Part 2. If [Part 1](inside-the-models.md) was about "why they were designed that way," this piece is about "what's inside."*
+*Deep dive · inside the models 2/3. If [Part 1](inside-the-models.md) was about "why they were designed that way," this piece is about "what's inside."*
 
 > **How to read this**
 >

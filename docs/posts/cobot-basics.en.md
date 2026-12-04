@@ -8,7 +8,7 @@ description: "Why industrial robots lived behind a fence, and how cobots stepped
 
 # What Is a Collaborative Robot (Cobot)? — Why Robots Stepped Out of the Cage
 
-> **Cobot series · Part 1 of 2.** This one covers *what a cobot is and why it's different*. [Part 2](cobot-ur-vs-fanuc.md) compares UR and FANUC, and the investing angle continues in [Investing in Physical AI, Part 1](cobot-investing.md).
+> **Chapter 2 · How robots move · 1/6 (Cobots, Part 1).** This one covers *what a cobot is and why it's different*. [Part 2](cobot-ur-vs-fanuc.md) compares UR and FANUC, and the investing angle continues in [Investing in Physical AI, Part 1](cobot-investing.md).
 
 Walk into a factory and most robots are behind bars. Yellow fencing, a red e-stop, a sign that says "open the door and it halts." Inside, the arm moves with a speed and force no human could match — and that speed and force is exactly **why it has to be caged.** Stand next to it and you're in danger.
 

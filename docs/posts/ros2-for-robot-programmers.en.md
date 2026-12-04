@@ -9,7 +9,7 @@ description: "A ROS 2 introduction for people who have programmed robots in TP o
 
 # From Teach Pendant to ROS 2 (1) — One Robot Program Becomes a Conversation Between Programs
 
-> **From Teach Pendant to ROS 2 · Part 1 of 4.** A series for people who have programmed robots but never used ROS. Part 1 covers ROS 2 itself, [Part 2](ros2-robot-description.md) how you describe a robot to ROS (URDF, TF2, ros2_control, RViz), [Part 3](moveit2-goals-not-points.md) motion planning with MoveIt 2, and [Part 4](isaac-ros-gpu.md) Isaac ROS and cuMotion (perception and planning on the GPU).
+> **Chapter 2 · How robots move · 3/6 (From Teach Pendant to ROS 2, Part 1).** A series for people who have programmed robots but never used ROS. Part 1 covers ROS 2 itself, [Part 2](ros2-robot-description.md) how you describe a robot to ROS (URDF, TF2, ros2_control, RViz), [Part 3](moveit2-goals-not-points.md) motion planning with MoveIt 2, and [Part 4](isaac-ros-gpu.md) Isaac ROS and cuMotion (perception and planning on the GPU).
 
 If you have typed `J P[1] 100% FINE` on a FANUC pendant or written `movej` on a UR, you already know the fundamentals of robot programming. You teach points, you sequence them, and you use I/O signals to keep in time with the rest of the cell.
 

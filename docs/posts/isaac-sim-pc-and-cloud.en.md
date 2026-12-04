@@ -9,7 +9,7 @@ description: "URSim in The Simulators imitates the robot controller. This time N
 
 # Putting the Robot's Brain on the Edge — Isaac Sim: A Virtual Work Cell on a 3090 PC and the Cloud
 
-> **Field Notes · Isaac Sim.** URSim in [The Simulators](jetson-ursim-planners.md) imitates the **robot controller**. The driver and protective stops behave like the real thing, but there's no physics, no objects and no camera. That post ended by saying that whether depth drops out on a shiny part, or a gripped part slips, "is Isaac Sim's job". This time I put Isaac Sim on an RTX 3090 PC that was sitting idle, and on a cloud GPU.
+> **Chapter 3 · Field Notes · 9/10 (Isaac Sim).** URSim in [The Simulators](jetson-ursim-planners.md) imitates the **robot controller**. The driver and protective stops behave like the real thing, but there's no physics, no objects and no camera. That post ended by saying that whether depth drops out on a shiny part, or a gripped part slips, "is Isaac Sim's job". This time I put Isaac Sim on an RTX 3090 PC that was sitting idle, and on a cloud GPU.
 
 The short version: the 3090 PC was enough. The cloud GPU wasn't faster; its value was keeping the PC free and running several machines at once. This post collects the numbers measured along the way and the traps hit.
 

@@ -9,7 +9,7 @@ description: "First, whether you need path planning at all (the automation ladde
 
 # From Teach Pendant to ROS 2 (3) — MoveIt 2: Give a Goal Instead of Teaching Points
 
-> **From Teach Pendant to ROS 2 · Part 3 of 4.** [Part 1](ros2-for-robot-programmers.md) covered ROS 2's wiring and [Part 2](ros2-robot-description.md) how to describe a robot to ROS. This part is MoveIt 2, which sends the robot to a goal. [Part 4](isaac-ros-gpu.md) covers Isaac ROS and cuMotion.
+> **Chapter 2 · How robots move · 5/6 (From Teach Pendant to ROS 2, Part 3).** [Part 1](ros2-for-robot-programmers.md) covered ROS 2's wiring and [Part 2](ros2-robot-description.md) how to describe a robot to ROS. This part is MoveIt 2, which sends the robot to a goal. [Part 4](isaac-ros-gpu.md) covers Isaac ROS and cuMotion.
 
 If you've written a TP program that goes around a fixture to reach a part, you've probably added a few via points. P[2] up and to the left of the fixture, P[3] right above it, P[4] up and to the right. A person decides in their head how the robot should get around, then teaches those points one by one.
 

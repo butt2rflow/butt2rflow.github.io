@@ -9,7 +9,7 @@ description: "On the same Orin NX 16GB, the foundation-model chain went from 11.
 
 # Putting the Robot's Brain on the Edge — Tuning: From 11 Seconds to 4
 
-> **Field Notes · Tuning.** In [the correction post](jetson-foundationpose-16gb.md), one Orin NX 16GB ran the whole chain: text prompt → detection → mask → depth → 6-DoF pose. This post takes the next two questions: **how much faster can it go**, and **can you put it in a product**.
+> **Chapter 3 · Field Notes · 4/10 (Tuning).** In [the correction post](jetson-foundationpose-16gb.md), one Orin NX 16GB ran the whole chain: text prompt → detection → mask → depth → 6-DoF pose. This post takes the next two questions: **how much faster can it go**, and **can you put it in a product**.
 
 A chain that runs and a chain you can use on a line are separated by two thresholds. The first is speed. Eleven seconds per object is fine for a demo but slow next to a production line. The second is licensing. Many of the best models in this field are released first as lab code, and several of them come with a "research and evaluation only" condition. However fast and accurate they are, that condition keeps them out of equipment you sell.
 

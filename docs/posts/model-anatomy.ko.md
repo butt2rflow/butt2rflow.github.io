@@ -9,7 +9,7 @@ description: FoundationStereo·SAM 2·FoundationPose의 내부 구조를 논문 
 
 # 모델 해부 — 세 네트워크의 설계도를 펼치다
 
-> **로봇 비전 · 심화 2부.** [심화 1부](inside-the-models.md)가 "왜 그렇게 설계됐나"였다면, 이 글은 "안에 무엇이 들어 있나"예요.
+> **심화 · 모델 안쪽 2/3.** [심화 1부](inside-the-models.md)가 "왜 그렇게 설계됐나"였다면, 이 글은 "안에 무엇이 들어 있나"예요.
 
 > **이 글을 읽는 법**
 >

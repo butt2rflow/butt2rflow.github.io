@@ -9,7 +9,7 @@ description: "A controller already knows its robot; ROS has to be told. URDF as 
 
 # From Teach Pendant to ROS 2 (2) — Describing the Robot to ROS
 
-> **From Teach Pendant to ROS 2 · Part 2 of 4.** [Part 1](ros2-for-robot-programmers.md) showed ROS 2 as wiring made of nodes and messages. This part connects a robot to that wiring. [Part 3](moveit2-goals-not-points.md) covers MoveIt 2, [Part 4](isaac-ros-gpu.md) Isaac ROS and cuMotion.
+> **Chapter 2 · How robots move · 4/6 (From Teach Pendant to ROS 2, Part 2).** [Part 1](ros2-for-robot-programmers.md) showed ROS 2 as wiring made of nodes and messages. This part connects a robot to that wiring. [Part 3](moveit2-goals-not-points.md) covers MoveIt 2, [Part 4](isaac-ros-gpu.md) Isaac ROS and cuMotion.
 
 A FANUC controller already knows which robot it's attached to. Arm lengths, joint ranges and motor characteristics are loaded at the factory, and on the pendant you only set UFRAME and UTOOL.
 
