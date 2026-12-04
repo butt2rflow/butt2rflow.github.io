@@ -43,7 +43,7 @@ Running llama.cpp directly instead of Ollama unlocks **MTP**. A small extra head
 
 The same Qwen4 ran at 112 tokens per second on Ollama, 116 on llama.cpp, and 178 with MTP on. 74% of the guessed tokens were accepted. GPU memory even dropped a little, to 22–23 GB. My old main model, Qwen3.8 on Ollama 0.40.11, ran at 57, so on the same card this is roughly three times faster.
 
-The bridge's local slot now uses this setup. The server starts on the first request in 18 seconds and shuts itself down after 30 idle minutes to free the GPU. I ran reading, a thinking question, a photo check, a drawing, a Korean summary and a `claude-local` search once each; all finished correctly.
+The bridge's local slot now uses this setup. On the first request the server comes up and answers in about 18 seconds, and it shuts itself down after about 30 idle minutes to free the GPU. While a `claude-local` window is open it stays up. I ran reading, a thinking question, a photo check, a drawing, a Korean summary and a `claude-local` search once each; all finished correctly.
 
 ## Did it get smarter? The same tests for all three
 
@@ -58,7 +58,7 @@ Most other tests were about the same or better.
 | Job | Qwen4 | Qwen3.8 27B | Qwen3.6 35B |
 |---|---|---|---|
 | Web research, 7 questions | 6 right, 1 honest "not found" | mostly "not found" | invented an institution |
-| `claude-local` search, 20 facts | about 18, 291 s | 19, 1,155 s | 16, then stopped |
+| `claude-local` search, 20 facts | about 18, 291 s | 19, 1,155 s | 16; on one question it looped through 48 tool calls and was cut off |
 | Reading scanned text, 3 pages | 56/56 | all right | all right |
 | Drawing question | hole size and thread depth both right, 7 s | depth wrong, 13 s | misread the diameter |
 | Checking 7 photos | read the text well but missed a photo from the wrong place, 15 s | caught the most, 49 s | many false alarms |
@@ -83,7 +83,7 @@ With Qwen4 about as fast as 3.6 and as accurate as 3.8, there was no reason to k
 
 I thought about keeping one as a spare and decided not to. Coding already goes to Codex through the [work bridge](ai-workbench-routing.md), and when the local model is busy or stuck, hosted Claude Code takes over. With one local model there is also only one way it can claim the GPU, which keeps things simple.
 
-The adoption came with a house clean-up too: clearing old training checkpoints and unused images took free disk space from 165 GB to 576 GB.
+The adoption came with a house clean-up too: clearing old training checkpoints and unused images took free disk space from 165 GB to 576 GB, even after downloading the 33 GB new model file.
 
 ## Sharing one GPU by message
 

@@ -27,4 +27,4 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sa
 <text class="sm" x="24" y="282">Qwen3.8 27B</text>
 <rect x="200" y="269" width="366" height="18" rx="4" style="fill:var(--amber)"/>
 <text class="v" x="574" y="283">1,155 · 19/20</text>
-<text class="st" x="24" y="318">One run each. About the same number right; very different time taken.</text></svg>
+<text class="st" x="24" y="318">One run each; the 3.8 search value is from October on the older Ollama. Similar scores, very different times.</text></svg>

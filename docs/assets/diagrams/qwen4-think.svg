@@ -27,4 +27,4 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sa
 <text class="sm" x="24" y="282">Qwen3.8 27B</text>
 <rect x="200" y="269" width="366" height="18" rx="4" style="fill:var(--amber)"/>
 <text class="v" x="574" y="283">1,155 · 19/20</text>
-<text class="st" x="24" y="318">한 번씩 잰 값이에요. 맞힌 개수는 비슷하고, 걸린 시간이 크게 달라요.</text></svg>
+<text class="st" x="24" y="318">한 번씩 잰 값이에요. 아래 3.8 값은 10월 옛 Ollama 결과예요. 맞힌 개수는 비슷하고 시간이 크게 달라요.</text></svg>
