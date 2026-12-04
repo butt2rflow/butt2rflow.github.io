@@ -9,7 +9,7 @@ description: "I brought Qwen4-35B-A3B onto my RTX 3090 about three hours after i
 
 # Adopting Qwen4: One Model on One RTX 3090
 
-In [Reading a 1,069-page book with local AI](local-llm-reading.md) my RTX 3090 was raising two Qwens. Qwen3.8 27B took the jobs that had to stay faithful to the source, and Qwen3.6 35B took the ones that had to be fast. After I built the [work bridge](ai-workbench-routing.md), long reading went to the bridge's "local Qwen" slot.
+In [Reading a 1,069-page book with local AI](local-llm-reading.md) my RTX 3090 shared the work between two Qwen models. Qwen3.8 27B took the jobs that had to stay faithful to the source, and Qwen3.6 35B took the ones that had to be fast. After I built the [work bridge](ai-workbench-routing.md), long reading went to the bridge's "local Qwen" slot.
 
 Then Qwen4-35B-A3B came out. I started downloading about three hours after release, and sighed as soon as I saw the file: the 4-bit Ollama build (numbers squeezed down to shrink the model) was 36 GB. A 3090 has 24 GB. My first call was "this one won't fit in the house."
 
@@ -100,7 +100,7 @@ So the two Claude sessions took turns by message. The local-LLM side asked, "Cou
 - The grading script had two bugs (an upper-case key, bold text). I checked those answers by hand and counted them as right.
 - GPU memory with very long inputs (64K tokens and up) is not measured yet.
 
-The direction was still clear. The new family member fit the house and took over the place two models used to share.
+The direction was still clear. The new family member fit the house and took over the work two models used to share.
 
 ---
 
