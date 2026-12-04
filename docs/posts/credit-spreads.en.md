@@ -1,12 +1,12 @@
 ---
-title: "Reading Credit Spreads as an Indicator — The Index Is Calm While the Bottom Already Moves"
+title: "Reading Credit Spreads as an Indicator — The Index Spread Is Low While the Bottom Already Moves"
 date: 2026-08-31
 tags: [credit, credit-spreads, high-yield, OAS, CDS, default-risk, macro, indicator]
 lang: en
 description: HY spreads sit near their lowest in history while the CCC–B gap widens — reading late-cycle risk from dispersion rather than the index, and tracking it on FRED even though you can't trade CDS
 ---
 
-# Reading Credit Spreads as an Indicator — The Index Is Calm While the Bottom Already Moves
+# Reading Credit Spreads as an Indicator — The Index Spread Is Low While the Bottom Already Moves
 
 Equity people watch the VIX. But there's a market that gets scared earlier, and more honestly, than stocks do. **The bond market.**
 
@@ -22,7 +22,7 @@ This post is about how to read that signal — and why someone who can't buy a s
 
 - US high-yield (HY) spreads sit around **260bp** (2.6 percentage points), among the lowest in history. Against a long-run median near 450bp, **you're barely paid for default risk.**
 - Convert the spread to a default probability (the credit triangle) and you get an implied default rate of about **4.3%**. The actual realized rate is about 4.0%. **The risk premium is essentially zero.**
-- The real signal isn't the index — it's **dispersion.** The gap between the lowest tier (CCC) and single-B has widened over 150bp this year, to about **750bp.** The index is calm; the lowest tier is already repricing.
+- The real signal isn't the index — it's **dispersion.** The gap between the lowest tier (CCC) and single-B has widened over 150bp this year, to about **750bp.** The index spread is low; the lowest tier is already repricing.
 - **You can't trade CDS.** It's an over-the-counter institutional market with million-dollar minimums. So it's an indicator to **read**, not a tool to trade.
 - You can track it daily on FRED. One trap, though — since April 2026 these series show **only the last three years.** Long-run context needs your own logging.
 - OAS isn't a pure credit spread. It mixes in a **liquidity premium and a call-option adjustment**, which makes it a blunter gauge than CDS.
@@ -106,7 +106,7 @@ Right now only one of them is moving: CCC.
 
 The gap between CCC and single-B is now near **750bp** — over 150bp of widening this year. Yet the index (260bp) and single-B (275bp) both remain near the floor.
 
-![Dispersion across ratings — the index is calm while the CCC−B gap widens](../assets/diagrams_en/credit-dispersion.svg)
+![Dispersion across ratings — the index spread is low while the CCC−B gap widens](../assets/diagrams_en/credit-dispersion.svg)
 
 How can the index sit still while only CCC widens? Because **the upper tiers are holding it down.** BB and single-B make up a large share of the index weight, and both stay tight, so the average stays low. The average water is fine. But **the cold water is already coming in along the deepest bottom.**
 
@@ -178,7 +178,7 @@ To put it to work:
 
 - **The direction of dispersion over the level.** That HY sits at 260bp matters less than whether the CCC−B gap is **widening** — that's what shows insurance on the lowest ratings getting pricier. It's not a timing signal for *when* things break, but the structure — thin pay, open downside — is clear.
 - **A spread is a state, not a forecast.** Tight doesn't mean "about to blow up" — it means "you're thinly paid right now." Tight spreads can persist for a long time. But in that state the **downside dwarfs the upside**: there's little room to tighten from 260bp and a lot of room to widen (600bp+ in stress).
-- **Read it alongside the VIX.** When equity vol is quiet but credit dispersion widens, the two markets are telling different stories. The bond side is usually the honest one first.
+- **Read it alongside the VIX.** When equity vol is quiet but credit dispersion widens, the two markets are telling different stories.
 
 ---
 
@@ -195,7 +195,7 @@ To put it to work:
 | **Tracking** | Rating-level OAS on FRED. `CCC−B = BAMLH0A3HYC − BAMLH0A2HYB` |
 | **Trap** | Since 2026-04 FRED shows only 3 years → log your own daily |
 
-**The one thing to remember**: in credit, risk gets re-priced from the **edges** first, not the index. If high yield looks calm as a whole but the CCC−B gap is widening, that's the market saying something it hasn't said out loud yet. You can't buy CDS — but you can read that thermometer, free, every day.
+**The one thing to remember**: in credit, risk gets re-priced from the **edges** first, not the index. If the high-yield index spread looks low but the CCC−B gap is widening, that's the market saying something it hasn't said out loud yet. You can't buy CDS — but you can read that thermometer, free, every day.
 
 ---
 

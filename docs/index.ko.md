@@ -186,7 +186,7 @@ title: Home
 
 - [**COT 리포트**](posts/cot.md) — 선물시장에서 기관의 의중 읽기
 - [**FedWatch Tool**](posts/fedwatch.md) — Fed Fund 선물로 금리 예측하기
-- [**신용 스프레드를 지표로 읽기**](posts/credit-spreads.md) — 지수는 잠잠한데 CCC−B 격차는 확대, CDS 못 사도 FRED로 읽는 후기 사이클 신호
+- [**신용 스프레드를 지표로 읽기**](posts/credit-spreads.md) — 지수 스프레드는 낮은데 CCC−B 격차는 확대, CDS 못 사도 FRED로 읽는 후기 사이클 신호
 - [**채권시장의 VIX — MOVE 지수**](posts/move-index.md) — 미 국채 금리의 공포 게이지, %가 아닌 bp, VIX와 갈라질 때가 신호
 - [**시장 심리 변동성 지수**](posts/implied-correlation.md) — COR3M, IV Surface, Delta Skew + TradingView Pine Script
 

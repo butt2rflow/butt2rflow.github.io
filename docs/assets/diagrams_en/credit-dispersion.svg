@@ -1,6 +1,6 @@
 <svg width="100%" viewBox="0 0 680 430" xmlns="http://www.w3.org/2000/svg" role="img">
-<title>Dispersion across credit ratings — the index and single-B are calm while only CCC widens</title>
-<desc>This year the broad high-yield index (about 260bp) and single-B (about 275bp) both sit near the bottom, nearly flat. CCC-and-lower alone climbs steeply to over 1,000bp, pushing the CCC−B gap past 700bp. The index looks calm, but the lowest rating is already repricing.</desc>
+<title>Dispersion across credit ratings — the index and single-B stay low while only CCC widens</title>
+<desc>This year the broad high-yield index (about 260bp) and single-B (about 275bp) both sit near the bottom, nearly flat. CCC-and-lower alone climbs steeply to over 1,000bp, pushing the CCC−B gap past 700bp. The index spread looks low, but the lowest rating is already repricing.</desc>
 <style>
 :root { --tp:#3d3d3a; --ts:#73726c; --br:#d6d3c8; }
 text { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
@@ -30,7 +30,7 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "M
 
 <text class="th" x="250" y="104">CCC &amp; lower — widening alone</text>
 <text class="s" x="300" y="258" text-anchor="middle">Single-B ~275bp</text>
-<text class="th" x="270" y="296">HY index ~260bp — calm</text>
+<text class="th" x="270" y="296">HY index ~260bp — low</text>
 
 <text class="s" x="486" y="180" text-anchor="middle">CCC−B gap</text>
 <text class="s" x="486" y="196" text-anchor="middle">~750bp (+150bp this yr)</text>
@@ -44,5 +44,5 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "M
 <text class="s" x="206" y="401">Single-B</text>
 <rect x="280" y="392" width="10" height="10" rx="2" fill="#D85A30" opacity="0.9"/>
 <text class="s" x="298" y="401">CCC &amp; lower</text>
-<text class="s" x="392" y="401">— index &amp; single-B calm, only CCC widens</text>
+<text class="s" x="392" y="401">— index &amp; single-B low, only CCC widens</text>
 </svg>

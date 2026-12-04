@@ -308,7 +308,7 @@ def _credit_state(hy_bp: float, gap_ytd_bp: float) -> tuple[str, str]:
     caution, not stress. A widening CCC-B gap is an early stress signal."""
     level_state = ("danger" if hy_bp >= 500       # blowing out = credit stress
                    else "caution" if hy_bp >= 400  # widening toward stress
-                   else "ok")                       # low/normal = calm credit market (the "trap")
+                   else "ok")                       # low/normal = thin compensation, not safety (the "trap")
     gap_state = "danger" if gap_ytd_bp >= 100 else ("caution" if gap_ytd_bp >= 30 else "ok")
     return level_state, gap_state
 
@@ -1806,7 +1806,7 @@ def render_credit_dispersion(series: dict, out_path: Path):
 
 def render_credit_card_ko(cd: dict) -> list[str]:
     lvl, gap = _credit_state(cd["hy"], cd["gap_ytd"])
-    lvl_label = {"ok": "낮음 (평온)", "caution": "확대 — 경계", "danger": "급확대 — 신용 스트레스"}[lvl]
+    lvl_label = {"ok": "낮음 (보상 얇음)", "caution": "확대 — 경계", "danger": "급확대 — 신용 스트레스"}[lvl]
     gap_label = {"ok": "안정", "caution": "확대 조짐", "danger": "확대 중"}[gap]
     stamp = f" · {cd['date']} 기준" + ("" if cd.get("live") else " (스냅샷)")
     return [
@@ -1818,7 +1818,7 @@ def render_credit_card_ko(cd: dict) -> list[str]:
         "",
         "| 신호 | 값 | 상태 |",
         "|:-----|---:|:-----|",
-        f"| **HY OAS** (지수 레벨) | {cd['hy']:.0f}bp | {EMOJI[lvl]} {lvl_label} |",
+        f"| **HY OAS** (지수 레벨) | {cd['hy']:.0f}bp | {'⚪' if lvl == 'ok' else EMOJI[lvl]} {lvl_label} |",  # low HY is not 🟢-safe
         f"| **CCC−B 격차** (분산) | {cd['gap']:.0f}bp | {EMOJI[gap]} {gap_label} |",
         f"| 올해 격차 변화 | {cd['gap_ytd']:+.0f}bp | — |",
         "",
@@ -1826,7 +1826,7 @@ def render_credit_card_ko(cd: dict) -> list[str]:
         "",
         *(["![등급별 스프레드 추이 — HY · 단일B · CCC](assets/diagrams/credit_dispersion.png)", ""]
           if cd.get("series") else []),
-        f"<small>*ICE BofA 등급별 OAS (FRED){stamp}. 지수가 잠잠해도 CCC−B 격차가 "
+        f"<small>*ICE BofA 등급별 OAS (FRED){stamp}. 지수 스프레드가 낮아도 CCC−B 격차가 "
         "벌어지면 바닥 등급의 신용 보험료가 이미 오르는 중(시점 예측 아님) · "
         "[자세히 →](posts/credit-spreads.md)*</small>",
         "",
@@ -1835,7 +1835,7 @@ def render_credit_card_ko(cd: dict) -> list[str]:
 
 def render_credit_card_en(cd: dict) -> list[str]:
     lvl, gap = _credit_state(cd["hy"], cd["gap_ytd"])
-    lvl_label = {"ok": "Low (calm)", "caution": "Widening — caution", "danger": "Blowing out — credit stress"}[lvl]
+    lvl_label = {"ok": "Low (thin compensation)", "caution": "Widening — caution", "danger": "Blowing out — credit stress"}[lvl]
     gap_label = {"ok": "Stable", "caution": "Widening", "danger": "Widening fast"}[gap]
     stamp = f" · as of {cd['date']}" + ("" if cd.get("live") else " (snapshot)")
     return [
@@ -1847,7 +1847,7 @@ def render_credit_card_en(cd: dict) -> list[str]:
         "",
         "| Signal | Value | State |",
         "|:-------|------:|:------|",
-        f"| **HY OAS** (index level) | {cd['hy']:.0f}bp | {EMOJI[lvl]} {lvl_label} |",
+        f"| **HY OAS** (index level) | {cd['hy']:.0f}bp | {'⚪' if lvl == 'ok' else EMOJI[lvl]} {lvl_label} |",  # low HY is not 🟢-safe
         f"| **CCC−B gap** (dispersion) | {cd['gap']:.0f}bp | {EMOJI[gap]} {gap_label} |",
         f"| Gap change this year | {cd['gap_ytd']:+.0f}bp | — |",
         "",
@@ -1855,7 +1855,7 @@ def render_credit_card_en(cd: dict) -> list[str]:
         "",
         *(["![Credit spreads by rating — HY · single-B · CCC](assets/diagrams_en/credit_dispersion.png)", ""]
           if cd.get("series") else []),
-        f"<small>*ICE BofA OAS by rating (FRED){stamp}. Even with a calm index, a widening "
+        f"<small>*ICE BofA OAS by rating (FRED){stamp}. Even with a low index spread, a widening "
         "CCC−B gap means credit insurance on the lowest ratings is already getting pricier (not a timing call) · "
         "[Read more →](posts/credit-spreads.md)*</small>",
         "",

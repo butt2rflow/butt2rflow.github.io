@@ -186,7 +186,7 @@ Math- and data-driven investment principles. In an age where AI dominates market
 
 - [**The COT Report**](posts/cot.md) — Reading institutional intent in the futures market
 - [**The FedWatch Tool**](posts/fedwatch.md) — Pricing rate moves with Fed Funds futures
-- [**Reading Credit Spreads as an Indicator**](posts/credit-spreads.md) — The index is calm while the CCC−B gap widens; a late-cycle signal you can read on FRED without trading CDS
+- [**Reading Credit Spreads as an Indicator**](posts/credit-spreads.md) — The index spread is low while the CCC−B gap widens; a late-cycle signal you can read on FRED without trading CDS
 - [**The Bond Market's VIX — MOVE Index**](posts/move-index.md) — the fear gauge for Treasury yields; in bp not %, and the divergence from VIX is the signal
 - [**Market-Sentiment Volatility Indices**](posts/implied-correlation.md) — COR3M, the IV Surface, Delta Skew + a TradingView Pine Script
 

@@ -29,6 +29,13 @@ The monthly review (`scripts/review_briefs.py`) proposes changes to it as a PR, 
 | Display only | VX curve M2−M1 (< 0 = backwardation) | not used in the state call | removed from 🔴 2026-11-01 (adds nothing beyond VIX/VIX3M and VVIX; see Findings) |
 | Display only | Pre-market flip read (`amp_pre`), 0DTE gamma (`gex0`) | not used in the state call | added 2026-10-30, collecting data |
 
+## State labels (2026-12-04, Jae)
+- 🟢 is **"스트레스 신호 없음" / "no implied-vol stress signal"**, not "calm". At VIX 16–25 a 🟢 day still has a 33–35% chance of a −2% drawdown within 10 sessions (backfill), and in November 2026 four 🟢 days (11-10 → 11-13) were followed by −8% to −9%. Don't open a 🟢 commentary with relief ("stress has eased", "insurance has cooled"); state what is absent, then what is still elevated (realized vol above VIX, VolVol, amplifier).
+- 🟡's parenthesis says VIX is low, not that the market is calm (no "still": it hints at a coming rise).
+
+## VRP reading rule (2026-12-04, Jae)
+- VRP < 0 carries no information in the backfill (31% [25–39], 50 episodes, Holm 1.00). Right after a large move it mostly means that move is still inside the 20-day realized-vol window. Write "a recent large move is still in the 20-day window" ("최근 큰 움직임이 20일 창에 남아 있다"), not "insurance can't keep up with risk" or "insurance is cheap".
+
 ## Reading rules from the blog's indicator posts (added 2026-10-26)
 The home dashboard links each indicator to a post the owner wrote and checked. The commentary reads each indicator the way its post does and must not contradict it. Where a post and this playbook's backfill findings differ, follow the findings and name the post section in the monthly review as one to update. Fix the post itself, don't keep two readings. Each rule below was checked against the post text. When a post changes, update this section in the same commit. In the commentary, state the rule itself ("MOVE 80–120 is the normal band"); never cite the blog, a post or this playbook as the source.
 
@@ -43,9 +50,10 @@ The home dashboard links each indicator to a post the owner wrote and checked. T
 ## Credit spreads (display only, added 2026-10-26)
 - Read the **level** and the **gap between ratings** separately. HY OAS (level) can stay low while CCC widens away from B and BBB. Then the index hides that the bottom of the market is being repriced on its own.
 - The brief shows HY as a number (no 🟢: low is not safe), CCC−B with its change this year (🟡 ≥ +30bp, 🔴 ≥ +100bp, the dashboard's `_credit_state`), and CCC−BBB (bottom of HY vs bottom of investment grade) with its change this year and 1-year percentile.
-- When the CCC−B gap is 🟡/🔴 or CCC−BBB is at or above the 1-year 90th percentile, the commentary must not call credit "stable". It says the index is calm but the lowest ratings are widening on their own, and whether that agrees with the other stress signals.
+- When the CCC−B gap is 🟡/🔴 or CCC−BBB is at or above the 1-year 90th percentile, the commentary must not call credit "stable". It says the index spread is low (thin compensation) but the lowest ratings are widening on their own, and whether that agrees with the other stress signals.
 - **Why** the gap widens (defaults, sectors, news) is out of scope. Say how unusual it is, not what caused it.
 - A low HY level is **thin compensation, not safety** (blog post `credit-spreads`: HY near its historic low means implied default ≈ realized default, so almost no risk premium). Don't write "calm" or "stable" for a low HY number.
+- Settled 2026-12-04 (Jae): never call the HY index "calm"/"잠잠"/"평온". Write "the index spread is low" ("지수 스프레드는 낮지만"); the dashboard card says 낮음 (보상 얇음).
 - Read it with VIX, as the post says: calm equity vol plus widening credit dispersion means the two markets disagree. Say that plainly; don't pick a side.
 - These states are dashboard rules, not tested against SPX outcomes here. They are not used in the 🟢/🟡/🔴 call. Credit is not in the backfill: since 2026-04 FRED serves only the last 3 years of these ICE BofA series, so a test needs the live logs to accumulate.
 
@@ -57,7 +65,7 @@ Daily rows overlap (10/20-session windows), so judge by **episodes** (runs more 
 |---|---|---|---|---|---|---|
 | 🔴 Stress | 888 | 87 | 40% [32–46] | 37% / 43% | 12% | +2.8% |
 | 🟡 Hedging | 1,014 | 104 | 23% [18–27] | 19% / 27% | 4% | +1.4% |
-| 🟢 Calm | 2,147 | 43 | 26% [22–31] | 22% / 32% | 5% | +1.2% |
+| 🟢 No stress signal | 2,147 | 43 | 26% [22–31] | 22% / 32% | 5% | +1.2% |
 
 (Current rules, with VVIX as a 1-year percentile. All days: 28% [25–32]. Refreshed in the 2026-11 review on the backfill through 2026-11-02. Only small moves since the 2026-10 refresh: 🟡 22% → 23%, 🔴 P(≤−5%) 13% → 12%, day/episode counts and CIs by a point. No conclusion changed.)
 
@@ -123,7 +131,7 @@ Daily rows overlap (10/20-session windows), so judge by **episodes** (runs more 
   - The session's SPX high–low is not in the outcome log, so the second half can't be answered yet; it needs that field.
 - **Pre-market input freshness (new 2026-11):** the 11-25 and 11-30 briefs used stale ES quotes (11/25 23:55 ET and 11/30 21:47 ET). 11-30 had no pre-market VIX, and its ES−SPX basis was 1.77 vs 12.76 the session before. Check holiday and schedule handling, and whether a stale ES timestamp should suppress or flag the `amp_pre` line.
 - **Put/call and VRP thresholds:** VRP is in the backfill, and neither tested cutoff differs from all days: VRP < 0 is 31% [25–39], 50 episodes, Holm 1.00; VRP 1-year top 20% is 33% [26–39], 91 episodes, Holm 0.63. In November VRP < 0 came right after large moves still inside the 20-day realized-vol window (11-05 −4.4%, the swings around 11-20), so a negative VRP there partly reflects the trailing window, not cheap insurance. Put/call now has history: see the 2026-12 put/call finding (Cboe per-session files from 2019-10).
-- **Credit wording conflict (new 2026-11):** the credit section asks for "the index is calm but the lowest ratings are widening" and also says not to write "calm" for a low HY number. November commentary used "지수는 잠잠하지만" (11-03, 11-09, 11-12, 11-13, 11-27). A person should settle one wording in the Credit section.
+- **Credit wording conflict (new 2026-11) — settled 2026-12-04:** low HY is never "calm"; see the Credit section. Was: the credit section asked for "the index is calm but the lowest ratings are widening" and also says not to write "calm" for a low HY number. November commentary used "지수는 잠잠하지만" (11-03, 11-09, 11-12, 11-13, 11-27). A person should settle one wording in the Credit section.
 - **Event window for hedges (new 2026-11):** lens 2 sets no window for attributing VIX9D/VIX or SKEW to event hedges.
   - In November the commentary ruled out events 14–19 days away as outside the 9-day window (11-20, 11-24, 11-25 at D-14).
   - It called events 11–14 days away close enough to be mixed in (11-04, 11-27, 11-30).
