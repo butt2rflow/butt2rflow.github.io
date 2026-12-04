@@ -18,7 +18,8 @@ Env:
     FRED_API_KEY        optional; credit OAS falls back to the CSV endpoint
     BRIEF_SCHEDULE      the cron string that fired (github.event.schedule);
                         set only on the late GitHub backup slot, which keeps
-                        the 07:30-ET slot and stays silent if already briefed
+                        the 07:30-ET slot, runs only 07:30-16:00 ET on a
+                        weekday, and stays silent if already briefed
                         (the on-time trigger is cron-job.org, no schedule)
 """
 from __future__ import annotations
@@ -71,15 +72,26 @@ STRESS_VVIX_PCT = 0.90
 # ============================================================
 # Schedule gate
 # ============================================================
-def should_send_now(schedule: str | None) -> bool:
+BACKUP_START = (7, 30)   # New York time; the backup never beats the on-time brief
+BACKUP_END = (16, 0)     # after the close the data would be tonight's, not this morning's
+
+
+def should_send_now(schedule: str | None, now: datetime | None = None) -> bool:
     """GitHub cron is UTC with no DST. Both '30 11' and '30 12' are scheduled;
     keep the one that lands at 07:30 New York time (2h before the US open)
-    today. Manual runs always send."""
+    today. GitHub fires these hours late, sometimes not until the evening or
+    the next pre-dawn, so the backup also has to run between 07:30 and 16:00
+    New York time on a weekday; outside that window it would either pre-empt
+    the next on-time brief or brief this evening's close as if it were the
+    morning's. Manual runs always send."""
     if not schedule:
         return True
+    now = (now or datetime.now(timezone.utc)).astimezone(NY)
     utc_hour = int(schedule.split()[1])
-    offset_h = int(datetime.now(NY).utcoffset().total_seconds() // 3600)
-    return (utc_hour + offset_h) % 24 == 7
+    offset_h = int(now.utcoffset().total_seconds() // 3600)
+    if (utc_hour + offset_h) % 24 != 7:
+        return False
+    return now.weekday() < 5 and BACKUP_START <= (now.hour, now.minute) < BACKUP_END
 
 
 # ============================================================
@@ -980,7 +992,7 @@ def main():
         return
 
     if not should_send_now(os.environ.get("BRIEF_SCHEDULE")):
-        print("Not 07:30 New York time for this cron slot — skipping.")
+        print("Not this morning's 07:30-ET slot, or outside 07:30-16:00 New York time — skipping.")
         return
 
     d = collect()

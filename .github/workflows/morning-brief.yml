@@ -9,6 +9,8 @@ name: Morning volatility brief
 # it stays silent when the on-time run already briefed this close, and
 # otherwise sends a brief marked as late. GitHub cron is UTC with no DST, so
 # both slots are listed and morning_brief.py keeps the one that is 07:30 ET.
+# A backup that lands outside 07:30-16:00 ET (evening, next pre-dawn) is
+# dropped: it used to brief that evening's close and pre-empt the next morning.
 
 on:
   schedule:
