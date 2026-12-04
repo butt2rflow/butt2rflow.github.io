@@ -272,6 +272,7 @@ Hands-on notes from installing AI tools, measuring them and putting them to work
 - [**Claude Directs, Codex Does the Work: A Bridge to Save Claude Usage**](posts/ai-workbench-routing.md) — I gave Codex a job, kept the claim ticket, and learned why the first two runs never reached a model.
 - [**Why I Used LTX for the Robot Arm and H3 for the Classroom**](posts/ltx-vs-h3.md) — While making a promo on one RTX 3090, I watched the robot arm’s base and the edge of the classroom screen.
 - [**From Prompt to Graph: The Five Layers of AI Engineering**](posts/ai-engineering-layers.md) — What each layer solves, what you build there, and which one to fix when you get stuck.
+- [**Motion from 3D, Looks from References**](posts/ai-video-previs.md) — Isaac Sim and Blender set the motion; reference images gave H3 and LTX the looks.
 
 ---
 
