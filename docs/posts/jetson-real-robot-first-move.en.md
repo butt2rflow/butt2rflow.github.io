@@ -15,15 +15,7 @@ With a real robot, one mistake can hurt a person or the equipment. So instead of
 
 *(An R&D record of the same Jetson Orin NX 16GB as the earlier posts, connected directly to a UR20 cobot running PolyScope X. For every motion step a person stood at the cell holding the enabling switch, and only very small moves were made at low speed. No real task, contact or force was involved.)*
 
----
-
-## 30-second summary
-
-- **It went up in steps.** Read-only link → factory calibration → one joint ±5° → a cuMotion-planned move. Each step started only after the previous one passed.
-- **One calibration file removes 4 mm.** The tool position computed from the standard model was 3.95 mm off from what the robot reports; with this robot's factory calibration it was 0.06 mm. A simulator never shows this gap.
-- **The first planned move arrived within 0.1 mm of its goal.** Tool up 5 cm and back down. Planning took 1.3 s; execution waited for a person's OK.
-- **Three traps.** Upgrade only the driver and it crashes on the first command because it no longer matches the control packages. At an 18% speed slider a 5-second trajectory takes 28 seconds. cuMotion quietly adds a floor at the base-plane height unless you give it obstacles of your own.
-- **A person stands between planning and execution.** The plan shows the joint changes first, runs only when a person allows it, and stale plans are refused.
+A real robot can hurt someone with one mistake, so I climbed in steps: a read-only connection, one joint by 5°, then a planned motion. One factory calibration file removed a 4 mm error, and the first planned move arrived 0.1 mm from its target. A person always stands between planning and execution.
 
 ---
 
@@ -146,7 +138,7 @@ Universal Robots, UR, UR20, PolyScope, URCap and URSim are trademarks of Univers
 
 </details>
 
-**Series** · [← Previous: Motion, After the Pose Comes Movement, Planning Around an Obstacle Map](jetson-pose-to-motion.md) · [Next: The Simulators, three planners on two URSims →](jetson-ursim-planners.md)
+**Series** · [← Previous: Motion, after the pose comes movement](jetson-pose-to-motion.md) · [Next: The Simulators, three planners and the joint charts →](jetson-ursim-planners.md)
 
 *Related: [UR vs FANUC: openness](cobot-ur-vs-fanuc.md) · [Pendant to ROS 2, Part 2: URDF, ros2_control](ros2-robot-description.md) · [Pendant to ROS 2, Part 4: Isaac ROS and cuMotion](isaac-ros-gpu.md) · [Frames & Transforms](frames-transforms.md) · [How Many Cameras, and Where](camera-placement.md) · [Try it: Hands-on Notes (0), SO-101 and URSim](learn-without-industrial-robot.md)*
 

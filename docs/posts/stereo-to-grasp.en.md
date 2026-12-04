@@ -23,16 +23,7 @@ The whole pipeline answers exactly one question:
 
 Answer that precisely enough and a robot can pick the part up. Let me show you how three pre-trained AI models, chained one after another, get there — and why simulation is the trick that makes it all possible.
 
----
-
-## In 30 seconds
-
-- A robot picks a part by answering one question: **where is it, and how is it rotated** — six numbers.
-- The old way was to train a custom model **per part**, which took weeks each and needed hand-labelled photos.
-- The new way chains **three "foundation models"** you *prompt* instead of train: **FoundationStereo** (how far?), **Segment Anything / SAM 2** (which pixels?), **FoundationPose** (where & how turned?). Then a planner moves the arm.
-- They work on parts they've **never seen** (zero-shot) because they were trained on **enormous simulated datasets** with the lighting and clutter randomized.
-- Simulation is the unlock: in a simulator the computer already knows the perfect answer for every pixel, so **labels are free** and no real robot has to move to collect them.
-- The whole thing runs **locally, offline**, on a small on-cell computer — no cloud.
+It used to take weeks of training a dedicated model for every part. Now three foundation models, FoundationStereo, SAM 2 and FoundationPose, chained together pick parts they have never seen, with no training. The key was simulation data, where the labels come for free.
 
 ---
 

@@ -19,18 +19,7 @@ This is the story of building that "somewhere." Standing up the stack that becom
 
 Physical AI is really about "AI moving into the robot." The place that AI actually **lands** is this edge computer. So this isn't a glamorous story; it's a story of grinding at the bottom of the stack. If it saves someone else the same grinding, good.
 
----
-
-## In 30 seconds
-
-- **Edge AI = running the perceive→act loop on a small computer next to the cell, with no cloud.** That computer is a **Jetson** (NVIDIA's edge GPU board).
-- **Hardware:** Jetson **Orin NX 16GB** + an **NVMe SSD** (effectively required). Perception models and Docker images are too big for an SD card.
-- **JetPack** (Jetson's OS + drivers + CUDA bundle) **6** flashed → Ubuntu 22.04 / CUDA 12.6. (Deliberately 6, *not* the newest 7 — more stable, thicker support.) The first walls show up here.
-- **ROS 2 Humble** via apt — the common language of robot software. This part was relatively smooth.
-- **The biggest wall:** `pip install torch` pulls the wrong CUDA build and won't run → you have to get it from a Jetson-specific index. The point where desktop instincts betray you.
-- **The big picture:** heavy **training on a desktop or cloud GPU**, **inference on the Jetson.** ROS 2 is the on-ramp to the next step, **Isaac ROS** — which is Part 2.
-- **Why it went fast:** I started by opening **SSH on the Jetson so an agentic AI (2nd-gen — Claude) could reach the edge computer directly.** Every time I hit a wall, it read the logs and worked through it, so this went far faster than doing it alone.
-- *This is a general Jetson setup experience, not a specific field deployment.*
+Edge AI means running perception through to action on a small computer next to the cell, with no cloud. I put JetPack 6 and ROS 2 Humble on a Jetson Orin NX 16GB, and the biggest wall was `pip install torch` pulling the wrong CUDA build. Much of the setup was solved by an AI I let in over SSH, reading the logs as it went.
 
 ---
 

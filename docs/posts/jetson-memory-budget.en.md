@@ -15,18 +15,7 @@ One 16 GB box turned out to be tight. With continuous tracking, memory ran out i
 
 *(R&D on the same Jetson Orin NX 16GB as the earlier posts. The camera and perception were real, tracking a mini PC on a desk. The robot was **URSim (a UR12e simulator)**; no real robot moved.)*
 
----
-
-## 30-second summary
-
-- **On a Jetson, CPU and GPU share one pool of memory.** What the GPU holds can't be swapped out, so a full pool can freeze the whole Jetson. The tests stopped themselves when available memory fell below 1 GB.
-- **Motion alone was fine for 7.6 hours.** 98.2% success, 12 ms replies with no drift, about 4.1 GB in total.
-- **With perception added and continuous tracking, it stopped after 26 minutes.** In a dark office, 0.93 GB was left. The biggest block was the FoundationPose container (6.7 GB per Docker).
-- **Leaner settings bought 1 h 10 min.** The cuMotion settings save 1.3 GB with motion alone, but alongside perception cuMotion already sits near 2.5 GB, so they made little difference. All 8 CPU cores were saturated for the hour.
-- **Taking one pose per cycle held for 24 hours.** 2,398 of 2,399 poses succeeded, about 4 s each, including 15.5 hours after the lights went off. Perception and motion peaks take turns instead of overlapping. But the lowest free memory was 1.18 GB, less than 0.2 GB above the 1 GB warning line. Run again the same way after the Jetson had been up for 9 days, it reached the stop line in 3 hours. Perception had been piling up memory over hours, and restarting perception alone gave 2.4 GB back.
-- **Idle threads were burning the CPU.** Putting spinning threads to sleep and feeding cuMotion joint states at 50 Hz took the load average from about 7 to 2–3 and no-plan over the box from 16% to 6–9%. A back-to-back comparison, 4 hours each under the same conditions, gave 12.9% against 6.2%. With retries added, the failures that remained fell to 0.7% of cycles. Memory didn't shrink.
-- **The UR driver didn't die from link drops.** The cause was the rclcpp inside the Isaac ROS 3.2 Humble container image. It carries one change that upstream ROS 2 Humble doesn't have, and with it an action server sometimes throws and the process ends. With a workaround patch the driver ran 24 hours without dying once. Restarts that hung were fixed by moving the driver to UDP.
-- **A real cell wouldn't put it all on one 16 GB box.** Split it across two Jetsons, use a bigger Jetson (AGX Orin 32/64 GB), slim perception down, or design for one pose per cycle. Loading cuMotion only for fault recovery leaves about 7.5 GB free on one 16 GB box in normal running.
+With perception and motion on one 16 GB Jetson, tracking an object continuously ran out of memory in a little over an hour. The culprit was perception, not cuMotion as I had expected, and getting the pose once per cycle instead held for 24 hours. A real cell wouldn't put everything on one 16 GB board; it would split the load or make it lighter.
 
 ---
 
@@ -290,4 +279,4 @@ That's the end of the Field Notes. They started from an empty Jetson and went th
 
 ---
 
-**Series** · [← Previous: Isaac Sim, a virtual work cell on an RTX 3090 PC and a cloud GPU](isaac-sim-pc-and-cloud.md) · [Next chapter: Teaching by showing, Learned Policies →](learned-policy-track-b.md)
+**Series** · [← Previous: Isaac Sim, a virtual work cell on a 3090 PC and the cloud](isaac-sim-pc-and-cloud.md) · [Next chapter: Teaching by showing, Learned Policies →](learned-policy-track-b.md)

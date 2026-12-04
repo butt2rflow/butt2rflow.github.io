@@ -21,16 +21,7 @@ So I put it on one directly, the **Jetson Orin NX 16 GB** that was kicking aroun
 
 *(As in Part 1, this is a general edge-R&D experience, not a specific field deployment.)*
 
----
-
-## The 30-second version
-
-- **A foundation model = a big general model you don't have to train for your specific object.** No collecting data and retraining every time you bring in a new part — that's the appeal.
-- **Four stages:** depth (FoundationStereo) → mask (SAM 2) → **6-DoF pose (FoundationPose)** → path (cuMotion). The real star of "new part, no training" is **one stage, FoundationPose** — it's the only one that takes a CAD.
-- **What we proved:** dense depth on an unseen scene; a clean mask of an electric drill (score 0.86); 6-DoF pose tracked across 300+ frames each on **two swapped CADs** (a bottle, an electric drill); a collision-free 7-axis path in 210 ms — all on our own Orin NX.
-- **Speed:** the light stereo model (ESS, 44 frames/sec) and the path planner (cuMotion, 210 ms) run at usable speed today. The two heavy models run at seconds per frame on this small edge computer — a walk, not a sprint — which is no flaw if a pick can take a few seconds.
-- **Hardware:** the concept is proven on this 16 GB edge computer. To run the whole pipeline **at full speed on one edge computer** in production, the next rung — the **AGX Orin 64 GB** ($1,999) — is the answer. (This verdict was reversed in the [correction](jetson-foundationpose-16gb.md): 16 GB could build the engines and run the whole chain after all.)
-- *Heavy training on a desktop/cloud, inference on the edge — Part 1's big picture holds here too.*
+This time I put Isaac ROS and the foundation-model pipeline (depth → mask → 6-DoF pose → path) on the Jetson and ran it on scenes it had never seen. The light stereo model and path planning ran at working speed, but the two heavy models took seconds per frame, walking pace. This post's conclusion that real use needs 64GB was overturned in the next post, the correction.
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Putting the Robot's Brain on the Edge — The Simulators: Three Planners on Two URSims, and What the Joint Charts Say"
+title: "Putting the Robot's Brain on the Edge — The Simulators: Three Planners and the Joint Charts"
 nav_title: "Simulators · URSim and three planners"
 date: 2026-10-03
 tags: [physical-ai, jetson, isaac-ros, cumotion, moveit2, ompl, pilz, ursim, universal-robots, ros2, edge-ai, field-notes]
@@ -7,7 +7,7 @@ lang: en
 description: "The stack that moved a real UR20 in The Real Robot was attached, unchanged, to two URSims (a UR12e on PolyScope 5 and a UR20 on PolyScope X). Running the same demo with cuMotion, Pilz and OMPL, all three got the tool to its goal, but the joint chart showed OMPL turning a wrist about 510° to travel 10 cm. cuMotion didn't always take the same route either, and OMPL without a floor sent the tool 0.68 m below the robot's base. Plus how to connect PC simulators to the edge computer and the traps along the way. Field Notes: The Simulators."
 ---
 
-# Putting the Robot's Brain on the Edge — The Simulators: Three Planners on Two URSims, and What the Joint Charts Say
+# Putting the Robot's Brain on the Edge — The Simulators: Three Planners and the Joint Charts
 
 > **Field Notes · The Simulators.** In [The Real Robot](jetson-real-robot-first-move.md) the edge computer moved a real UR20 for the first time, but only by lifting the tool 5 cm and lowering it again, a move kept deliberately tiny. Large detours around obstacles, or comparing planners against each other, are risky to try first on a real arm. So the same stack was attached to two of UR's virtual controllers, **URSim**, to try big moves and planner comparisons in simulation first.
 
@@ -15,20 +15,7 @@ The short version: judged by the tool tip, all three planners reached the goal. 
 
 *(An R&D record on the same Jetson Orin NX 16GB as the earlier posts. Every robot in this post is a **simulator**; none of these scripts was used on a real arm.)*
 
----
-
-## 30-second summary
-
-- **The real robot's stack, with simulators instead.** The UR driver, cuMotion and MoveIt 2 (OMPL and Pilz) drove both a UR12e simulator on PolyScope 5 and a UR20 simulator on PolyScope X.
-- **The tool got there every time; the joints did not agree.** For the same 10 cm move, Pilz LIN stayed within 0.1 mm of a straight line, while OMPL reached within 1 mm of the goal but detoured the tool 1–1.9 m, and on the UR12e turned the last wrist joint **about 510°**. On a real arm, cables and hoses would wind up.
-- **With OMPL, the trouble comes after.** The next run started from a folded pose with a protective stop (C403). The cause is UR's wrist-clamping rule, which the ROS robot model doesn't include. Checking every plan and adding the rule to cuMotion's collision model took risky plans from 58 to 0.
-- **Soak test:** motion alone ran 7.6 h at 98.2% success, 12 ms replies with no drift, cuMotion memory flat at 3.8 GB (not a leak). But the driver occasionally dies, so it needs supervision (the cause is the rclcpp in the Isaac ROS 3.2 Humble image, covered in [Memory](jetson-memory-budget.md)), and about 8% of box detours find no plan, so it needs retries and a fallback.
-- **Add perception on the same 16 GB and memory runs out.** With continuous object tracking it hit the memory floor after 26 minutes, and after 1 h 10 min even with leaner settings. Perception, not cuMotion, filled the memory. A run that takes one pose per cycle held for 24 hours, a dark night included.
-- **cuMotion is smooth, but not identical every time.** It cleared the box on a 50 cm move by about 199 mm. The same request, though, went over the box once and around it another time (clearance 93–199 mm).
-- **Put the floor in every request.** Without one, OMPL sent the UR20's tool 0.68 m below its base, and the simulator needed a restart after a protective stop.
-- **Connect PC simulators with a reverse SSH tunnel.** Simulators in Docker inside WSL aren't visible from outside. One tunnel opened outward from the PC connected them, with no admin rights and no firewall change.
-- **To only watch, Lichtblick on Windows.** No WSL, 3D and charts in one window. Make it read-only at the bridge, not in the viewer.
-- **The edge computer isn't a real-time OS.** The UR driver must answer every 2 ms, and with heavy containers running alongside, the connection dropped in the middle of a move.
+I kept the stack I used on the real robot and swapped only the robot for simulators, then made big moves with three planners. All three got the tool to the target, but the joint plots looked nothing alike, and OMPL turned the wrist about 510° and set off a protective stop. In long runs motion alone was fine, but adding perception to the same 16 GB ran out of memory.
 
 ---
 
@@ -219,7 +206,7 @@ Universal Robots, UR, UR12e, UR20, PolyScope, URSim and URCap are trademarks of 
 
 </details>
 
-**Series** · [← Previous: The Real Robot, an edge computer moves a real arm for the first time](jetson-real-robot-first-move.md) · [Next: Isaac Sim, a virtual work cell on an RTX 3090 PC and a cloud GPU →](isaac-sim-pc-and-cloud.md)
+**Series** · [← Previous: The Real Robot, an edge computer moves a real arm for the first time](jetson-real-robot-first-move.md) · [Next: Isaac Sim, a virtual work cell on a 3090 PC and the cloud →](isaac-sim-pc-and-cloud.md)
 
 *Related: [Pendant to ROS 2, Part 3: MoveIt 2](moveit2-goals-not-points.md) · [Pendant to ROS 2, Part 4: Isaac ROS and cuMotion](isaac-ros-gpu.md) · [Motion](jetson-pose-to-motion.md) · [Try it: Hands-on Notes (0), SO-101 and URSim](learn-without-industrial-robot.md) · [UR vs FANUC: openness](cobot-ur-vs-fanuc.md)*
 

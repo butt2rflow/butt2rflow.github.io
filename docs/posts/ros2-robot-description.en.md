@@ -1,5 +1,5 @@
 ---
-title: "From Teach Pendant to ROS 2 (2) — Describing the Robot to ROS: URDF, TF2, ros2_control, RViz"
+title: "From Teach Pendant to ROS 2 (2) — Describing the Robot to ROS"
 nav_title: "Part 2 · URDF, TF2, ros2_control"
 date: 2026-09-28
 tags: [physical-ai, ros2, urdf, tf2, ros2-control, rviz, robotics]
@@ -7,7 +7,7 @@ lang: en
 description: "A controller already knows its robot; ROS has to be told. URDF as the robot's blueprint, TF2 as the home of UFRAME and UTOOL, ros2_control for swapping in only the robot-specific layer, and RViz for checking it all by eye. Part 2 of 4."
 ---
 
-# From Teach Pendant to ROS 2 (2) — Describing the Robot to ROS: URDF, TF2, ros2_control, RViz
+# From Teach Pendant to ROS 2 (2) — Describing the Robot to ROS
 
 > **From Teach Pendant to ROS 2 · Part 2 of 4.** [Part 1](ros2-for-robot-programmers.md) showed ROS 2 as wiring made of nodes and messages. This part connects a robot to that wiring. [Part 3](moveit2-goals-not-points.md) covers MoveIt 2, [Part 4](isaac-ros-gpu.md) Isaac ROS and cuMotion.
 
@@ -19,16 +19,7 @@ ROS is different. It's an ordinary program on a PC, so at first it knows nothing
 
 This post works through the four rows of that picture from the top.
 
----
-
-## The 30-second version
-
-- **URDF** is the robot's blueprint file: the chain of links (rigid parts) and joints, joint ranges and 3D shapes. The arm comes from the maker; you attach the gripper and camera.
-- **robot_state_publisher** combines the blueprint with the live joint angles to work out where every part of the robot is.
-- **TF2** is the frame manager. It plays the role of UFRAME and UTOOL, but instead of picking a few by number, it connects all the frames into a tree. Converting a position the camera saw into robot coordinates is TF2's job too.
-- **ros2_control** splits motor control into layers. The controller that follows trajectories is the same for every robot; only the hardware interface at the bottom differs.
-- For tables and fixtures, trust **measurement** over CAD: simple boxes with a margin for collision, positions from a 3-point touch, kept in a version-controlled config.
-- **RViz** shows all of this in 3D. It's where you catch mistakes before the robot moves.
+To connect a robot to ROS you first give it the robot's drawing (URDF), add the joint angles to compute where every part is (robot_state_publisher), and keep the frames joined as a tree (TF2). ros2_control splits motor control into layers so only the bottom one changes per robot, and RViz is where you catch mistakes before anything moves.
 
 ---
 

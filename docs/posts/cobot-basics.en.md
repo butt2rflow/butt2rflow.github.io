@@ -16,16 +16,7 @@ Then, at some point, you start seeing arms that move **right next to the operato
 
 This is the story of what a cobot actually is, how it differs from a traditional industrial robot, and why it reshaped automation over the last fifteen years.
 
----
-
-## In 30 seconds
-
-- A **traditional industrial robot** is fast, strong, and precise — and therefore **dangerous.** You separate it from people with a safety fence (a cage).
-- A **cobot** is built to work **in the same space as people, without a fence.** It limits its own force and speed so a collision won't injure you.
-- International standards define this — **ISO 10218** (robot and system safety) and **ISO/TS 15066** (the force and pressure limits for collaborative work). There are four collaborative methods; UR cobots primarily use **power-and-force limiting (PFL).**
-- A cobot's real weapon isn't performance — it's **ease.** Teaching by grabbing the arm (freedrive) collapsed the cost of deploying a robot, so **small manufacturers** could finally automate.
-- The price is being **slower, weaker, and shorter-reach.** So cobots don't *replace* high-volume lines — they **expand automation** into work that was never economical to automate.
-- The category was created by **Universal Robots (UR), whose first commercial cobot shipped in 2008**; the incumbent's answer is **FANUC's CRX** line.
+Traditional industrial robots are fast and strong, which is why they live behind fences. Cobots limit their own force and speed so they can work next to people without a fence, and their real weapon isn't performance but how **easy** they are to teach by hand. They are slower and weaker, and they widen automation into places it never reached.
 
 ---
 

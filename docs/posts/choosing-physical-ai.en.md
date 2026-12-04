@@ -16,15 +16,7 @@ description: "Three designs that turn what a camera sees into robot motion (geom
 
 > **Reading order.** The posts follow the order I actually went through it. It starts with parts a robot couldn't pick, then ① **[How robots see](stereo-to-grasp.md)**: how a robot sees and knows where to grasp → ② **[How robots move](cobot-basics.md)**: which arm carries those eyes, and moving it from software instead of a pendant → ③ **[Field Notes](jetson-ros2-setup.md)**: what happened on a real edge computer and a real robot → ④ **[Teaching by showing](learned-policy-track-b.md)**: how to teach a job you can't write down as coordinates. For what's inside the models, read the [deep dives](inside-the-models.md); for where the money goes, read [Physical AI Investing](cobot-investing.md) on its own. Each chapter's last post leads into the next chapter, and the map at the end lists every post.
 
----
-
-## The 30-second version
-
-- There are three designs from camera to motion: **geometry** (fitting CAD to the point cloud, no neural networks), **neural perception** (a network finds the pose, a planner computes the path) and **learned policy** (a policy learned from demonstrations). Geometry is the baseline that perceives without neural networks; the other two are the paths that use them. In the field they're often called, in order, classical (model-based), a modular pipeline and end-to-end learning.
-- The further right, the more is learned and the harder it is to look inside. Taught-point automation sits at the far left, step 1.
-- You choose by **asking questions in order**: can it be fixed, does it only shift in the plane, can it be described with geometry, can a person demonstrate it. Stop at the step where the answer is yes.
-- Geometry vs neural perception comes down to **engineer hours per new part**; real step 4 is a **hybrid**.
-- The real criterion isn't whether something is non-deterministic but **whether its failures can be detected**. That's why acceptance changes from "it repeats" to "X of N succeed, and it knows when it failed."
+There are three designs that turn what a camera sees into motion: geometry, neural perception, and learned policies. The further right you go, the more of it is learned and the harder it is to look inside. To choose, ask in order: can it be fixtured, does only the position on a plane change, can it be written as geometry, can a person demonstrate it. Stop at the first yes. And the real test isn't whether a design is non-deterministic, it's **whether you can tell when it fails**.
 
 ---
 

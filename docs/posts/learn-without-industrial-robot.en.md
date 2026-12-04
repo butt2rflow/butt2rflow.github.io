@@ -17,14 +17,7 @@ Once you've read about ROS 2, MoveIt 2 and Isaac ROS, the next step is moving a 
 
 This post compares the ones available, what each teaches, and what carries over to a real robot.
 
----
-
-## The 30-second version
-
-- There are two broad kinds of practice ground: virtual controllers that run the real controller software, **URSim** (UR) and **ROBOGUIDE** (FANUC), and **SO-101**, a small real teaching arm.
-- What they teach barely overlaps. Industrial drivers and safety setup on URSim; cameras, physics and learning from demos on SO-101.
-- Task logic, frames, how to use MoveIt and vision code carry straight over to a real robot; you only swap the blueprint (URDF), driver and MoveIt configuration. Real safety certification and payloads are learned only on the real thing.
-- A Jetson Orin NX is the ROS 2 brain for both, and the next six parts will write up what actually happens.
+You can practise without a real industrial robot. There are simulators that run the real controller software (URSim, ROBOGUIDE) and the small physical teaching arm SO-101. They teach almost completely different things: industrial drivers and safety on URSim, cameras and learning from demonstrations on the SO-101.
 
 ---
 

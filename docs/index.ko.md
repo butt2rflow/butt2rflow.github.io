@@ -208,7 +208,7 @@ title: Home
 
 **1장 · 보는 법**
 
-- [**스테레오 비전에서 목표물 잡기까지**](posts/stereo-to-grasp.md) — 로봇은 목표한 사물을 어떻게 발견하는가
+- [**스테레오 비전에서 목표물 잡기까지**](posts/stereo-to-grasp.md) — 로봇은 처음 보는 부품을 어떻게 찾나
 - [**좌표계와 변환**](posts/frames-transforms.md) — 로봇은 어디를 잡을지 어떻게 아는가
 - [**카메라는 몇 대, 어디에**](posts/camera-placement.md) — 손목 하나로 충분할 때와 오버헤드가 필요할 때
 - [**어떤 3D 카메라를**](posts/depth-camera-selection.md) — 장착 위치에서 거리로, 거리에서 카메라로

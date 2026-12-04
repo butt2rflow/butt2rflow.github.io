@@ -17,17 +17,7 @@ Then, digging through the forums, I found **success cases on the same 16 GB boar
 
 *(As in Parts 1 and 2, this is general edge-R&D experience, not a specific field deployment.)*
 
----
-
-## The 30-second version
-
-- **Part 2's verdict ("16 GB is proof-only, production needs 64 GB") was an overstatement.** On the same 16 GB, the FoundationPose engine **builds** and the node **runs live**.
-- **The real culprit wasn't "not enough memory" — it was "fragmented contiguous memory."** An **idle container I'd forgotten to stop** from an earlier experiment was holding memory, so at build time the largest *contiguous* free block was only ~12 MB (the build requested a ~1.29 GB scratch allocation). Every optimization attempt got skipped, and it looked like "can't build."
-- **The recipe: free the board first.** Stop idle containers and drop the page cache and free memory jumps **663 MB → 14 GB**, the largest contiguous block returns **~12 MB → ~1.2 GB**. Add a **workspace cap** (`--memPoolSize`) and a **higher optimization level**, and the engine bakes.
-- **Result: ~6.2 GB peak / 16 GB.** Engine build plus a live 6-DoF node — with the detector front-end loaded too — fit inside 16 GB with over 9 GB to spare. The 16 GB wall existed only **at the moment of baking the engine**, not at run time.
-- **It's not just FoundationPose — the whole stack runs on 16 GB.** The last holdout, FoundationStereo, fell too (lower resolution + FP32), and the four-model detect → mask → pose chain fits **at 8.2 GB / 16 GB even with all of them resident at once.**
-- **Confirmed on a real camera too (2026-09-28).** The whole chain, text prompt → detection → mask → depth → 6-DoF pose, runs on the Orin NX 16 GB at **4.0 s per object** (11.4 s before optimization): first pose 1.8 s, then tracking at about 70 ms per frame. Objects whose front and back look alike need a CAD that keeps its colours, or the orientation can come out flipped.
-- **Lesson:** "can't build the engine" and "can't run it" are different sentences. And before you blame the hardware, look at **what's eating the memory.**
+In Part 2 I wrote that a 16GB board can't build the engine. That was overstated. The real culprit was an idle container left running that had fragmented contiguous memory; once the board was cleared, the engine built. The whole chain from detection to pose ran in 16GB, at 4.0 s per object with a real camera.
 
 ---
 
@@ -224,4 +214,4 @@ This is general edge-R&D experience, not a specific field deployment. Jetson, Or
 
 </details>
 
-**Series** · [← Previous: Putting the Robot's Brain on the Edge (2), Isaac ROS, Foundation Models](jetson-isaac-foundation-models.md) · [Next: Tuning, from 11 seconds to 4, and a chain you can ship →](jetson-tuning-licensing.md)
+**Series** · [← Previous: Putting the Robot's Brain on the Edge (2), Isaac ROS, Foundation Models](jetson-isaac-foundation-models.md) · [Next: Tuning, from 11 seconds to 4 →](jetson-tuning-licensing.md)

@@ -19,16 +19,7 @@ When the part arrives in the same place every time, that's the most reliable way
 
 **MoveIt 2** works the way shown on the right. Give it a goal, and it computes how the robot should get around.
 
----
-
-## The 30-second version
-
-- MoveIt 2's central node, **move_group**, takes the current joint state, a goal pose and the obstacles, produces a **collision-free trajectory**, and hands it to the ros2_control controller as an action.
-- Turning a tool pose into joint angles is **IK (inverse kinematics)**. There can be several answers, and FANUC's CONFIG is exactly the record of which one.
-- MoveIt 2 avoids only the objects you've put in the **planning scene**. Safety for people and equipment is still the job of the robot controller's safety configuration.
-- Motion types are the ones you know: **joint moves (J, movej)**, **straight-line moves (L, movel)** and **arcs (C, movec)**. MoveIt 2's Pilz planner does them as PTP, LIN and CIRC.
-- Path planning isn't always the answer. Parts always in the same place: taught points. Flat variation: taught path + offset (VOFFSET). Height and tilt vary too: MoveIt 2. When the same request must give the same path, use Pilz or a stored trajectory.
-- From camera to grasp takes five steps: **detect → convert → grasp point → plan → execute**.
+Give MoveIt 2 a goal pose instead of points, and move_group finds the joint solution (IK) and a trajectory that avoids the obstacles it was told about. Joint, linear and circular moves work as on the pendant, and the Pilz planner does them the same way. But if the part is always in the same place, taught points are still the answer.
 
 ---
 

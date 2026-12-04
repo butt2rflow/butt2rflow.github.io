@@ -1,5 +1,5 @@
 ---
-title: "Investing in Physical AI (2) — Value Shifts Seen Through One Joint: Reducers, Motors and ETFs"
+title: "Investing in Physical AI (2) — Value Shifts Seen Through One Joint"
 nav_title: "Part 2 · Value shifts in one joint"
 date: 2026-09-28
 tags: [physical-ai, investing, humanoid, actuator, harmonic-drive, nabtesco, etf, rare-earth]
@@ -7,20 +7,13 @@ lang: en
 description: "Take apart one humanoid joint and you can see where value is likely to flow. The actuator's structure, high-ratio designs versus QDD, the supply-chain map, Optimus's hand bottleneck, rare-earth risk, and the character and overlap of four US-listed robot ETFs. The follow-up to 'Investing in Physical AI'."
 ---
 
-# Investing in Physical AI (2) — Value Shifts Seen Through One Joint: Reducers, Motors and ETFs
+# Investing in Physical AI (2) — Value Shifts Seen Through One Joint
 
 > **Investing in Physical AI · Part 2.** [Part 1, "Investing in Physical AI"](cobot-investing.md) argued that "there's no pure play, and the value is moving." This part looks at that movement at the level of **one humanoid joint**. It's information, not investment advice.
 
 Part 1 called reducer makers the real picks and shovels, since "whoever wins, the joints all come from here." That was only half right; the other half comes with a condition. Depending on **how the joint is designed**, the money can go to the reducer, or it can move to motors and magnets. This post draws that condition out in pictures and checks how much of that logic the ETFs you can actually buy really capture.
 
----
-
-## The 30-second version
-
-- The **actuator** that moves one robot joint is made of a motor, a reducer, sensors and a driver. Humanoids have several times more joints than industrial arms, so mass production would sharply raise actuator demand; that's the basic thesis.
-- Design is the key. With a high **reduction ratio** (how many motor turns make one joint turn), value concentrates in the precision reducer; with **QDD** (quasi-direct drive), it moves to motors, rare-earth magnets and drivers. One industry analysis sees different designs mixed across joints.
-- Demand is becoming real, but the bottlenecks are the **hands**, the **supply chain**, and the **rare-earth** risk that grows as value moves to motors.
-- Four US-listed robot ETFs (KOID, ROBO, BOTZ, BOTT) have similar names but different contents.
+The actuator that moves one robot joint is a motor, a reducer, sensors and a driver, and humanoids have so many joints that demand could grow a lot. High-ratio designs put the value in precision reducers; quasi-direct drive puts it in motors and rare-earth magnets.
 
 ---
 

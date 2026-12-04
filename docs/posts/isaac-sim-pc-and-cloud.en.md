@@ -1,5 +1,5 @@
 ---
-title: "Putting the Robot's Brain on the Edge — Isaac Sim: A Virtual Work Cell on an RTX 3090 PC and a Cloud GPU"
+title: "Putting the Robot's Brain on the Edge — Isaac Sim: A Virtual Work Cell on a 3090 PC and the Cloud"
 nav_title: "Isaac Sim · a 3090 PC and the cloud"
 date: 2026-10-04
 tags: [physical-ai, isaac-sim, simulation, synthetic-data, ros2, universal-robots, cloud-gpu, field-notes]
@@ -7,7 +7,7 @@ lang: en
 description: "URSim in The Simulators imitates the robot controller. This time NVIDIA Isaac Sim, which imitates the world around the robot, went onto an idle RTX 3090 PC and a cloud GPU (L4). The 3090 sits below the official minimum, yet it simulated a UR20, 40 boxes and a virtual stereo camera at the real camera's resolution at 19 frames per second, and the 'weak drives' turned out to be the test pressing the arm into the floor. The virtual camera went out as ROS 2 topics, and a synthetic-data script leaking 130 MB of GPU memory per capture was caught. The cloud L4 was not faster than the 3090, and the whole validation cost about US$1.45 (about CAD $2). Field Notes: Isaac Sim."
 ---
 
-# Putting the Robot's Brain on the Edge — Isaac Sim: A Virtual Work Cell on an RTX 3090 PC and a Cloud GPU
+# Putting the Robot's Brain on the Edge — Isaac Sim: A Virtual Work Cell on a 3090 PC and the Cloud
 
 > **Field Notes · Isaac Sim.** URSim in [The Simulators](jetson-ursim-planners.md) imitates the **robot controller**. The driver and protective stops behave like the real thing, but there's no physics, no objects and no camera. That post ended by saying that whether depth drops out on a shiny part, or a gripped part slips, "is Isaac Sim's job". This time I put Isaac Sim on an RTX 3090 PC that was sitting idle, and on a cloud GPU.
 
@@ -15,18 +15,7 @@ The short version: the 3090 PC was enough. The cloud GPU wasn't faster; its valu
 
 *(An R&D record done on a PC and in the cloud only, without the edge computer (Jetson). Every robot here is **Isaac Sim's own UR20 model**; no real arm moved.)*
 
----
-
-## The 30-second version
-
-- **URSim and Isaac Sim stay apart and split the work.** URSim checks the controller path, Isaac Sim checks physics, cameras and synthetic data, and anything that needs both happens on the real robot.
-- **An RTX 3090, below the official minimum, was enough.** A UR20, 40 boxes and a virtual stereo camera at the real camera's full resolution ran at 19 frames per second, using under 5 GB of the 24 GB of GPU memory.
-- **The 'weak drives' were a test mistake.** Swinging the arm around the all-zero joint pose pressed it into the floor. Starting from a ready pose, the error was about 0.01 rad. The model's mass, torque and speed limits match the real UR20.
-- **The virtual camera and arm went out as ROS 2 topics.** To the edge computer they look like a real camera and a real robot. The Windows build's defaults (Jazzy, Zenoh) had to become Humble and Fast DDS, and the UDP buffers had to grow to 16 MB.
-- **500 synthetic images at 0.79 seconds each.** But following NVIDIA's examples and toggling rendering off and on per capture leaked about 130 MB of GPU memory per image, and the run died at 170–190 images. Without the toggle, memory stayed flat.
-- **The cloud L4 was not faster than the 3090.** On the same test it ran at between a little over half and four-fifths of the 3090's speed, and the bottleneck was the CPU, not the GPU. The cloud is for running in parallel and keeping the PC free, not for speed. The whole validation cost about US$1.45.
-- **Ubuntu on the same PC ran the same tests 19–52% faster.** At first, physics alone was slower than on Windows. Isaac Sim was using 16 threads, and about 14% of frames ran 60 ms late. Lowering it to 8 removed them. A single run of 10,000 synthetic images left GPU memory almost where it started, 2.80 GB to 2.88 GB.
-- **An RTX 4090 on Runpod took one command, 5 minutes and about US$0.07.** The same test ran at 34.8 frames per second, a little faster than the 3090 (30.6). But there is no screen to watch, and results come back only as text logs.
+If URSim imitates the controller, Isaac Sim covers physics, cameras and synthetic data. An RTX 3090, below the minimum spec, was enough, and a cloud L4 was not faster. What the cloud is good for is running several at once and keeping the PC free, not speed.
 
 ---
 
@@ -255,7 +244,7 @@ NVIDIA, Isaac Sim, Omniverse, Jetson, cuMotion, RTX and GeForce are trademarks o
 
 </details>
 
-**Series** · [← Previous: The Simulators, three planners on two URSims](jetson-ursim-planners.md) · [Next: The Memory Budget, perception and motion on one 16 GB Jetson →](jetson-memory-budget.md)
+**Series** · [← Previous: The Simulators, three planners and the joint charts](jetson-ursim-planners.md) · [Next: The Memory Budget, perception and motion on one 16 GB Jetson →](jetson-memory-budget.md)
 
 *Related: [Why Robots Learn in a 'Fake World' First](robot-simulation.md) · [The Real Robot](jetson-real-robot-first-move.md) · [Pendant to ROS 2, Part 4: Isaac ROS and cuMotion](isaac-ros-gpu.md) · [Which 3D camera](depth-camera-selection.md) · [Try it: Hands-on Notes (0), SO-101 and URSim](learn-without-industrial-robot.md)*
 

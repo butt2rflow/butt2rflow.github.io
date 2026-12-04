@@ -15,17 +15,7 @@ Two of the five steps from Part 3 take a long time. Step 1, perception, has to r
 
 **Isaac ROS** is a set of ROS 2 packages that do this heavy work on the GPU. It isn't a new robot operating system; it's nodes that slot into the graph from Part 1.
 
----
-
-## The 30-second version
-
-- Isaac ROS nodes are **ordinary ROS 2 nodes**. They join the graph with the same topics and message types and just do the heavy math on the GPU.
-- **NITROS** passes images between GPU nodes while keeping them in GPU memory. From Isaac ROS 5.0 the same capability is built into ROS 2 itself.
-- **cuMotion** is a GPU planner that plugs into MoveIt 2's planner slot. Keep your code, add the cuMotion pipeline to the MoveIt config and pick it instead of OMPL. Each robot needs a companion file called **XRDF**.
-- cuMotion avoids the merge of **what the camera sees** (nvblox), **what you know** (the planning scene) and **the robot itself** (XRDF). With nvblox on, it avoids objects FoundationPose doesn't know too, but it is not a way to protect people.
-- JetPack, ROS 2 and Isaac ROS go together **as a set** and are upgraded together.
-- Perception results feed corrections only after passing a **gate** (confidence, stack-up range); outside it, the cell stops and reports. They never feed the verdict.
-- Change robots and **the upper layers stay put**. You swap three things: the blueprint, the driver and the MoveIt configuration.
+An Isaac ROS node is an ordinary ROS 2 node that does its heavy maths on the GPU. Put the GPU planner cuMotion in MoveIt 2's planner slot and it avoids what the camera sees, what it already knows, and the robot itself. A perception result must pass a gate before it adjusts motion, and it never goes into the pass/fail call.
 
 ---
 

@@ -17,16 +17,7 @@ Things change when you want a cell where a camera tells the robot where the part
 
 This series is written for that person. Each new idea starts from the pendant task it corresponds to, and says where that comparison stops working.
 
----
-
-## The 30-second version
-
-- In a traditional cell, **one program on the controller** holds the positions, the sequence and the I/O. In ROS 2, the same job is split across **several small programs (nodes)** that exchange messages.
-- Nodes talk in three basic ways: a **topic** streams data continuously, a **service** answers one question, and an **action** takes on a long job and reports progress.
-- Nodes on the same network **find each other with no configuration**, as long as they share the same `ROS_DOMAIN_ID`, a kind of room number.
-- Code goes through **write → build → source → launch**. Forgetting to source in a new terminal (the window where you type commands) is the number-one beginner error.
-- The robot controller **doesn't go away**. Servo control and safety functions stay on the controller. ROS 2 takes over seeing, choosing the next move and planning paths on top of it.
-- In a cell whose pass/fail must come out the same every time, separate **motion** from the **verdict**. Motion adapts every cycle through perception and planning; the verdict stays with the sensors, gauges and PLC interlocks you already use.
+In a pendant cell one program inside the controller does everything; in ROS 2 several small programs (nodes) share the work and talk through topics, services and actions. The controller doesn't go away: it still owns the servos and the safety functions. In a cell where the pass/fail call must be the same every time, the key is to keep motion and judgement apart.
 
 ---
 

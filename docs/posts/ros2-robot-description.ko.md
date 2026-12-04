@@ -1,5 +1,5 @@
 ---
-title: "티치 펜던트에서 ROS 2로 (2) — 로봇을 ROS에 설명하기: URDF, TF2, ros2_control, RViz"
+title: "티치 펜던트에서 ROS 2로 (2) — 로봇을 ROS에 설명하기"
 nav_title: "2부 · URDF·TF2·ros2_control"
 date: 2026-09-28
 tags: [physical-ai, ros2, urdf, tf2, ros2-control, rviz, robotics]
@@ -7,7 +7,7 @@ lang: ko
 description: "컨트롤러는 자기 로봇을 이미 알지만 ROS에는 알려 줘야 해요. 로봇의 설계도 URDF, UFRAME·UTOOL에 해당하는 TF2, 로봇마다 다른 층만 갈아 끼우는 ros2_control, 그리고 눈으로 확인하는 RViz. 4부작 중 2부."
 ---
 
-# 티치 펜던트에서 ROS 2로 (2) — 로봇을 ROS에 설명하기: URDF, TF2, ros2_control, RViz
+# 티치 펜던트에서 ROS 2로 (2) — 로봇을 ROS에 설명하기
 
 > **티치 펜던트에서 ROS 2로 · 4부작 중 2부.** [1부](ros2-for-robot-programmers.md)에서 ROS 2가 노드와 메시지로 된 배선이라는 걸 봤어요. 이번에는 그 배선에 로봇을 연결하는 법이에요. [3부](moveit2-goals-not-points.md)는 MoveIt 2, [4부](isaac-ros-gpu.md)는 Isaac ROS와 cuMotion이에요.
 
@@ -19,16 +19,7 @@ ROS는 사정이 달라요. PC에서 동작하는 일반 프로그램이라서, 
 
 이 글은 그림의 네 줄을 위에서부터 차례로 봐요.
 
----
-
-## 30초 요약
-
-- **URDF**는 로봇의 설계도 파일이에요. 링크(단단한 부분)와 조인트(관절)의 사슬, 관절 범위, 3D 모양이 들어 있어요. 팔은 제조사가 주고, 그리퍼와 카메라는 내가 붙여요.
-- **robot_state_publisher**가 설계도와 실시간 관절 각도를 합쳐 로봇 각 부분의 위치를 계산해요.
-- **TF2**는 좌표계 관리자예요. UFRAME·UTOOL과 같은 역할인데, 번호로 몇 개를 고르는 대신 좌표계들을 나무 모양으로 연결해 둬요. 카메라가 본 위치를 로봇 기준으로 바꿔 주는 것도 TF2예요.
-- **ros2_control**은 모터 제어를 층으로 나눠요. 궤적을 따라가는 컨트롤러는 모든 로봇 공통이고, 맨 아래 하드웨어 인터페이스만 로봇마다 달라요.
-- 테이블과 지그는 CAD 대신 **실측값**을 써요. 충돌 모양은 여유를 둔 단순한 상자로, 위치는 3점 터치로 재서 설정 파일로 버전 관리해요.
-- **RViz**는 이 모든 걸 3D로 보여 주는 화면이에요. 로봇이 움직이기 전에 실수를 잡는 곳이에요.
+로봇을 ROS에 연결하려면 먼저 설계도(URDF)를 주고, 관절 각도를 더해 각 부분의 위치를 계산하고(robot_state_publisher), 좌표계를 나무처럼 이어 관리해요(TF2). 모터 제어는 ros2_control이 층으로 나눠 맨 아래만 로봇마다 바꾸고, 움직이기 전의 실수는 RViz 화면에서 잡아요.
 
 ---
 

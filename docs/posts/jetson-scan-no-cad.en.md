@@ -1,5 +1,5 @@
 ---
-title: "Putting the Robot's Brain on the Edge — Scanning: No CAD? One Printed Board and Twenty Photos"
+title: "Putting the Robot's Brain on the Edge — Scanning: No CAD, Twenty Photos"
 nav_title: "Scanning · A Mesh Without CAD"
 date: 2026-09-29
 tags: [physical-ai, jetson, foundationpose, charuco, calibration, 3d-scanning, bundlesdf, edge-ai, field-notes]
@@ -7,7 +7,7 @@ lang: en
 description: "FoundationPose needs an object's CAD file to find its pose. What if there isn't one? We put the object on a printed ChArUco board, took about twenty photos, and had a mesh in 4.5 seconds (100×66 mm against the real 100×62 mm). How the board gives the camera position, how a height map becomes the mesh, how it compares with BundleSDF (model-free), the three calibration traps we found on this camera (autofocus included), and how to check yours. Field Notes, scanning."
 ---
 
-# Putting the Robot's Brain on the Edge — Scanning: No CAD? One Printed Board and Twenty Photos
+# Putting the Robot's Brain on the Edge — Scanning: No CAD, Twenty Photos
 
 > **Field Notes · Scanning.** In [the correction post](jetson-foundationpose-16gb.md) and [the tuning post](jetson-tuning-licensing.md), FoundationPose found a mini PC's 6-DoF pose (position and orientation) from the maker's public CAD file. The mouse on the desk had no CAD, so its chain stopped at a 3D position. This post fills that gap. **No CAD? Photograph it and build one.**
 
@@ -17,15 +17,7 @@ We tried two answers. One is a simple method: **photograph the object on a print
 
 *(Same Jetson Orin NX 16GB and OAK-D depth camera as the earlier posts, and a wireless mouse on an office desk; general R&D, not a site deployment.)*
 
----
-
-## 30-second summary
-
-- **One printed ChArUco board is enough.** Put the object in the middle, turn the board in front of a fixed camera, and a view is saved automatically whenever conditions are right. About twenty photos do it.
-- **The mesh takes 4.5 seconds.** A "height map" splits the board into 1 mm cells with one height each; the result is 100×66×29.7 mm against the real 100×62×34 mm.
-- **Track with that mesh straight away.** The detect → mask → depth → FoundationPose chain follows the mouse at about 7 frames per second using the scanned mesh instead of CAD. The tracking chain is all commercially usable parts; the scan's depth, though, came from research-licensed FoundationStereo.
-- **BundleSDF (model-free) ran on the same photos.** It got the width more exactly (61.7 mm), but took 8.7 minutes, fit the live depth less well than the height map, and is research-licensed.
-- **Check the camera before scanning.** On the OAK-D we used, the 1080p mode's default lens parameters (K) put every distance about 5% (5.3%) short, and autofocus shifted the focal length by 3.3% up close (17 cm). With an autofocus camera and its factory values, the key is **don't get closer than the factory-calibration distance (about 44 cm on this camera)**; going farther barely changed the error. Every camera behaves differently, both in the numbers and in whether the trap exists at all, so check the one you're using.
+An object with no CAD file could still be meshed and tracked with one printed ChArUco board and about twenty photos. The height-map method made a mesh in 4.5 s, and with that mesh in place of CAD the chain followed a mouse at about 7 frames per second. Check the camera's lens values and autofocus before you scan, though.
 
 ---
 
@@ -234,6 +226,6 @@ Jetson, Orin and Isaac ROS are trademarks of NVIDIA and OAK-D of Luxonis; other 
 
 </details>
 
-**Series** · [← Previous: Tuning, from 11 seconds to 4, and a chain you can ship](jetson-tuning-licensing.md) · [Next: Motion, After the Pose Comes Movement, Planning Around an Obstacle Map →](jetson-pose-to-motion.md)
+**Series** · [← Previous: Tuning, from 11 seconds to 4](jetson-tuning-licensing.md) · [Next: Motion, after the pose comes movement →](jetson-pose-to-motion.md)
 
 *Related: [Which Depth Camera](depth-camera-selection.md) · [Frames & Transforms](frames-transforms.md) · [Inside the Three Models](inside-the-models.md) · [Field Notes, Part 2: Isaac ROS, Foundation Models](jetson-isaac-foundation-models.md)*

@@ -13,15 +13,7 @@ description: "Pick a robot's depth camera by where it's mounted and how far away
 
 On a depth camera's spec sheet the eye goes first to numbers like "up to 10 m" and "1280×800". Pick a camera for a robot's wrist by those numbers and you'll often get it wrong. A wrist camera sees the object at roughly 15–40 cm, and the cameras that see farthest often give no depth at all at that distance. Turn the order around: decide where the camera goes and how far the object will be from there, then pick a camera that suits that distance.
 
----
-
-## 30-second summary
-
-- Choose in this order: **mount position → distance to the object → a camera whose recommended range includes that distance.** Resolution and precision come after.
-- A stereo camera **gives no depth when the object is too close, and its error grows with the square of distance as it moves away.** Cameras with the two lenses close together are strong up close; widely spaced lenses are strong far away.
-- Cameras that take colour and depth from the **same sensor** (D405, Gemini 305, OAK-D SR) have no alignment problem. A separate colour camera adds an alignment step, and that's where things drift.
-- For close wrist work the candidates are the **RealSense D405 and the Orbbec Gemini 305**. The 305 fills the same slot as the D405, sees closer in its close-range preset (4–5 cm) and costs less.
-- Whatever you buy, **check that camera's characteristics yourself.** Units of the same model differ.
+Stereo cameras see no depth when the object is too close, and their error grows with the square of the distance. For close-up wrist work the candidates are the RealSense D405 and Orbbec Gemini 305, and once you have one, check that particular camera yourself.
 
 ---
 

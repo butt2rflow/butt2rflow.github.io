@@ -16,16 +16,7 @@ Then you put **Physical AI** in front of them — the flow from the [Robot Visio
 
 This is the story of why that openness is decisive.
 
----
-
-## In 30 seconds
-
-- **The specs are basically a tie.** UR10e (12.5 kg / 1300 mm) and FANUC CRX-10iA/L (10 kg / 1249 mm) overlap on repeatability (±0.05 mm class), safety (ISO/TS 15066), and hand guiding.
-- **The decider is external-control openness.** UR opens **RTDE** — 500Hz bidirectional data — so you can **read wrist force/torque externally** and **command force from outside** via `force_mode()`, open and free out of the box. FANUC's force control is strong too, but it runs **inside the robot only** — there's no open channel to reach into the force loop from outside in real time.
-- **Why 500Hz matters:** for contact tasks (insertion, touch-off), an AI closing a force loop needs millisecond command intervals. UR gives you 2 ms (500Hz) natively. FANUC has a paid high-rate streaming option too, but it's **position-only,** and the free path runs at tens of Hz — too slow to react to force.
-- **The ecosystem splits too.** UR: URScript, `ur_rtde` (Python), an official ROS 2 driver, MoveIt 2, Isaac ROS, free simulators. FANUC centers on proprietary Karel/TP and ROBOGUIDE — though in late 2025 it **partnered with NVIDIA and shipped official ROS 2 + Isaac Sim** to start opening up (more below).
-- So **how much the AI can touch** diverges. In one field analysis it worked out to roughly **75–80% (open) vs 40–50% (closed)** Physical AI coverage — and the entire gap was **force-control access.**
-- FANUC, in return, is strong on **scale, high-volume precision, CNC integration, and fitting into existing plants.** "Physical AI first" → UR; "traditional automation's stability and scale" → FANUC. Different jobs.
+On the spec sheet a UR10e and a FANUC CRX-10iA/L are almost twins. The split is how open they are to outside control: UR exposes a 500 Hz real-time channel to read and command force from outside, while FANUC's force control runs only inside the robot. That opens a big gap in how much AI can touch, though FANUC is still strong in scale and volume production.
 
 ---
 

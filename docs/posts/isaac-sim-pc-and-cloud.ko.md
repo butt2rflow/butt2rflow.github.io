@@ -1,5 +1,5 @@
 ---
-title: "로봇의 뇌를 엣지에 올리기 — Isaac Sim편: RTX 3090 PC와 클라우드 GPU에 가상 작업 셀 만들기"
+title: "로봇의 뇌를 엣지에 올리기 — Isaac Sim편: 3090 PC와 클라우드에 가상 작업 셀"
 nav_title: "Isaac Sim편 · 3090 PC와 클라우드"
 date: 2026-10-04
 tags: [physical-ai, isaac-sim, simulation, synthetic-data, ros2, universal-robots, cloud-gpu, field-notes]
@@ -7,7 +7,7 @@ lang: ko
 description: "시뮬레이터편의 URSim은 로봇 컨트롤러를 흉내 낸다. 이번에는 주변 세계를 흉내 내는 NVIDIA Isaac Sim을 놀고 있던 RTX 3090 PC와 클라우드 GPU(L4)에 올렸다. 최소 사양 아래인 3090으로도 UR20과 상자 40개, 실제 해상도의 가상 스테레오 카메라를 초당 19프레임으로 계산했고, 관절이 힘을 못 쓰는 줄 알았던 문제는 시험이 팔을 바닥에 누른 탓이었다. 가상 카메라를 ROS 2 토픽으로 내보내고, 합성 학습 데이터를 만들다 촬영마다 130 MB씩 새는 메모리를 잡았다. 클라우드 L4는 3090보다 빠르지 않았고, 검증 전체에 약 1.45달러(약 2캐나다달러)가 들었다. 현장 노트 Isaac Sim편."
 ---
 
-# 로봇의 뇌를 엣지에 올리기 — Isaac Sim편: RTX 3090 PC와 클라우드 GPU에 가상 작업 셀 만들기
+# 로봇의 뇌를 엣지에 올리기 — Isaac Sim편: 3090 PC와 클라우드에 가상 작업 셀
 
 > **현장 노트 · Isaac Sim편.** [시뮬레이터편](jetson-ursim-planners.md)의 URSim은 **로봇 컨트롤러**를 흉내 내요. 드라이버와 보호 정지는 진짜처럼 동작하지만 물리도, 물체도, 카메라도 없어요. 그 글 끝에 "반짝이는 부품에서 깊이가 비는지, 집은 부품이 미끄러지는지는 Isaac Sim의 몫"이라고 적었어요. 이번에는 그 Isaac Sim을 놀고 있던 RTX 3090 PC와 클라우드 GPU에 직접 올려 봤어요.
 
@@ -15,18 +15,7 @@ description: "시뮬레이터편의 URSim은 로봇 컨트롤러를 흉내 낸�
 
 *(이번 글은 엣지 컴퓨터(Jetson) 없이 PC와 클라우드에서만 한 R&D 기록이에요. 로봇은 모두 **Isaac Sim 안의 UR20 모델**이고, 실제 로봇은 움직이지 않았어요.)*
 
----
-
-## 30초 요약
-
-- **URSim과 Isaac Sim은 합치지 않고 할 일을 나눈다.** URSim은 컨트롤러 경로, Isaac Sim은 물리·카메라·합성 데이터, 둘 다 필요한 확인은 실제 로봇에서.
-- **최소 사양 아래인 RTX 3090으로 충분했다.** UR20, 상자 40개, 가상 스테레오 카메라를 실제 카메라 해상도로 계산해 초당 19프레임, GPU 메모리는 24 GB 중 5 GB 미만.
-- **관절이 힘을 못 쓰는 줄 알았는데, 시험 설정 문제였다.** 관절을 모두 0으로 둔 자세를 중심으로 움직이자 팔이 바닥을 누르고 있었다. 팔을 든 자세에서 시작하자 오차는 약 0.01 rad. 모델의 질량·토크·속도 한계는 실제 UR20과 같았다.
-- **가상 카메라와 가상 팔을 ROS 2 토픽으로 내보냈다.** 엣지 컴퓨터가 보기에는 진짜 카메라, 진짜 로봇과 같은 모양이다. 윈도판 기본값(Jazzy, Zenoh)을 Humble과 Fast DDS로 바꾸고 UDP 버퍼를 16 MB로 키워야 했다.
-- **합성 데이터 500장을 한 장에 0.79초로 만들었다.** 다만 NVIDIA 예제를 따라 촬영마다 렌더를 껐다 켜자 GPU 메모리가 한 장에 약 130 MB씩 새서 170~190장에서 멈췄다. 그 코드를 빼니 메모리가 더 늘지 않았다.
-- **클라우드 L4는 3090보다 빠르지 않았다.** 같은 시험에서 3090 속도의 절반 남짓에서 5분의 4 정도, 병목은 GPU가 아니라 CPU였다. 클라우드의 쓸모는 속도가 아니라 동시 실행과 PC 비워 두기다. 검증 전체 비용은 약 1.45달러.
-- **같은 PC에 Ubuntu를 설치하자 같은 시험이 19~52% 빨라졌다.** 처음에는 물리만 계산할 때 윈도보다 느렸다. Isaac Sim이 스레드를 16개 쓰면서 프레임의 약 14%가 60 ms씩 늦어진 탓이었고, 8개로 줄이자 사라졌다. 합성 데이터 1만 장을 한 번에 만들어도 GPU 메모리는 2.80 GB에서 2.88 GB로 거의 그대로였다.
-- **Runpod의 RTX 4090은 명령 하나로 5분, 약 0.07달러였다.** 같은 시험에서 초당 34.8프레임으로 3090(30.6)보다 조금 빨랐다. 대신 화면을 볼 수 없고, 결과는 텍스트 로그로만 받는다.
+URSim이 컨트롤러를 흉내 낸다면, Isaac Sim은 물리와 카메라와 합성 데이터를 맡아요. 최소 사양 아래인 RTX 3090으로 충분했고, 클라우드 L4는 오히려 더 빠르지 않았어요. 클라우드의 쓸모는 속도가 아니라 동시 실행과 PC를 비워 두는 데 있었어요.
 
 ---
 
@@ -255,7 +244,7 @@ NVIDIA·Isaac Sim·Omniverse·Jetson·cuMotion·RTX·GeForce는 NVIDIA Corporati
 
 </details>
 
-**시리즈** · [← 이전 글: 시뮬레이터편, URSim 두 대로 본 세 플래너](jetson-ursim-planners.md) · [다음 글: 메모리편, 인식과 모션을 16 GB Jetson 한 대에 →](jetson-memory-budget.md)
+**시리즈** · [← 이전 글: 시뮬레이터편, 세 플래너와 관절 그래프](jetson-ursim-planners.md) · [다음 글: 메모리편, 인식과 모션을 16 GB Jetson 한 대에 →](jetson-memory-budget.md)
 
 *관련: [로봇은 왜 '가짜 세계'에서 먼저 배우나](robot-simulation.md) · [실물편](jetson-real-robot-first-move.md) · [펜던트에서 ROS 2로 4부: Isaac ROS와 cuMotion](isaac-ros-gpu.md) · [어떤 3D 카메라를](depth-camera-selection.md) · [직접 해 보기: 실습 노트 0부, SO-101과 URSim](learn-without-industrial-robot.md)*
 

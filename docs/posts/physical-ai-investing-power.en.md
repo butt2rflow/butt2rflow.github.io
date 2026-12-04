@@ -1,5 +1,5 @@
 ---
-title: "Investing in Physical AI (3) — The Humanoid Power Problem: Batteries, Uptime, and Why Reactors Aren't the Answer"
+title: "Investing in Physical AI (3) — The Humanoid Power Problem"
 nav_title: "Part 3 · The humanoid power problem"
 date: 2026-09-28
 tags: [physical-ai, investing, humanoid, battery, energy, nuclear, smr]
@@ -7,7 +7,7 @@ lang: en
 description: "A robot arm is on a power cable, but a humanoid has to carry its energy. How long one charge lasts, why a bigger battery gives some of its gain back to weight, how the industry moved from capacity to uptime, the cell supply chain, and why a 'portable reactor' can't power a robot, so the nuclear theme has to be judged separately."
 ---
 
-# Investing in Physical AI (3) — The Humanoid Power Problem: Batteries, Uptime, and Why Reactors Aren't the Answer
+# Investing in Physical AI (3) — The Humanoid Power Problem
 
 > **Investing in Physical AI · Part 3.** [Part 1](cobot-investing.md) said "the value is moving," and [Part 2](physical-ai-investing-actuators.md) said "joint design decides the direction." This part looks at the energy that moves the joints: **power**. It's information, not investment advice.
 
@@ -17,14 +17,7 @@ A robot arm in a factory can run all day without a thought about power. It's bol
 
 So humanoid investing comes with the question "how long does the battery last?", and sometimes with a hope: "won't they carry something like a small reactor one day?" The first has a numeric answer; the second, a one-picture one.
 
----
-
-## The 30-second version
-
-- Today's humanoids work **1.5–5 hours** on one charge. None covers an 8-hour shift on one battery.
-- A bigger battery adds weight, and the joints then draw more power, so capacity alone hits a limit. The industry is moving to **uptime** (hours worked per day), keeping robots running with battery swaps and short charges.
-- In cells, **LG Energy Solution** moved first, with reported supply to several humanoid makers; Samsung SDI and SK On are following. Even Korean cells, though, contain **materials processed mostly in China**.
-- **Small reactors and nuclear batteries are not robot power.** The first is far too big, the second far too small. Nuclear is a separate theme about power for AI data centers and factories.
+Today's humanoids work 1.5–5 hours per charge, so none covers an 8-hour shift on one battery. Bigger batteries add weight and hit a limit, so the industry is shifting its attention to uptime, keeping robots working with battery swaps and short charges. Small reactors aren't a robot power source; they belong to a separate data-centre theme.
 
 ---
 

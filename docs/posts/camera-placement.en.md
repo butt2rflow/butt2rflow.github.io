@@ -13,14 +13,7 @@ description: "How many cameras should a robot cell have, and where? Put fixed th
 
 A camera looking down on the whole cell feels reassuring. It sees the table, the jig and the robot, so it seems the planner could just look and avoid everything. Cells that work well on the floor usually go the other way: they narrow what the camera has to see and write the rest down in advance.
 
----
-
-## The 30-second version
-
-- Split what is in the cell three ways: **fixed things into the design file (URDF) as measured values**, **things that change every cycle to the camera**, and **people to certified safety devices**.
-- If the variation is at the level of tolerance stack-up, **one wrist camera** is often enough, with a single calibration.
-- Add overhead when any of **search area, cycle time, a clear-space check or a learned policy** applies. Even then, give the final pose to the wrist camera only.
-- More cameras stack calibration errors and easily create **ghost obstacles**. Whether you can manage calibration and overlap matters more than the count.
+How many cameras you need falls out of splitting the cell into three: what never moves goes into the robot description as measured values, what changes every time goes to a camera, and people are kept safe by certified safety devices. Then a single wrist camera is enough for many cells, and an overhead camera is added only for a reason such as search area or cycle time. More cameras also stack up calibration errors into phantom obstacles.
 
 ---
 

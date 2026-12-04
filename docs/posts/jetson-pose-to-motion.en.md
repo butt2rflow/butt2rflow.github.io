@@ -1,5 +1,5 @@
 ---
-title: "Putting the Robot's Brain on the Edge — Motion: After the Pose Comes Movement, Planning Around an Obstacle Map"
+title: "Putting the Robot's Brain on the Edge — Motion: After the Pose Comes Movement"
 nav_title: "Motion · Planning and the Obstacle Map"
 date: 2026-10-02
 tags: [physical-ai, jetson, isaac-ros, cumotion, nvblox, moveit2, universal-robots, ros2, edge-ai, field-notes]
@@ -7,7 +7,7 @@ lang: en
 description: "Once you know the object's pose, the arm has to move. On the same Orin NX 16GB: cuMotion planning (about 186 ms per plan, with a 16-second warm-up only the first time), the nvblox obstacle map (5 mm median error on the live camera; it looked wrong at first, but the check was wrong), wiring the map into planning from a recorded camera stream (goals inside objects get rejected), bringing up the UR ROS 2 driver without a robot, and how far force control goes on this stack. Field Notes, motion."
 ---
 
-# Putting the Robot's Brain on the Edge — Motion: After the Pose Comes Movement, Planning Around an Obstacle Map
+# Putting the Robot's Brain on the Edge — Motion: After the Pose Comes Movement
 
 > **Field Notes · Motion.** From [the correction post](jetson-foundationpose-16gb.md) to [the scanning post](jetson-scan-no-cad.md), everything was on the camera side: give an instruction in words, find the object, and output its 6-DoF pose (position and orientation). But a pose is just numbers, and the robot hasn't moved an inch. This post records tests of **the side that turns a pose into motion**, on the same edge computer.
 
@@ -15,20 +15,7 @@ The [From Teach Pendant to ROS 2](ros2-for-robot-programmers.md) series covered 
 
 *(This is a general R&D record on the same Jetson Orin NX 16GB and OAK-D 3D camera as the earlier posts, on an office desk. No real robot moved, and no real force was measured.)*
 
----
-
-## 30-second summary
-
-- **A pose plus CAD knows the hidden side.** The distance from a mini PC corner the camera couldn't see to the board behind it came out at 56 mm from the CAD; a ruler said 55 mm.
-- **cuMotion is fast on the edge too.** With the UR10e configuration, a median of about 186 ms per plan. The first plan needs a 16-second GPU warm-up, so do it when the program starts, not on the first pick.
-- **nvblox was accurate on a scene with a known answer.** Fed computed depth (a box at 0.6 m, a wall at 1.0 m), the map put them at 0.610 m and 1.000 m, within one 2 cm cell.
-- **The live camera was accurate too.** On a flat scene the map and the measured depth differ by a median of 5 mm. On day one the board seemed to vanish from the map, but the check script, which drew the map wrongly for the comparison, was at fault.
-- **With the map on, cuMotion avoids objects.** On a map built from a recorded stream, goals inside or too close to objects were rejected and open space planned. A blocked goal comes back as `NO_IK_SOLUTION`, so don't be misled.
-- **The map's holes come from the depth.** A map built from camera-chip depth covered only 67% of the board. Recomputing FoundationStereo or ESS depth from the same bag's stereo pair raised it to 96–97%. To the planner, anything missing from the map is free space.
-- **A foundation-model pose becomes the goal directly.** Measure the camera mount, and check poses against the table; an overlap score alone misses a flipped mouse. The rough poses came from the depth: redone with ESS depth on the same frame, both objects fit.
-- **The UR20 cuMotion config was built by hand.** Automatic sphere fitting failed, so the arm is wrapped in 71 spheres. Planning ran through to execution on simulated hardware; the real UR20 is in the next post.
-- **The UR driver comes up without a robot.** On simulated hardware all 13 controllers loaded, force mode included. On this version the argument is `use_fake_hardware`.
-- **Force control on this stack means UR force mode.** NVIDIA's learned insertion example is an Isaac ROS 4.x feature; to try it on Orin you need at least Isaac ROS 4.6 and JetPack 7.2.
+After the pose comes motion. The CAD and the pose tell you about corners the camera can't see, and cuMotion planned in about 0.2 s even on the edge computer. With the obstacle map on it avoided objects, and the holes in the map came from the depth, not the map.
 
 ---
 
@@ -304,6 +291,6 @@ NVIDIA, Jetson, Orin, JetPack, Isaac ROS, Isaac Sim, cuMotion, cuRobo, nvblox an
 
 </details>
 
-**Series** · [← Previous: Scanning, No CAD? One Printed Board and Twenty Photos](jetson-scan-no-cad.md) · [Next: The Real Robot, an edge computer moves a real arm for the first time →](jetson-real-robot-first-move.md)
+**Series** · [← Previous: Scanning, no CAD, twenty photos](jetson-scan-no-cad.md) · [Next: The Real Robot, an edge computer moves a real arm for the first time →](jetson-real-robot-first-move.md)
 
 *Related: [Pendant to ROS 2, Part 3: MoveIt 2](moveit2-goals-not-points.md) · [Pendant to ROS 2, Part 4: Isaac ROS and cuMotion](isaac-ros-gpu.md) · [How Many Cameras, and Where](camera-placement.md) · [Hands-on Notes (0), SO-101 and URSim](learn-without-industrial-robot.md)*

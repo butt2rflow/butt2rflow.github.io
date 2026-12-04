@@ -14,16 +14,7 @@ Imagine writing a TP program that routes a cable into a fixture's groove. The ca
 
 **Learned policies** (models trained to choose the next move from camera images and joint state) are built for exactly this kind of work: things you can show but can't write as coordinates. They come at a cost worth knowing up front.
 
----
-
-## The 30-second version
-
-- Teaching records points and replays them exactly; demonstration shows the whole motion so the robot can produce motion in similar new situations.
-- A person moves a control arm (the leader), the working arm copies it while joint angles and images are recorded, and a policy is trained on dozens of such demos. Policies like ACT output upcoming actions as a **chunk** at once.
-- The data is the quality. If the policy misbehaves, fix the demos before the model.
-- Outside what the demos covered it falls apart, with no built-in failure signal. So every command must pass through a fixed safety layer.
-- On industrial arms a real-time control port comes first, and a new arm usually means new demonstrations and fine-tuning.
-- In a cell whose verdict must repeat, give it only the last few millimeters, and let sensors decide the verdict.
+Teaching records points and replays them; a demonstration shows the whole motion, so the robot can produce a fitting motion in a slightly new situation. The price is that the data is the quality, and outside the range you demonstrated it fails without any signal. So a learned policy runs on top of a fixed safety layer and gets a narrow stretch of the job, like the last few millimetres, not the whole cell.
 
 ---
 

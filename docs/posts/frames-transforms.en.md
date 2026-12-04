@@ -20,15 +20,7 @@ And a promise, up front:
 
 > **You never do any of this math yourself.** The robot's computer does the arithmetic. This is just the *idea*, in pictures and everyday stories.
 
----
-
-## In 30 seconds
-
-- A **frame of reference** is just a viewpoint. The same physical spot gets different numbers from each viewpoint.
-- To convert between two frames you need a **transform** — a *slide* plus a *spin*, six numbers in all.
-- Applying it, you always **rotate first, then slide**. The order matters.
-- A whole chain of frames (part → camera → wrist → base) is handled by **doing the transforms one after another**.
-- The code stores each transform as a **4×4 grid (a matrix)** for one reason: grids chain together with a single multiply.
+A frame is just a point of view, so the same spot gets different numbers from different views. A transform between two views is a rotation and a translation, six numbers in all. Apply the chain part → camera → wrist → base one link at a time, and the spot the camera saw becomes the spot the robot goes to.
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Putting the Robot's Brain on the Edge — Tuning: From 11 Seconds to 4, and a Chain You Can Ship"
+title: "Putting the Robot's Brain on the Edge — Tuning: From 11 Seconds to 4"
 nav_title: "Tuning · Speed and Licensing"
 date: 2026-09-29
 tags: [physical-ai, jetson, isaac-ros, foundation-models, tensorrt, licensing, edge-ai, field-notes]
@@ -7,7 +7,7 @@ lang: en
 description: "On the same Orin NX 16GB, the foundation-model chain went from 11.4 to 4.0 seconds per object. Which stages got faster, how we checked the answers stayed the same, why swapping the depth model gets it to 2.1 seconds, and the licence map that splits research code from models you can put in a product. Field Notes, tuning."
 ---
 
-# Putting the Robot's Brain on the Edge — Tuning: From 11 Seconds to 4, and a Chain You Can Ship
+# Putting the Robot's Brain on the Edge — Tuning: From 11 Seconds to 4
 
 > **Field Notes · Tuning.** In [the correction post](jetson-foundationpose-16gb.md), one Orin NX 16GB ran the whole chain: text prompt → detection → mask → depth → 6-DoF pose. This post takes the next two questions: **how much faster can it go**, and **can you put it in a product**.
 
@@ -15,15 +15,7 @@ A chain that runs and a chain you can use on a line are separated by two thresho
 
 *(As with the earlier posts, this is general edge R&D with objects on a workbench, not a specific site deployment.)*
 
----
-
-## 30-second summary
-
-- **Same chain, same Orin NX 16GB: 11.4 s → 4.0 s per object (2.8×).** Every network moved to a TensorRT engine and two slow pieces of code were fixed. The pose stayed within 1.5° and 3.4 mm of the verified orientation.
-- **FoundationPose shrank the most (6.3 s → 1.25 s).** The bottleneck now is the depth model, FoundationStereo (2.0 s), about half of the total.
-- **After each speed-up we checked the answers stayed the same.** Masks overlap 99.95%+, detection boxes 0.99+, pose-model outputs within 0.3%. That check also caught a bug in the conversion tool.
-- **Swap the depth model for ESS, NVIDIA's real-time stereo model, and the chain takes 2.1 s.** Depth drops from 2.0 s to 61 ms; pose error grows a little, to 2.0° and 4.9 mm. On shiny parts, though, the two models fail differently, so control the background first.
-- **Licensing splits the chain in two.** The NVLabs FoundationPose code is for research and evaluation only, and the FoundationStereo code for research only. For commercial use you take the Isaac ROS node and the weights published on NGC. That commercial chain ran at **3.3 s per object** and tracked at **34 ms per frame**.
+The same chain on the same Orin NX 16GB went from 11.4 s to 4.0 s per object, and after speeding up I first checked the answers stayed the same. Licensing then splits the chain in two: the research code of FoundationPose and FoundationStereo can't be used commercially, and a commercial chain rebuilt on Isaac ROS nodes and NGC weights ran at 3.3 s per object.
 
 ---
 
@@ -222,6 +214,6 @@ Jetson, Orin, Isaac ROS, TensorRT and NGC are trademarks of NVIDIA; other produc
 
 </details>
 
-**Series** · [← Previous: A Correction, reversing the "16 GB can't do it" verdict](jetson-foundationpose-16gb.md) · [Next: Scanning, no CAD? One printed board and twenty photos →](jetson-scan-no-cad.md)
+**Series** · [← Previous: A Correction, reversing the "16 GB can't do it" verdict](jetson-foundationpose-16gb.md) · [Next: Scanning, no CAD, twenty photos →](jetson-scan-no-cad.md)
 
 *Related: [Field Notes, Part 2: Isaac ROS, Foundation Models](jetson-isaac-foundation-models.md) · [Inside the Three Models](inside-the-models.md) · [Pendant to ROS 2, Part 4: Isaac ROS and cuMotion](isaac-ros-gpu.md)*

@@ -17,17 +17,7 @@ Then the natural next question: **"So — where do I invest?"**
 
 Bad news first. **There's no clean stock to buy.** The names that come up when you search "Physical AI pure-play" — NVIDIA, Teradyne, FANUC — are all **diluted exposure in different ways.** And the good news: that's why this piece asks not "which stock" but **"where does value move?"** Drawing that map is the better trade.
 
----
-
-## In 30 seconds
-
-- **The narrative is humanoids; the money is cobots.** When people say Physical AI they picture a robot that walks like a person — but those are mostly **prototypes and pilots,** and mostly **private.** The actual revenue comes from the **cobots and industrial arms** already installed by the tens of thousands.
-- **No pure-play.** No US large-cap sells "just cobots" or "just Physical AI." The closest are small (Korea's Doosan Robotics) or Chinese (humanoid makers UBTech and Unitree) — and the one that was supposed to become a ticker, ABB's robotics spin-off, was **sold to SoftBank instead of listing.**
-- **Three flavors of dilution.** **NVIDIA** = the picks-and-shovels seller of brains to everyone (but Physical AI is ~1% of revenue, 90% is Data Center). **Teradyne** = the openness winner via UR (but ~10% of revenue; 79% is semiconductor test). **FANUC** = the purest automation name (but robots are 41% and mostly *traditional* industrial arms; China-cyclical).
-- **A valuation twist.** On earnings (P/E), **NVDA is the cheapest of the three (~29x), and the cobot owner, TER, is the most expensive (~55x).** The pick-seller trades cheaper than the miner.
-- **Value is moving.** Physical AI *lifts* one side (compute, robot-joint reducers, open force control) and *presses* another (the robot-guidance premium of traditional 3D machine vision).
-- **The real moat = fusion.** AI is non-deterministic; industrial inspection is deterministic. Whoever **bridges** the two wins — not the pure-AI player, not the pure-legacy incumbent.
-- *This is a viewpoint, not stock advice. Please read the disclosure at the bottom.*
+The Physical AI story is about humanoids, but the money comes from the cobots and industrial robots already in factories. There is no pure play among US large caps, and NVIDIA, Teradyne and FANUC are each diluted in a different way. *This is a point of view, not a stock recommendation. Please read the disclaimer at the end.*
 
 ---
 
