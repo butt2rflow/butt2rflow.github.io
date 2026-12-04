@@ -90,7 +90,7 @@ Claude also picks the Codex model and reasoning effort (`model`, `effort`) for e
 
 For a long document, I send a path to the file. Qwen reads the source inside the project on my PC. Claude gets the summary and goes back to the source for the evidence it needs.
 
-On Ubuntu, the bridge sends the request to Ollama, the program that runs the local model, only when the configured model is already fully in GPU memory and no competing compute process is using the card.
+On Ubuntu the local model first ran on Ollama; now a single Qwen4 runs on a llama.cpp server ([Adopting Qwen4](qwen4-adoption.md)). The bridge sends a request to the local model only when the configured model is already fully in GPU memory and no competing compute process is using the card.
 
 For a reading job, `target=auto` can pick Codex before launch if Qwen isn't ready. An explicit `target=qwen` is rejected when those checks fail. GPU use can change right after a check, so before starting a large job on the same card I use `python3 coop.py qwen-disable` to block new requests and wait for any active reading jobs to finish.
 
@@ -116,4 +116,4 @@ On Ubuntu, Isaac Sim was using the GPU, so I still haven't had Qwen read through
 | An edit fails | Check the job record and any edits it left before retrying. |
 | Qwen was skipped | Check `cooperation_status` and see what’s using the GPU. |
 
-**Related** [Reading a 1,069-page book with local AI](local-llm-reading.md) · [Don’t Spend Claude Tokens on Shopping: Send Muse and Use Its Free Allowance](muse-mcp-shopping.md) · [Why I Used LTX for the Robot Arm and H3 for the Classroom](ltx-vs-h3.md)
+**Related** [Adopting Qwen4: One Model on One RTX 3090](qwen4-adoption.md) · [Reading a 1,069-page book with local AI](local-llm-reading.md) · [Don’t Spend Claude Tokens on Shopping: Send Muse and Use Its Free Allowance](muse-mcp-shopping.md) · [Why I Used LTX for the Robot Arm and H3 for the Classroom](ltx-vs-h3.md)

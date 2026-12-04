@@ -90,7 +90,7 @@ Claude가 일을 넘길 때도 작업에 맞춰 Codex의 모델과 추론 강도
 
 긴 글은 파일 위치만 넘겨요. 로컬 Qwen이 프로젝트 안에서 원문을 읽고, Claude는 요약을 받은 뒤 판단에 필요한 대목만 원문에서 확인해요.
 
-Ubuntu에서 로컬 모델을 실행할 때는 Ollama를 써요. 브리지는 지정한 모델이 GPU 메모리에 전부 올라와 있고 다른 계산 작업이 GPU를 쓰지 않을 때만 Ollama에 요청을 보내요.
+Ubuntu에서 로컬 모델은 처음에 Ollama로 실행했고, 지금은 Qwen4 하나를 llama.cpp 서버로 띄워요([새 식구 Qwen4 입양기](qwen4-adoption.md)). 브리지는 모델이 GPU 메모리에 전부 올라와 있고 다른 계산 작업이 GPU를 쓰지 않을 때만 로컬 모델에 요청을 보내요.
 
 읽기를 맡길 때 `target=auto`로 두면, 시작할 때 Qwen을 쓸 수 없는 경우 Codex가 대신 맡아요. `target=qwen`으로 지정하면 같은 조건에서 요청을 거부해요. GPU 상태를 확인한 직후에도 다른 프로그램이 GPU를 잡을 수 있어요. 그래서 같은 GPU에서 큰 작업을 실행하기 전에는 `python3 coop.py qwen-disable`로 새 요청부터 막고, 이미 시작한 읽기가 끝날 때까지 기다려요.
 
@@ -116,4 +116,4 @@ Ubuntu에서는 Isaac Sim이 GPU를 쓰고 있어서, 이 브리지를 통해 Qw
 | 쓰기 작업 실패 | 재시도 전에 작업 기록과 남은 변경을 살펴봐요. |
 | Qwen을 건너뜀 | `cooperation_status`와 GPU 점유 상태를 확인해요. |
 
-**관련 글** [1,069쪽 책을 로컬 AI에 맡기기](local-llm-reading.md) · [Claude 토큰으로 쇼핑하지 마세요: 공짜 토큰 많은 Muse에게 심부름 보내기](muse-mcp-shopping.md) · [로봇 팔은 LTX로, 교실은 H3로 만든 이유](ltx-vs-h3.md)
+**관련 글** [새 식구 Qwen4 입양기: 3090 한 장에 모델 하나로](qwen4-adoption.md) · [1,069쪽 책을 로컬 AI에 맡기기](local-llm-reading.md) · [Claude 토큰으로 쇼핑하지 마세요: 공짜 토큰 많은 Muse에게 심부름 보내기](muse-mcp-shopping.md) · [로봇 팔은 LTX로, 교실은 H3로 만든 이유](ltx-vs-h3.md)
