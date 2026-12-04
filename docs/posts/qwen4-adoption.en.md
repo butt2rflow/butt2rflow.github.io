@@ -67,19 +67,19 @@ Most other tests were about the same or better.
 
 *Apart from the reasoning question, the 3.8 and 3.6 values come from last October on the older Ollama. Every model ran once.*
 
-Only on photo checks was Qwen3.8 better. That's the cost I accepted for going down to one model.
+On photo checks and book summaries (1 wrong claim vs 0) Qwen3.8 was a little better. That's the cost I accepted for going down to one model.
 
 ## The one weakness: Chinese characters in Korean
 
 One weakness came back more than once: asked to summarize in Korean, Qwen4 sometimes slips in Chinese characters. Both short summary tests had three each, and one of the six book summaries had three.
 
-So the local tools got a checker. If a Korean answer contains Chinese characters, it is thrown away and written again. After that change, the Korean summary run on the real GPU had none.
+So the local tools got a checker. If a Korean answer contains Chinese characters, it is thrown away and written again. After that change, one test run on the real GPU produced Korean summaries with none.
 
 ## From two models to one
 
 ![Before: Qwen3.8 27B for faithfulness, Qwen3.6 35B for speed. Now one local Qwen4; coding goes to Codex and the backup is hosted Claude Code](../assets/diagrams_en/qwen4-roles.svg)
 
-With Qwen4 nearly as fast as 3.6 and, photo checks aside, as accurate as 3.8, there was no reason to keep choosing between two models. I deleted 3.8 and 3.6.
+With Qwen4 nearly as fast as 3.6 and, photo checks and book summaries aside, about as accurate as 3.8, there was no reason to keep choosing between two models. I deleted 3.8 and 3.6.
 
 I thought about keeping one as a spare and decided not to. Coding already goes to Codex through the [work bridge](ai-workbench-routing.md), and when the local model is busy or stuck, hosted Claude Code takes over. With one local model there is also only one way it can claim the GPU, which keeps things simple.
 
