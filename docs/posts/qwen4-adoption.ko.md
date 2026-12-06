@@ -53,6 +53,8 @@ Ollama 대신 llama.cpp로 바로 띄우면 **MTP**를 쓸 수 있어요. 작은
 
 가장 크게 달라진 건 **생각하는 길이**예요. 같은 추론 문제를 Qwen4는 생각 토큰 600~1,000개로 8~12초 만에 맞혔어요. Qwen3.8은 2,300~7,800개를 쓰며 33~85초가 걸렸고, Qwen3.6은 생각 상한에 걸린 뒤에야 답을 냈어요. 답은 셋 다 맞았는데, Qwen4는 돌아가지 않고 바로 갔어요.
 
+Qwen4가 받는 생각 수준은 off·low·high·xhigh 네 단계예요. 커뮤니티에는 "low가 더 길게 생각하고 xhigh는 몇 문장만 쓴다"는 말이 돌아서 직접 재 봤어요. 뒤집힘은 없었어요. 다만 어느 수준이든 생각은 몇 문장으로 짧고 풀이는 답에 쓰기 때문에, 이 정도 문제에서는 수준 간 차이가 거의 없었어요. 생각을 끄면 여섯 번 중 한 번은 틀렸어요.
+
 나머지도 대체로 비슷하거나 나았어요.
 
 | 일 | Qwen4 | Qwen3.8 27B | Qwen3.6 35B |
@@ -108,7 +110,7 @@ Qwen4가 3.6에 가깝게 빠르고, 사진 검사와 책 요약을 빼면 3.8�
 
 ### 출처와 표기
 
-모델 구조, 라이선스(Apache-2.0)와 공식 벤치마크는 Qwen의 Hugging Face 모델 카드를 따랐어요. Artificial Analysis 지수는 Qwen4-35B-A3B 25, Qwen3.8-27B 20이에요. n-gram 표를 디스크에 두는 방법과 4비트 파일별 크기·정확도는 Unsloth 문서와 llama.cpp의 `--lazy-mode` 설명을, "로컬에서 돌리기엔 너무 뚱뚱하다"는 토론은 Hugging Face 모델 페이지의 토론 글을 참고했어요. 속도와 품질 숫자는 모두 제 RTX 3090에서 직접 잰 값이에요. 책 시험은 장 세 개, 질문 48개, 요약 6개를 채점한 숫자만 옮겼고 내용은 싣지 않았어요. Qwen은 Alibaba Cloud, Ollama는 Ollama Inc., Claude와 Claude Code는 Anthropic, Codex는 OpenAI, NVIDIA·RTX·Isaac Sim은 NVIDIA Corporation의 상표이며, 지칭 목적으로만 썼어요.
+모델 구조, 라이선스(Apache-2.0)와 공식 벤치마크는 Qwen의 Hugging Face 모델 카드를 따랐어요. Artificial Analysis 지수는 Qwen4-35B-A3B 25, Qwen3.8-27B 20이에요. n-gram 표를 디스크에 두는 방법과 4비트 파일별 크기·정확도는 Unsloth 문서와 llama.cpp의 `--lazy-mode` 설명을, "로컬에서 돌리기엔 너무 뚱뚱하다"는 토론은 Hugging Face 모델 페이지의 토론 글을 참고했어요. 생각 수준 네 단계는 제 llama.cpp 서버에 직접 넣어 확인했고, "low가 더 길게 생각한다"는 주장은 준이아빠블로그의 반응 정리 글을 참고했어요. 속도와 품질 숫자는 모두 제 RTX 3090에서 직접 잰 값이에요. 책 시험은 장 세 개, 질문 48개, 요약 6개를 채점한 숫자만 옮겼고 내용은 싣지 않았어요. Qwen은 Alibaba Cloud, Ollama는 Ollama Inc., Claude와 Claude Code는 Anthropic, Codex는 OpenAI, NVIDIA·RTX·Isaac Sim은 NVIDIA Corporation의 상표이며, 지칭 목적으로만 썼어요.
 
 ### 용어 설명
 

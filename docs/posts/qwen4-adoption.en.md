@@ -53,6 +53,8 @@ Speed is no use if the answers are wrong, so Qwen4 got the tests Qwen3.8 and 3.6
 
 The biggest change is **how long it thinks**. On the same reasoning question Qwen4 got it right with 600–1,000 thinking tokens in 8–12 seconds. Qwen3.8 used 2,300–7,800 and took 33–85 seconds; Qwen3.6 only answered after hitting the thinking cap. All three were right; Qwen4 just didn't take the long way round.
 
+Qwen4 accepts four thinking levels: off, low, high and xhigh. A claim going round the community said low thinks longer and xhigh writes only a few sentences, so I measured it. Nothing was inverted. At every level the thinking stays a few sentences and the working goes into the answer, so on problems like these the levels barely differed. With thinking off, it got one answer in six wrong.
+
 Most other tests were about the same or better.
 
 | Job | Qwen4 | Qwen3.8 27B | Qwen3.6 35B |
@@ -108,7 +110,7 @@ The direction was still clear. The new family member fit the house and took over
 
 ### Sources and notices
 
-Model structure, licence (Apache-2.0) and official benchmarks follow Qwen's Hugging Face model card. The Artificial Analysis Intelligence Index is 25 for Qwen4-35B-A3B and 20 for Qwen3.8-27B. Keeping the n-gram table on disk, and the size and accuracy of each 4-bit build, follow Unsloth's documentation and llama.cpp's `--lazy-mode` description; the "too fat to be local" discussion is on the Hugging Face model page. All speed and quality numbers were measured on my own RTX 3090. For the book test I report only the counts (three chapters, 48 questions, 6 summaries), not the content. Qwen is a trademark of Alibaba Cloud, Ollama of Ollama Inc., Claude and Claude Code of Anthropic, Codex of OpenAI, and NVIDIA, RTX and Isaac Sim of NVIDIA Corporation; they are used only to refer to the products.
+Model structure, licence (Apache-2.0) and official benchmarks follow Qwen's Hugging Face model card. The Artificial Analysis Intelligence Index is 25 for Qwen4-35B-A3B and 20 for Qwen3.8-27B. Keeping the n-gram table on disk, and the size and accuracy of each 4-bit build, follow Unsloth's documentation and llama.cpp's `--lazy-mode` description; the "too fat to be local" discussion is on the Hugging Face model page. The four thinking levels were checked directly on my own llama.cpp server; the "low thinks longer" claim comes from a Korean roundup of community reactions (준이아빠블로그). All speed and quality numbers were measured on my own RTX 3090. For the book test I report only the counts (three chapters, 48 questions, 6 summaries), not the content. Qwen is a trademark of Alibaba Cloud, Ollama of Ollama Inc., Claude and Claude Code of Anthropic, Codex of OpenAI, and NVIDIA, RTX and Isaac Sim of NVIDIA Corporation; they are used only to refer to the products.
 
 ### Glossary
 
