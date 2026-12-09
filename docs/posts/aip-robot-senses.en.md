@@ -98,7 +98,7 @@ FANUC robots have a feature called Learning Vibration Control. A bump feeler is 
 
 ----
 
-**Series** · [Part 1, Seeing Sound →](aip-seeing-sound.md)
+**Series** · [← Previous chapter: Hands-on Notes, Part 2 · Reinforcement learning and distillation](hands-on-rl-distillation.md) · [Part 1, Seeing Sound →](aip-seeing-sound.md)
 
 *Related: [Choosing a Physical AI Approach](choosing-physical-ai.md) · [Hands-on Notes, Part 0: Learning Without a Real Industrial Robot](learn-without-industrial-robot.md)*
 

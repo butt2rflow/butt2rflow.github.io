@@ -35,7 +35,7 @@ A wrist camera (eye-in-hand) goes to a set **observation pose**, stops and captu
 
 ![Any yes: consider overhead. All no: one wrist camera](../assets/diagrams_en/cam-decision.svg)
 
-The fourth is a little different. Policies learned from demonstrations (ACT-style [learned policies](learned-policy-track-b.md); ACT is a model that learns motions from demonstration data) tend to learn better with both a wrist and an external view, and some SO-101 teaching kits (Advanced or Pro bundles, for example) include a gripper camera and an external camera.
+The fourth case is teaching a [learned policy](learned-policy-track-b.md). The wrist camera gives a close-up of the gripper, and an external camera shows the whole workbench. In [Hands-on Notes, Part 1](hands-on-imitation.md), we recorded both views of the simulated SO-101 in the same demonstrations.
 
 ## Seen on the cycle clock
 

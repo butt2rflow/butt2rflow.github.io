@@ -98,7 +98,7 @@ description: "로봇은 여러 감각으로 세상을 느껴요. 대부분은 �
 
 ----
 
-**시리즈** · [1편, 소리를 보다 →](aip-seeing-sound.md)
+**시리즈** · [← 이전 장: 실습 노트 2부 · 강화 학습과 증류](hands-on-rl-distillation.md) · [1편, 소리를 보다 →](aip-seeing-sound.md)
 
 *관련: [Physical AI를 고르는 법](choosing-physical-ai.md) · [실습 노트 0부, 실물 로봇 없이 배우기](learn-without-industrial-robot.md)*
 

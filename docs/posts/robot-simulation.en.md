@@ -58,7 +58,7 @@ There are several robot simulators, each with a slightly different character.
 
 - **Isaac Sim** is NVIDIA's simulator, rendering **near-photographic** images in bulk on the GPU —
   great for producing training images for perception models. **Isaac Lab**, which runs on top of
-  it, is a learning framework that trains by "running thousands of robots at once" (as in RL).
+  it, is a framework for training multiple simulated robots in parallel with reinforcement learning.
 - **MuJoCo** came out of academia and is now maintained open-source by DeepMind. Its **contact
   physics** (the math of things bumping and sliding) is fast and accurate — effectively the
   standard for control and learning research.

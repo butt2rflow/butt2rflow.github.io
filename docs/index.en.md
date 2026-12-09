@@ -236,6 +236,8 @@ Math- and data-driven investment principles. In an age where AI dominates market
 
 - [**Learned Policies**](posts/learned-policy-track-b.md) — robots that copy what you show them, and where that breaks
 - [**Part 0 · Learning Without a Real Industrial Robot**](posts/learn-without-industrial-robot.md) — choosing practice grounds with SO-101 and URSim
+- [**Part 1 · Steps and epochs**](posts/hands-on-imitation.md) — teaching a simulated SO-101 to insert a tube by showing it how
+- [**Part 2 · Reinforcement learning and distillation**](posts/hands-on-rl-distillation.md) — training a simulated arm with rewards and making demonstrations with two models
 
 **Deep dives**
 

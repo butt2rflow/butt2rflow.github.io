@@ -1,6 +1,6 @@
 <svg width="100%" viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ti de">
 <title id="ti">Four steps to a learned policy</title>
-<desc id="de">A person moves a leader arm and a follower arm copies it, while joint angles and camera images are recorded as one episode. A policy is trained on dozens of episodes; at run time, camera images and the current joint angles go in and the next joint targets come out.</desc>
+<desc id="de">A person moves a leader arm and a follower arm copies it, while joint angles and camera images are recorded as one episode. A policy is trained on the recorded episodes; at run time, camera images and the current joint angles go in and the next joint targets come out.</desc>
 <style>
 :root{--bg:#FAF8F2;--card:#ffffff;--fg:#2f2f2c;--mut:#6f6e68;--bd:#ddd9cc;--blue:#2f6fed;--teal:#0d9488;--amber:#d97706;--red:#dc2626;--green:#15803d;--chip:#f3efe4;--term:#1f2430;--termfg:#d6dbe5;}
 @media (prefers-color-scheme: dark){:root{--bg:#14140f;--card:#1e1e19;--fg:#e8e6df;--mut:#a3a199;--bd:#3a382f;--blue:#7aa5ff;--teal:#4fd1c5;--amber:#fbbf24;--red:#f87171;--green:#4ade80;--chip:#26251e;--term:#0e1016;--termfg:#d6dbe5;}}

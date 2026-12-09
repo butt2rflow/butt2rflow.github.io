@@ -236,6 +236,8 @@ title: Home
 
 - [**학습 정책**](posts/learned-policy-track-b.md) — 보여 준 대로 따라 하는 로봇과 그 한계
 - [**0부 · 실물 산업용 로봇 없이 배우기**](posts/learn-without-industrial-robot.md) — SO-101과 URSim으로 연습장 고르기
+- [**1부 · 스텝과 에폭**](posts/hands-on-imitation.md) — 가상 SO-101에게 시범을 보여 주고 튜브 꽂기 가르치기
+- [**2부 · 강화 학습과 증류**](posts/hands-on-rl-distillation.md) — 가상 팔을 강화 학습으로 훈련하고 두 모델로 시범 만들기
 
 **심화 · 모델 안쪽**
 

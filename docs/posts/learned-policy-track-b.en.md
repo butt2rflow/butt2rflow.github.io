@@ -8,7 +8,7 @@ description: "Learned policies let a robot learn tasks a person can show but nob
 
 # Learned Policies — Robots That Copy What You Show Them, and Where That Breaks
 
-> **Chapter 4 · Teaching by showing · 1/2.** In the [Field Notes](jetson-ros2-setup.md) the jobs could be written as coordinates: find the object's pose, plan a path, move. Jobs like pushing a cable into a jig can't. [Choosing a Physical AI Approach](choosing-physical-ai.md) put three designs on one axis. This post is about the far right end, step 4 of the staircase: learned policies. Step 3 below it is geometry or neural perception, where geometry or a neural network finds the part's pose and a planner computes the path.
+> **Chapter 4 · Teaching by showing · 1/4.** In the [Field Notes](jetson-ros2-setup.md) the jobs could be written as coordinates: find the object's pose, plan a path, move. Jobs like pushing a cable into a jig can't. [Choosing a Physical AI Approach](choosing-physical-ai.md) put three designs on one axis. This post is about the far right end, step 4 of the staircase: learned policies. Step 3 below it is geometry or neural perception, where geometry or a neural network finds the part's pose and a planner computes the path.
 
 Imagine writing a TP program that routes a cable into a fixture's groove. The cable bends a little differently every time, and you have to push it in by feel. A handful of points can't capture that. Yet ask a person to show it and anyone can do it in a few seconds.
 
@@ -22,13 +22,13 @@ Teaching records points and replays them; a demonstration shows the whole motion
 
 ![Teaching replays points; demonstration generalizes a motion](../assets/diagrams_en/tpb-teach-vs-demo.svg)
 
-TP teaching makes the robot replay, exactly, the points a person chose. Demonstration means a person shows the whole motion several times. Instead of memorizing points, the learned policy looks at the current image to decide the next move, so it can produce a fitting motion even when the object sits a little differently. It needs no camera-to-robot calibration, but the camera has to stay where it was during the demos.
+TP teaching makes the robot replay, exactly, the points a person chose. A demonstration records the whole motion. Instead of memorizing points, the learned policy looks at the current image to decide the next move, so it can produce a fitting motion even when the object sits a little differently. It needs no camera-to-robot calibration, but the camera has to stay where it was during the demos.
 
 ## How a policy learns
 
 ![Show, record, train, run](../assets/diagrams_en/tpb-pipeline.svg)
 
-Learning from human demonstrations like this is called **imitation learning**. The leader arm is a control arm a person moves by hand, and the follower arm copies it in real time. One demonstration is one episode, and a single task typically gets dozens of episodes. Tools such as Hugging Face's LeRobot tie recording, training and running into one flow.
+Learning from demonstrations like this is called **imitation learning**. A person can record demonstrations with a leader arm, or another model can generate them in simulation. The leader arm is a control arm a person moves by hand, and the follower arm copies it in real time. One recorded demonstration is an episode. The amount of data needed varies with the task and model. Tools such as Hugging Face's LeRobot tie recording, training and running into one flow.
 
 ![A short segment at once, not one step](../assets/diagrams_en/tpb-chunk.svg)
 
@@ -38,7 +38,7 @@ The widely used ACT (Action Chunking with Transformers) does what its name says:
 
 ![If the policy misbehaves, fix the demos before the model](../assets/diagrams_en/tpb-data.svg)
 
-Most of the work with learned policies is data cleanup. Show it going around an obstacle sometimes on the left and sometimes on the right, for example, and a simple model averages the two and heads straight into the middle. Failed demos have to go, and when a policy moves strangely, rewatch the demonstrations before touching the model settings.
+Most of the work with learned policies is data cleanup. Show it going around an obstacle sometimes on the left and sometimes on the right, for example, and a simple model averages the two and heads straight into the middle. When training a model to copy successful actions, keep the demonstrations that worked. When a policy moves strangely, rewatch the demonstrations before touching the model settings.
 
 ## Outside what it learned
 
@@ -72,7 +72,7 @@ In a place like a test cell, where pass/fail must come out the same every time, 
 
 The rule is the staircase from [Choosing a Physical AI Approach](choosing-physical-ai.md). Learned policies are for what the three steps below can't solve: work a person can show but nobody can write as coordinates.
 
-The much-discussed VLA (vision-language-action) models belong to the same family: large policies that take natural-language instructions and handle many tasks. They do broader work, but they still don't report their own failures and still need a fixed safety layer.
+A **VLA (vision-language-action)** model uses images and written instructions to decide how to move. SmolVLA is a small model in this family. In the [Hands-on Notes, Part 2](hands-on-rl-distillation.md) test without hole numbers, SmolVLA scored 70/180 with 300 demonstrations from ACT and a reinforcement-learning insertion model, and 101/180 with 600 GR00T-only demonstrations. ACT itself scored 89/180 in that test. Both the source and the number of demonstrations changed. These policies still need separate failure detection and a fixed safety layer.
 
 ---
 
@@ -81,7 +81,7 @@ The much-discussed VLA (vision-language-action) models belong to the same family
 | Concept | In one line |
 |---|---|
 | **Learned policy** | A model trained on demonstrations to output the next motion from camera images and joint state |
-| **Demonstration · episode** | A motion a person shows with a leader arm · one recording of it |
+| **Demonstration · episode** | One recorded example of a person or another model doing the task |
 | **Action chunk (ACT)** | Outputs several instants at once to limit error build-up, and blends overlaps for smoothness |
 | **Data is quality** | Inconsistent demos, mixed approaches and failed demos become the policy's flaws |
 | **Out of distribution** | Falls apart when position, lighting or camera change, and can carry on without a signal |
@@ -102,7 +102,7 @@ ACT, action chunking and the blending of overlapping chunks follow Zhao et al., 
 ### Glossary
 
 - *Learned policy*: a model trained to output robot motion from camera images and joint state
-- *Imitation learning*: learning motions by watching human demonstrations
+- *Imitation learning*: learning motions from recorded demonstrations
 - *Leader arm · follower arm*: a control arm a person moves by hand · the real working arm that copies it
 - *Episode*: one recorded demonstration (joint angles + camera images)
 - *ACT (Action Chunking with Transformers)*: an imitation-learning policy that predicts actions in chunks of several instants
@@ -110,4 +110,4 @@ ACT, action chunking and the blending of overlapping chunks follow Zhao et al., 
 - *Fixed safety layer*: a layer of non-learned rules that checks commands and clamps them to the limits or stops
 - *Real-time port (streaming interface)*: a channel through which an outside computer keeps sending joint targets to the robot at a short interval
 - *Fine-tuning*: training an already-trained model a little more on new data
-- *VLA (vision-language-action)*: a large learned policy that takes images and natural-language instructions and outputs motion
+- *VLA (vision-language-action)*: a learned policy that takes images and natural-language instructions and outputs motion

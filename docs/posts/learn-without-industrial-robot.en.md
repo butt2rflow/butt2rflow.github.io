@@ -9,7 +9,7 @@ description: "Learning on a real UR or FANUC is hard to arrange. Using virtual c
 
 # Hands-on Notes (0) — Learning Without a Real Industrial Robot: SO-101 and URSim
 
-> **Chapter 4 · Teaching by showing · 2/2 (Hands-on Notes, Part 0).** The first post of a series that records actually doing what the concept posts ([Pendant to ROS 2](ros2-for-robot-programmers.md), [Choosing a Physical AI Approach](choosing-physical-ai.md)) explain. This part is a plan for choosing practice grounds; results will be written after they're done.
+> **Chapter 4 · Teaching by showing · 2/4 (Hands-on Notes, Part 0).** The first post of a series that records actually doing what the concept posts ([Pendant to ROS 2](ros2-for-robot-programmers.md), [Choosing a Physical AI Approach](choosing-physical-ai.md)) explain. This part is a plan for choosing practice grounds; results will be written after they're done.
 
 Once you've read about ROS 2, MoveIt 2 and Isaac ROS, the next step is moving a robot yourself. But while you're learning, hooking up a real UR or FANUC isn't easy.
 
@@ -45,7 +45,7 @@ The e-Series URSim is for x86 (Intel/AMD) PCs, so the straightforward setup runs
 
 ![One small real arm for both neural perception and a learned policy](../assets/diagrams_en/hon-so101-setup.svg)
 
-Geometry, neural perception and learned policies are the three designs from [Choosing a Physical AI Approach](choosing-physical-ai.md). LeRobot supports SO-101 natively, so recording demos and training a policy can start right away. The ROS 2 side (neural perception + planner) uses community-made packages; several repositories provide the URDF, a ros2_control driver for the servos and a MoveIt 2 configuration. Part 2 will note which one was chosen and why.
+Geometry, neural perception and learned policies are the three designs from [Choosing a Physical AI Approach](choosing-physical-ai.md). LeRobot supports SO-101 natively, so recording demos and training a policy can start right away. The ROS 2 side (neural perception + planner) uses community-made packages; several repositories provide the URDF, a ros2_control driver for the servos and a MoveIt 2 configuration. Choosing a package is a topic for a hands-on session with the real SO-101.
 
 ## Pairing practice grounds with concept posts
 
@@ -59,13 +59,11 @@ If you've read Pendant Parts 1–3, start with URSim; if you've read the learned
 
 Virtual controllers hide things too. The robot in URSim has nominal dimensions, so on moving to a real UR20 the tool position was 3.95 mm off without the factory calibration ([Field Notes real-robot post](jetson-real-robot-first-move.md)). Code learned on a practice ground carries over, but calibration and the safety procedure start over on the real robot.
 
-When an SO-101 grasp fails, the first question is whether the vision was wrong or the arm was imprecise. So the comparison experiment (Part 6) will repeat the same arm, block and conditions 20 times each, and measure the arm's own repeatability separately.
+When an SO-101 grasp fails, the first question is whether the vision was wrong or the arm was imprecise. In the planned comparison, we will repeat the trials with the same arm and block under matching conditions. We will measure separately how closely the arm returns to the same position.
 
 ## The hands-on plan
 
-![Written as it gets done](../assets/diagrams_en/hon-roadmap.svg)
-
-My reasoning for the order: seeing an arm copy a demo first should give the stamina for dull steps like calibration, and debugging perception and control separately should make causes easier to find. Each part will be written after it's actually done, including where things got stuck and how they were solved.
+We started by teaching the simulated SO-101 to insert a tube. [Part 1 · Steps and epochs](hands-on-imitation.md) follows the arm learning from demonstrations, and [Part 2 · Reinforcement learning and distillation](hands-on-rl-distillation.md) follows the making of those demonstrations. Assembly and recording, ROS 2 drivers, MoveIt 2, camera calibration, Isaac ROS and comparing the three designs are candidates for later sessions.
 
 ---
 
@@ -81,7 +79,7 @@ My reasoning for the order: seeing an arm copy a demo first should give the stam
 
 ---
 
-**Series** · [← Previous: Learned Policies](learned-policy-track-b.md) · Next: Hands-on Notes, Part 1: Building the SO-101 and Recording Demos (in preparation) · The story continues in [AI in Pictures](aip-robot-senses.md) · The whole map: [Choosing a Physical AI Approach](choosing-physical-ai.md) · A separate chapter: [Investing in Physical AI, Part 1](cobot-investing.md)
+**Series** · [← Previous: Learned Policies](learned-policy-track-b.md) · [Next: Part 1 · Steps and epochs →](hands-on-imitation.md) · The whole map: [Choosing a Physical AI Approach](choosing-physical-ai.md) · A separate chapter: [Investing in Physical AI, Part 1](cobot-investing.md)
 
 *Related: [Pendant to ROS 2, Part 1](ros2-for-robot-programmers.md) · [Choosing a Physical AI Approach](choosing-physical-ai.md) · [Learned Policies](learned-policy-track-b.md) · [Putting the Robot's Brain on the Edge (1)](jetson-ros2-setup.md) · [How Many Cameras, and Where](camera-placement.md) · [AI in Pictures, Part 0: How Robots Feel](aip-robot-senses.md)*
 

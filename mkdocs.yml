@@ -162,6 +162,8 @@ nav:
     - "4 · Teaching by Showing":
       - posts/learned-policy-track-b.md
       - posts/learn-without-industrial-robot.md
+      - posts/hands-on-imitation.md
+      - posts/hands-on-rl-distillation.md
     - "Deep Dives":
       - posts/inside-the-models.md
       - posts/model-anatomy.md

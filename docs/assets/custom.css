@@ -1,5 +1,7 @@
 /* butterflow — Warm & Bright theme */
 
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap");
+
 img {
   max-width: 100%;
   border-radius: 6px;
@@ -1240,4 +1242,14 @@ body.wizard-open { overflow: hidden; }
   .wizard-nav { flex-wrap: wrap; }
   .wizard-nav-btn { flex: 1 1 45%; }
   .wizard-backtest-metrics { grid-template-columns: repeat(2, 1fr); }
+}
+
+
+/* Hands-on Notes 1 and 2 */
+.md-typeset .hands-on-note {
+  font-family: "IBM Plex Sans KR", "Noto Sans KR", sans-serif;
+}
+
+.md-typeset .hands-on-note code {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
 }

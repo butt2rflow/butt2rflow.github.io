@@ -1,6 +1,6 @@
 <svg width="100%" viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ti de">
 <title id="ti">학습 정책을 만드는 네 단계</title>
-<desc id="de">사람이 리더 팔을 움직이면 팔로워 팔이 똑같이 따라 움직이고, 그동안 관절 각도와 카메라 영상이 에피소드 하나로 기록된다. 수십 개 에피소드로 정책을 학습시키고, 실행할 때는 카메라 영상과 현재 관절 각도를 넣으면 다음 관절 목표가 나온다.</desc>
+<desc id="de">사람이 리더 팔을 움직이면 팔로워 팔이 똑같이 따라 움직이고, 그동안 관절 각도와 카메라 영상이 에피소드 하나로 기록된다. 모은 에피소드로 정책을 학습시키고, 실행할 때는 카메라 영상과 현재 관절 각도를 넣으면 다음 관절 목표가 나온다.</desc>
 <style>
 :root{--bg:#FAF8F2;--card:#ffffff;--fg:#2f2f2c;--mut:#6f6e68;--bd:#ddd9cc;--blue:#2f6fed;--teal:#0d9488;--amber:#d97706;--red:#dc2626;--green:#15803d;--chip:#f3efe4;--term:#1f2430;--termfg:#d6dbe5;}
 @media (prefers-color-scheme: dark){:root{--bg:#14140f;--card:#1e1e19;--fg:#e8e6df;--mut:#a3a199;--bd:#3a382f;--blue:#7aa5ff;--teal:#4fd1c5;--amber:#fbbf24;--red:#f87171;--green:#4ade80;--chip:#26251e;--term:#0e1016;--termfg:#d6dbe5;}}
