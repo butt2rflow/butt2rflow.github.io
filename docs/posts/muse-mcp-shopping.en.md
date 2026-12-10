@@ -9,7 +9,7 @@ description: "I sent Muse to look for a camera and spent the night getting a tun
 
 # Don’t Spend Claude Tokens on Shopping: Send Muse and Use Its Free Allowance
 
-I spent a fair bit of my Claude allowance picking one camera for a robot. I compared fields of view, sellers, and shipping. My code was exactly where I’d left it. Then I thought of [Muse](https://muse.ai), the friend who’s good at shopping and has plenty of free tokens. I could send it a note and keep coding. I’d still decide whether to buy anything.
+I spent a fair bit of my Claude allowance picking one camera for a robot. I compared fields of view, sellers, and shipping. My code was exactly where I’d left it. Then I thought of [Muse](https://muse.ai), the friend who’s good at shopping and has plenty of free tokens. I could send it a note and keep coding. I’d still decide whether to buy anything. I’ve included a [Muse Shopping MCP package](../assets/downloads/muse-mcp-client-package.en.md) that takes you from the first connection through the full check.
 
 ![The Muse app: Jollybot in headphones types on a laptop under "Muse is working", and in the chat Muse says the requests Claude Code queued tonight are coming in through the bridge](../assets/diagrams/muse-chat.png){ width="360" }
 
@@ -22,7 +22,7 @@ That night I asked Muse on my phone if it remembered the requests from my coding
 - I put the shopping tools on Muse’s virtual machine and called them from Claude Code and Codex through Cloudflare Tunnel. A healthy tunnel still needs a route from the public hostname. My server inside the VM speaks HTTP.
 - A shopping search or a manual lookup comes with a ticket number. Mine survived a disconnect, and I let a Python script check on it while I wait.
 - The server picks candidates. A scheduled Muse task checks sellers and shipping. When I get the result, I read the `unverified` list first.
-- A VM swap takes the server and tunnel down. A start script in the home folder brings them back, and I set up a watchdog to run it.
+- A VM swap took the server and tunnel down, so I used a start script and a watchdog to bring them back. When the swaps got frequent, I moved the server that takes requests to my always-on PC at home.
 
 ![Send a note of criteria while coding; Muse checks the catalog, sellers and shipping and returns a report, and I sign off on any purchase](../assets/diagrams_en/muse-errand.png)
 
@@ -102,7 +102,23 @@ On the other account, Muse kept saying the VM had started up again, and the MCP 
 
 Every swap emptied `/etc` and wiped out the service registrations. There was no user `systemd` or `cron` binary to run the start script at boot. Re-registering system services after each recovery caused another drop, so I stuck with the start script in the home folder. The watchdog brought the server and tunnel back every time that day. Once it ran, recovery took under a minute. With the watchdog checking every ten minutes, the average outage lasted about eight. I cut the interval to five minutes.
 
-A note in the Cloudflare account’s start script gave me the other clue. When Muse cleans up a job, it sends a termination signal to the entire process group of the shell that launched it. Anything started with `nohup` still belongs to that group and goes down with it. Starting it with `setsid` puts it in its own session so it stays up. The other account was using `nohup`, so I switched it to `setsid`. Now the watchdog logs the boot ID on every run, so the next time the connection drops I can tell whether the VM was swapped or only a process stopped. Looking at both accounts, I traced the drops to VM swaps and how I’d started the programs.
+A note in the Cloudflare account’s start script gave me the other clue. Anything I started with `nohup` stayed in the shell’s process group and went down when Muse cleaned up the job. I tried `setsid` to give the programs a separate session, but they were still in the job’s cgroup and seemed to get stopped during cleanup. So I had the start script launch the server and tunnel in `system.slice` with `systemd-run --collect`. The watchdog checks every five minutes and logs the boot ID each time. If the connection drops again, I can tell whether the VM was replaced or a program stopped on the same VM.
+
+## I moved the counter home
+
+The VM used to stay up for hours. Then it started getting replaced after about 15 to 25 minutes. When the counter closed several times a day, I found myself checking the connection before I could send an errand. I already had a PC that stays on at home, so I moved the MCP server and its queue there.
+
+Now the home PC takes the notes and queues them. Every ten minutes, Muse’s researcher pulls the requests, does the research, and posts the results back to the PC. It uploads a copy of Muse’s memory at the same time. That’s what `search_memory` reads, so something I just wrote in chat may take about ten minutes to show up.
+
+The catalog search tool is still only on the VM. When I ask for a catalog search, the home PC tries the VM at its backup address first. If it can’t get an answer within ten seconds, it queues the search and gives me a ticket. I also gave the client that submits requests and the researcher that pulls them separate tokens. I passed the researcher’s token through secure input only.
+
+To make the switch, I moved the public address’s route from the VM tunnel to the home tunnel in the Cloudflare dashboard. To switch back, I can move the same route back. I left the VM at a different address as a backup. When I look up an old ticket the home PC doesn’t have, it asks the VM.
+
+After the move, the VM server answered with a 421 because the new backup address was missing from its allowed hosts. I added the address to the list. Python’s default User-Agent also got a 403, so I had the researcher send its own. The memory copy also hit the 4 MiB upload limit. I left out the big files that had nothing to do with shopping.
+
+I left the other account, the one using ngrok, on its VM without a VPS. When that VM was replaced once, the connection was down for about a minute. Including the time it took to notice the swap, it was about six minutes. I kept the watchdog, a scheduled task that wakes the model, at five-minute intervals. I never saw ngrok’s “already connected” error.
+
+For one last test on the home PC, I sent a note for a Raspberry Pi 5 with 8 GB of RAM and a CA$200 budget. It went into the queue, the researcher picked it up, and the answer came back under the same ticket. “No seller within budget. The cheapest is around CA$250.” I didn’t find a place to buy it, but I’d seen the note go out and the answer come back.
 
 ## Look it up and leave it there
 
@@ -115,6 +131,8 @@ But Muse never got in: Amazon.ca answered with a 403 and Walmart.ca blocked it a
 Once I have the ticket, I pass it to `muse_wait.py` in a background shell and get back to my code. The script checks on the request, and Claude reads it once the result comes in. I finally get to keep coding while someone else looks around the shops.
 
 ## If you’d like to try it
+
+Give the [Muse Shopping MCP package](../assets/downloads/muse-mcp-client-package.en.md) to your own Claude Code and say, “Follow this file.” It walks through the first connection and the full set of checks, including whether a request comes back with a result. To save the file as is, grab the [raw .md](https://raw.githubusercontent.com/butt2rflow/butt2rflow.github.io/main/docs/assets/downloads/muse-mcp-client-package.en.md).
 
 ### 1. Try a lookup inside the VM
 
@@ -200,7 +218,7 @@ approval_mode = "approve"
 
 ### 3. Look up the same request ID
 
-On the real Muse server, save the ID from `ask_muse_to_shop`. For a single lookup, give it to `check_shopping_request`. To wait for a result, I run a short Python wait script (`muse_wait.py`, not in the public repo yet) in a background shell instead of scheduling repeated model checks. The script polls directly, so the wait spends no model tokens. It checks straight away, then doubles the wait between checks from two minutes up to ten while the job is pending. It treats `researching` as still waiting. When Muse re-researches a request that already shows `done`, `--until-changed` skips the current result and waits for a new one. When the job finishes, the script prints one line with the ID, status, a short summary, and the path to the full JSON. I open that file only when I need the details.
+On the real Muse server, save the ID from `ask_muse_to_shop`. For a single lookup, give it to `check_shopping_request`. To wait for a result, I run a short Python wait script (`muse_wait.py`, included in the package above) in a background shell instead of scheduling repeated model checks. The script polls directly, so the wait spends no model tokens. It checks straight away, then doubles the wait between checks from two minutes up to ten while the job is pending. It treats `researching` as still waiting. When Muse re-researches a request that already shows `done`, `--until-changed` skips the current result and waits for a new one. When the job finishes, the script prints one line with the ID, status, a short summary, and the path to the full JSON. I open that file only when I need the details.
 
 For a 502, I'd compare `/healthz` inside the VM with the public endpoint. If the local check fails, I'd check the server first. If only the local check works, I'd look at the tunnel and its service URL. An expired MCP session after a restart needs a fresh connection.
 
@@ -215,7 +233,8 @@ For a 502, I'd compare `/healthz` inside the VM with the public endpoint. If the
 | 421 | Add the public hostname to the server's allowed hosts and restart it. |
 | ngrok won't connect | Switch on Other TCP connections in Muse's settings and start ngrok without the proxy. |
 | `ERR_NGROK_3200`, `/healthz` fails from every PC | Check the server side. If the VM has been replaced, ask Muse to run the start script. |
-| Connection keeps dropping and comes back on its own a few minutes later | Check for boot ID changes in the watchdog log. Launch with `setsid` and shorten the watchdog interval. |
+| Connection keeps dropping and comes back on its own a few minutes later | Check for boot ID changes in the watchdog log. Launch with `systemd-run` and check that the watchdog runs every five minutes. |
+| A request sent to the home PC is still pending after ten minutes | Check whether the researcher pulled the request and whether it has the right token. |
 | `done` in seconds, budget ignored | The server only runs a catalog search. Split it into a worker and a researcher. |
 | Stuck at `researching` | Check that the researcher task ran and whether an approval is waiting in Muse. |
 
