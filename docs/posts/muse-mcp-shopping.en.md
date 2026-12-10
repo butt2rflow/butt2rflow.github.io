@@ -96,7 +96,13 @@ Muse had swapped out the VM. The home folder was still there, but `/etc`, where 
 
 What had the ten-minute watchdog been doing? Muse checked the records. The task ran a few minutes after the swap, probably before the VM’s command service came up. It didn’t run a single command and still reported success. It even left a note saying the server was healthy without having checked it.
 
-Now the watchdog runs the start script if the VM booted less than 30 minutes ago. The script skips anything already running, so it’s safe to run twice. A failed command or empty output makes the task report failure, and the log keeps only what the commands actually printed. I’m still waiting for another VM swap to see whether it comes back on its own.
+At first I had the watchdog run the start script if the VM booted less than 30 minutes ago. The script skips anything already running, so it’s safe to run twice. A failed command or empty output makes the task report failure, and the log keeps only what the commands actually printed.
+
+On the other account, Muse kept saying the VM had started up again, and the MCP connection kept dropping. Things seemed quiet on the Cloudflare side, so I suspected ngrok. The watchdog logs showed no ngrok errors at those outages and no permissions waiting for approval. The one ngrok server error cleared on a retry. A replacement VM can have an earlier boot time than the old one, so looking at uptime can miss a swap. I counted by boot ID, the identifier each VM gets at boot, and found nearly 30 swaps in one day. The account with the named Cloudflare tunnel went through several swaps that day too, and its service restarts jumped severalfold. I’d missed them because `muse_wait.py` reconnects every time it checks.
+
+Every swap emptied `/etc` and wiped out the service registrations. There was no user `systemd` or `cron` binary to run the start script at boot. Re-registering system services after each recovery caused another drop, so I stuck with the start script in the home folder. The watchdog brought the server and tunnel back every time that day. Once it ran, recovery took under a minute. With the watchdog checking every ten minutes, the average outage lasted about eight. I cut the interval to five minutes.
+
+A note in the Cloudflare account’s start script gave me the other clue. When Muse cleans up a job, it sends a termination signal to the entire process group of the shell that launched it. Anything started with `nohup` still belongs to that group and goes down with it. Starting it with `setsid` puts it in its own session so it stays up. The other account was using `nohup`, so I switched it to `setsid`. Now the watchdog logs the boot ID on every run, so the next time the connection drops I can tell whether the VM was swapped or only a process stopped. Looking at both accounts, I traced the drops to VM swaps and how I’d started the programs.
 
 ## Look it up and leave it there
 
@@ -209,6 +215,7 @@ For a 502, I'd compare `/healthz` inside the VM with the public endpoint. If the
 | 421 | Add the public hostname to the server's allowed hosts and restart it. |
 | ngrok won't connect | Switch on Other TCP connections in Muse's settings and start ngrok without the proxy. |
 | `ERR_NGROK_3200`, `/healthz` fails from every PC | Check the server side. If the VM has been replaced, ask Muse to run the start script. |
+| Connection keeps dropping and comes back on its own a few minutes later | Check for boot ID changes in the watchdog log. Launch with `setsid` and shorten the watchdog interval. |
 | `done` in seconds, budget ignored | The server only runs a catalog search. Split it into a worker and a researcher. |
 | Stuck at `researching` | Check that the researcher task ran and whether an approval is waiting in Muse. |
 
