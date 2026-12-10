@@ -9,136 +9,103 @@ description: "I sent Muse to look for a camera and spent the night getting a tun
 
 # Don’t Spend Claude Tokens on Shopping: Send Muse and Use Its Free Allowance
 
-I spent a fair bit of my Claude allowance picking one camera for a robot. I compared fields of view, sellers, and shipping. My code was exactly where I’d left it. Then I thought of [Muse](https://muse.ai), the friend who’s good at shopping and has plenty of free tokens. I could send it a note and keep coding. I’d still decide whether to buy anything. I’ve included a [Muse Shopping MCP package](../assets/downloads/muse-mcp-client-package.en.md) that takes you from the first connection through the full check.
+Picking one camera for a robot arm ate through a fair bit of my Claude allowance. By the time I’d looked up what the camera could see, who sold it, and what shipping would cost, I hadn’t changed a line of code. [Muse](https://muse.ai) is said to give you about 100 million free tokens a week, and most people say that’s plenty. I wanted to send it the specs and get on with my code.
 
-![The Muse app: Jollybot in headphones types on a laptop under "Muse is working", and in the chat Muse says the requests Claude Code queued tonight are coming in through the bridge](../assets/diagrams/muse-chat.png){ width="360" }
+If you want to try it yourself, I’m sharing a [Muse Shopping MCP package](../assets/downloads/muse-mcp-client-package.en.md) you can follow from the first connection through the full set of checks.
 
-*Jollybot taps away at a laptop while Muse works. In the chat below, Muse confirms that the requests from Claude Code made it through (Korean). Screenshot of the Muse app. Muse and Jollybot are Meta’s service and character.*
+## A shopping counter in my coding window
 
-That night I asked Muse on my phone if it remembered the requests from my coding window. It rattled them off. The next day, I can just ask “Which of those two cameras is better?” from my phone, with the coding window still closed.
+To send a note straight from my coding window, I needed a way to call Muse’s tools. **MCP** is a common set of rules that lets AI apps find and use outside tools. Only Muse could reach the product catalog, so I put the Python server that takes the notes and the program that processes them on Muse’s virtual machine (VM). A tunnel carries requests from Claude Code and Codex on my PC to that server.
 
-## The short version
+I tried Quick Tunnel, which gives you a temporary address, and then ngrok. Neither connected at first. I switched to a named Cloudflare tunnel, and the VM couldn’t find the addresses it needed. I fixed DNS, which looks up addresses by name, and still couldn’t connect out. The tunnel finally opened when I used `socat` to pass the connection through the VM’s outbound proxy.
 
-- I put the shopping tools on Muse’s virtual machine and called them from Claude Code and Codex through Cloudflare Tunnel. A healthy tunnel still needs a route from the public hostname. My server inside the VM speaks HTTP.
-- A shopping search or a manual lookup comes with a ticket number. Mine survived a disconnect, and I let a Python script check on it while I wait.
-- The server picks candidates. A scheduled Muse task checks sellers and shipping. When I get the result, I read the `unverified` list first.
-- A VM swap took the server and tunnel down, so I used a start script and a watchdog to bring them back. When the swaps got frequent, I moved the server that takes requests to my always-on PC at home.
+Cloudflare said **Healthy**, and I thought I was done. Then I saw **Routes 0** beside it. I still needed a route telling Cloudflare where to send requests to the public address. I added a **Published application** route and changed its **Service URL** to `http://localhost:8765`. My PC connects to Cloudflare over HTTPS, and the tunnel reaches the server inside the VM over HTTP. Leaving Path blank let requests reach both `/mcp` for tool calls and `/healthz` to see if the server was responding. [Cloudflare’s published application docs](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/routing-to-tunnel/)
 
-![Send a note of criteria while coding; Muse checks the catalog, sellers and shipping and returns a report, and I sign off on any purchase](../assets/diagrams_en/muse-errand.png)
+![A healthy tunnel with zero routes has nowhere to send requests until a route points to the VM’s HTTP server](../assets/diagrams_en/muse-routes.png)
 
-## A ticket at the end of the tunnel
-
-First I needed somewhere to drop off the note. **MCP** lets AI apps discover and call tools. Muse’s catalog was accessible only from inside its virtual machine (VM), so I put the Python server, the program that handles the queue, and the tunnel connector there. Claude Code and Codex stayed on my PC.
-
-I tried a temporary Quick Tunnel, then ngrok. Both failed to connect. With a named Cloudflare tunnel, the VM’s DNS couldn’t look up the network addresses the connector needed. I sorted out DNS and found the VM still couldn’t connect directly to the outside. Late that night, I finally brought up the tunnel by using `socat` to forward the connection through the VM’s outbound proxy.
-
-On a second Muse account I got off easier. I switched on **Other TCP connections** under **Permissions → Direct network protocols**, started ngrok without the proxy, and got a free static address. It’s the easier setup if you don’t have a domain.
+I got ngrok working later on a second Muse account. I turned on **Other TCP connections** under **Permissions → Direct network protocols**, skipped the proxy, and got a free static address. That took less work when I didn’t have a domain.
 
 ![Muse settings, Direct network protocols: SSH, email, database, FTP and the other direct connections are all off, and only Other TCP connections is on](../assets/diagrams/muse-other-tcp.png){ width="420" }
 
 *I left the other options off. With Other TCP connections on, Muse asks permission for each connection. Reset approvals to defaults on the same screen can switch it back off. (Screenshot of the Muse app.)*
 
-At last the dashboard said **Healthy**. Right beside it: **Routes 0**. I’d opened a tunnel and forgotten to tell it where to send anything. I added a **Published application** route with a public hostname. My PC connects to Cloudflare over HTTPS, and the server inside the VM speaks HTTP. I’d entered an HTTPS **Service URL**. I changed it to `http://localhost:8765` and left Path empty. Then both `/mcp` and `/healthz` answered. [Cloudflare’s published application docs](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/routing-to-tunnel/)
-
-![A healthy tunnel with zero routes has nowhere to send requests until a route points to the VM’s HTTP server](../assets/diagrams_en/muse-routes.png)
-
-I sent a research request and got back `pending` and a ticket number. Late that night I went to check it and got a 502. Muse said the server had restarted and the old MCP sessions had expired, so the client couldn’t pick up where it left off. I still don’t know if the restart caused the 502.
-
-I opened a fresh session, gave it **the same request ID**, and got `done` and my result. I’d lost count of how many windows I’d opened by then. At least one ticket was enough. I was still spending tokens every time I asked Claude whether it was ready, though. I handed the ticket to a Python script and had Claude read the result once it came in.
-
-![The receipt from a pending request still finds the done result after a late-night 502 and a fresh connection](../assets/diagrams_en/muse-ticket.png)
-
-## The password went on the name tag
-
-Getting that first ticket also meant getting past my Codex config. An environment variable has a name the program uses to look up its value when it starts. I put the actual token in the box for the name. I’d written my locker password on the name tag.
+Then I tripped over my Codex settings. The token is the secret value I send to get into the server. When Codex starts, it looks up the value by the name of its environment variable. I pasted the token itself into the field for the name. I’d written my locker password on the name tag.
 
 ![The config holds the environment variable name and the launched process receives the token value](../assets/diagrams_en/muse-name-tag.png)
 
-## I clicked Allow and got Deny
-
-On the first catalog search, the permission card popped up in **Muse chat**, out of sight of my coding window. I clicked **Allow**, got an error, and found **Deny** in the record. Restarting the server cleared the old denial from the search context, and the catalog opened. That card is permission to read the catalog. A person reviews purchase requests separately.
+On the first catalog search, I waited in my coding window while the approval card sat in **Muse chat**. I clicked **Allow**, got an error, and found **Deny** in the record. The search worked after I restarted the server. The card lets Muse read the catalog. A person reviews any purchase request separately in Muse chat.
 
 ![Catalog permission allows reading, while a person reviews purchase requests separately](../assets/diagrams_en/muse-permission.png)
 
-On Windows 11 I could send a camera request and look up the result. The trouble that time was at the shop. Muse got a 403 on the Amazon.ca product page. I opened that page with Claude’s Chrome extension and could see the price and stock. So Claude checks Amazon.ca prices through the extension, and Muse checks other Canadian retailers, such as Best Buy.ca.
+I sent a research request and got a ticket marked `pending`. When I looked it up late that night, I got a 502. Muse told me the server had restarted and the old MCP session, where the client and server had been talking, had expired. I couldn’t establish whether the restart caused the 502. I reconnected and tried the same ticket. This time it came back `done`, with the result.
 
-## The errand got split in two
+![The receipt from a pending request still finds the done result after a late-night 502 and a fresh connection](../assets/diagrams_en/muse-ticket.png)
 
-At first a single scheduled task ran every five minutes. It took a request off the queue, searched the catalog, checked sellers, and marked it `done`. It even restarted the server or tunnel if either went down.
+## From the catalog to the shops
 
-On another Muse account, a similar server said `done` in seconds. Budget went out the window, and US shops quoted US dollars for a delivery to Canada. My 2 m cable had grown to 3 m, and my laptop shortlist included desktop graphics cards. No wonder it was quick. It had stopped at the catalog.
+A similar server on the second account said `done` in seconds. I opened the result and saw US sellers quoting US dollars for an item I needed delivered to Canada. A 3 m cable had made the list for a 2 m request. The search had ended at the catalog. I needed a separate step to see which items I could actually buy.
 
-I needed a second runner to take the shortlist to the shops. The server’s worker pulls the item type, specs, region, currency, and budget from the note. It runs a short catalog search, drops the wrong kinds of items, and saves details for the best candidates. The shortlist goes out marked `researching`.
+I set up a program, the worker, to read the item type, specs, destination, currency, and budget, then search the catalog. Once it drops unrelated items and saves details for the best candidates, the request moves to `researching`. Every ten minutes, Muse’s scheduled researcher opens Canadian retailers’ product pages and checks the specs, seller, stock, and total with shipping and tax. The request moves to `done` when that work is finished. If nothing fits or two hours pass, it ends as `failed`.
 
-Every ten minutes Muse’s scheduled researcher picks up the shortlist and opens Canadian retailers’ product pages. It checks the specs, seller, stock, and what the order would cost with shipping and tax. Then it writes `done`. If nothing fits or two hours pass, it writes `failed`. A separate scheduled watchdog brings the server and tunnel back up.
+![Send a note of criteria while coding; Muse checks the catalog, sellers and shipping and returns a report, and I sign off on any purchase](../assets/diagrams_en/muse-errand.png)
 
-I sent a note for a 2 m, 100 W USB-C cable in Canada, under CA$25. Two minutes later it said `researching`.
+I sent a test request for a 2 m, 100 W USB-C cable delivered to Canada for under CA$25. It showed `researching` about two minutes later, and I got a result about twenty minutes after I sent it.
 
 ![Muse’s progress note: the test request went in over MCP, moved from pending to researching, and the researcher is verifying sellers and totals; the public /healthz returns 200 and /mcp without a token returns 401](../assets/diagrams/muse-test-progress.png){ width="360" }
 
 *Muse’s progress note while the researcher checked sellers after the worker handed off its candidates. (Screenshot of the Muse app.)*
 
-It reached `done` about twenty minutes after I sent it. The worker’s first catalog search had timed out after two minutes, and the researcher ran it again and finished the job. Muse changed the worker to stop at 60 seconds and retry once.
+The first catalog search had timed out after two minutes. The researcher ran it again and finished the job, and Muse changed the worker to give it a minute and retry once. I’d put a separate scheduled task, the watchdog, in charge of the server and tunnel.
 
 ![Part of Muse’s report: during the test the worker’s first catalog search timed out at 120 seconds, the researcher re-ran it, and the worker now fails fast at 60 seconds with one retry; below are two scheduled-task cards, the researcher and the watchdog, each every 10 minutes](../assets/diagrams/muse-scheduled-tasks.png){ width="360" }
 
 *The researcher finishes the job, and the watchdog looks after the server and tunnel. The timeout is in the note above their cards. (Screenshot of the Muse app.)*
 
-Eight options came back. The pick was an ALOGIC 2 m cable at CA$17.11 delivered. That cheaper price in the catalog? The researcher traced it to the 1 m version. It marked the 1.98 m cable “close, not exact.”
+Eight candidates came back. The only one with shipping checked was an ALOGIC 2 m cable at about CA$17 delivered. The cheaper price in the catalog was for the 1 m version. Shipping for the other candidates was listed under `unverified`, and a cable at about CA$28 still showed up as a match. On the second account, an over-budget option even came in first. I asked Muse to fix it, and when I looked up the same request again, that option was marked as outside the criteria.
 
-Then I checked the shipping. Only the ALOGIC had a verified total. For the rest, shipping was filed under `unverified`, and a CA$28.24 cable had qualified on a CA$25 budget. On the other account, an over-budget option came in first. I asked Muse to fix that and looked up the same request again. This time the over-budget options were marked as outside the criteria. That account once passed a 1.83 m (6 ft) cable for a 2 m request too. The shortfall was buried under `unverified`. Now I read that list before I look at the winner.
+## The server’s VM got replaced
 
-## One day the VM had been replaced
+I opened the ngrok address I’d been using and got `ERR_NGROK_3200`. The ngrok process serving the address had stopped. When Muse replaced the VM, the home folder survived, but `/etc`, where the system settings live, was empty. The settings that started the server and tunnel at boot were gone. Muse ran `~/start-all.sh` from the home folder, and I could connect at the same address again. [ngrok error reference](https://ngrok.com/docs/errors/err_ngrok_3200)
 
-I’d been using `muse-shopping` through ngrok when Claude Code suddenly failed to connect. The public address showed `ERR_NGROK_3200`. My PC was fine. The ngrok agent serving the address had stopped. [ngrok error reference](https://ngrok.com/docs/errors/err_ngrok_3200)
+The watchdog had reported success, even though its log showed it hadn’t run a single command. Muse thought the service that accepts commands inside the VM might still have been starting after the swap. From then on, a failed command or missing output counted as a failure, and the watchdog logged the ID assigned at each boot. The replacement VM can have an earlier boot time, so uptime alone can miss a swap. Counting boot IDs showed nearly thirty swaps on the ngrok side in one day, with several on the Cloudflare side that same day.
 
-Muse had swapped out the VM. The home folder was still there, but `/etc`, where the system settings live, was empty. The boot services I’d registered for the server and tunnel were gone. Muse ran `~/start-all.sh` from the home folder to bring both back. The address was the same, so on my PC I just reconnected.
+On the ngrok side, bringing the server and tunnel back took less than a minute. With the watchdog checking every ten minutes, though, outages averaged about eight minutes. I cut the check interval to five minutes.
 
-What had the ten-minute watchdog been doing? Muse checked the records. The task ran a few minutes after the swap, probably before the VM’s command service came up. It didn’t run a single command and still reported success. It even left a note saying the server was healthy without having checked it.
-
-At first I had the watchdog run the start script if the VM booted less than 30 minutes ago. The script skips anything already running, so it’s safe to run twice. A failed command or empty output makes the task report failure, and the log keeps only what the commands actually printed.
-
-On the other account, Muse kept saying the VM had started up again, and the MCP connection kept dropping. Things seemed quiet on the Cloudflare side, so I suspected ngrok. The watchdog logs showed no ngrok errors at those outages and no permissions waiting for approval. The one ngrok server error cleared on a retry. A replacement VM can have an earlier boot time than the old one, so looking at uptime can miss a swap. I counted by boot ID, the identifier each VM gets at boot, and found nearly 30 swaps in one day. The account with the named Cloudflare tunnel went through several swaps that day too, and its service restarts jumped severalfold. I’d missed them because `muse_wait.py` reconnects every time it checks.
-
-Every swap emptied `/etc` and wiped out the service registrations. There was no user `systemd` or `cron` binary to run the start script at boot. Re-registering system services after each recovery caused another drop, so I stuck with the start script in the home folder. The watchdog brought the server and tunnel back every time that day. Once it ran, recovery took under a minute. With the watchdog checking every ten minutes, the average outage lasted about eight. I cut the interval to five minutes.
-
-A note in the Cloudflare account’s start script gave me the other clue. Anything I started with `nohup` stayed in the shell’s process group and went down when Muse cleaned up the job. I tried `setsid` to give the programs a separate session, but they were still in the job’s cgroup and seemed to get stopped during cleanup. So I had the start script launch the server and tunnel in `system.slice` with `systemd-run --collect`. The watchdog checks every five minutes and logs the boot ID each time. If the connection drops again, I can tell whether the VM was replaced or a program stopped on the same VM.
+Sometimes the VM stayed up and the programs stopped anyway. On the Cloudflare side, the server and tunnel I’d started with `nohup` went down together when Muse cleaned up the job. I tried giving them a separate session with `setsid`, but they still appeared to be in the same cgroup, the system’s way of grouping processes, and to stop during cleanup. I changed the start script to use `systemd-run --collect` to launch them outside the job in the system service group, `system.slice`.
 
 ## I moved the counter home
 
-The VM used to stay up for hours. Then it started getting replaced after about 15 to 25 minutes. When the counter closed several times a day, I found myself checking the connection before I could send an errand. I already had a PC that stays on at home, so I moved the MCP server and its queue there.
+The VM used to stay up for hours. Once it started getting replaced after 15 to 25 minutes, I found myself checking the connection before I could send an errand. I had a PC that stays on at home, so I moved the MCP server and its queue there. Now the researcher pulls requests from the home PC every ten minutes and posts the results back. It also uploads a copy of the notes saved in Muse. The `search_memory` tool reads that copy, so a new note in chat can take about ten minutes to show up.
 
-Now the home PC takes the notes and queues them. Every ten minutes, Muse’s researcher pulls the requests, does the research, and posts the results back to the PC. It uploads a copy of Muse’s memory at the same time. That’s what `search_memory` reads, so something I just wrote in chat may take about ten minutes to show up.
+The catalog still opens only inside the VM. The home PC asks the VM first at its backup address. If nothing comes back within ten seconds, it queues the search and issues a ticket. It also asks the VM for results under older tickets the home PC doesn’t have. The clients that submit requests and the researcher have separate tokens. I passed the researcher’s token through secure input only.
 
-The catalog search tool is still only on the VM. When I ask for a catalog search, the home PC tries the VM at its backup address first. If it can’t get an answer within ten seconds, it queues the search and gives me a ticket. I also gave the client that submits requests and the researcher that pulls them separate tokens. I passed the researcher’s token through secure input only.
+I made the switch in Cloudflare by moving the public address’s route from the VM tunnel to the home tunnel. To switch back, I can move that same route to the VM tunnel again. After the move, I added the new backup hostname to the VM server’s allowed list to clear a 421. Python’s default User-Agent, the value that identifies the program making the request, got a 403, so I gave the researcher its own. The memory copy hit the 4 MiB upload limit, so I left out large files unrelated to shopping.
 
-To make the switch, I moved the public address’s route from the VM tunnel to the home tunnel in the Cloudflare dashboard. To switch back, I can move the same route back. I left the VM at a different address as a backup. When I look up an old ticket the home PC doesn’t have, it asks the VM.
+I kept the second account, the one using ngrok, on its VM without renting another server. On one VM swap, the connection was down for about a minute, and the whole episode took about six minutes including detection. The two Muse servers also offered different numbers of tools and accepted requests in slightly different formats. I started putting the amount and currency in the request text too, and when replacing an earlier request, I used both phrases with the old ticket number: `supersedes request <ID>` and `replaces earlier request <ID>`.
 
-After the move, the VM server answered with a 421 because the new backup address was missing from its allowed hosts. I added the address to the list. Python’s default User-Agent also got a 403, so I had the researcher send its own. The memory copy also hit the 4 MiB upload limit. I left out the big files that had nothing to do with shopping.
+I sent the home PC a request for a Raspberry Pi 5 with 8 GB of RAM and a CA$200 budget. The researcher picked it up, and a reply came back under the same ticket. Muse found no seller within budget. The cheapest it found was around CA$250.
 
-I left the other account, the one using ngrok, on its VM without a VPS. When that VM was replaced once, the connection was down for about a minute. Including the time it took to notice the swap, it was about six minutes. I kept the watchdog, a scheduled task that wakes the model, at five-minute intervals. I never saw ngrok’s “already connected” error.
+## I ask Muse to look, and I decide what to buy
 
-For one last test on the home PC, I sent a note for a Raspberry Pi 5 with 8 GB of RAM and a CA$200 budget. It went into the queue, the researcher picked it up, and the answer came back under the same ticket. “No seller within budget. The cheapest is around CA$250.” I didn’t find a place to buy it, but I’d seen the note go out and the answer come back.
+I ask Muse about manuals and what comes in a robot-hand kit now, too. I write “Find it. Don’t buy it” in the note and set `intent` to `find` if that field is available. I handle any orders and payments myself.
 
-## Look it up and leave it there
+I once needed 7 mm and 11 mm holes in a light box and asked for a set of round punches I could strike with a hammer. Muse looked at Canadian retailers and suggested an imperial set, saying it couldn’t find an exact 7 mm punch within my CA$50 budget. Amazon.ca had returned a 403, though, and Walmart.ca had blocked it as a bot. When I searched Amazon.ca myself, I found a 13-piece metric set with both sizes for about CA$23.
 
-The camera was just the first errand. Now I ask Muse for manuals and kit contents too, or to compare prices for a robot-hand kit across sellers and find a filament sale. I put `intent: find` in the request and say, “Find it. Don’t buy it.”
+I left the set in Muse chat, and Claude later found it with `search_memory` from my coding window. I also asked Muse on my phone if it remembered what I’d sent from the coding window. It went through the camera-related requests I’d sent from Claude Code.
 
-For my light box, I needed 7 mm and 11 mm round punches I could strike with a hammer. Muse searched Canadian shops and said no set within my CA$50 budget had an exact 7 mm punch, so it suggested a set sized in inches.
+![The Muse app: Jollybot in headphones types on a laptop under "Muse is working", and in the chat Muse says the requests Claude Code queued tonight are coming in through the bridge](../assets/diagrams/muse-chat.png){ width="360" }
 
-But Muse never got in: Amazon.ca answered with a 403 and Walmart.ca blocked it as a bot. When I searched Amazon.ca myself, I found a 13-piece metric set with both sizes for about CA$23. I left it in the Muse chat, and Claude in my coding window pulled it out of Muse’s memory with `search_memory`. Since then, when a shop wouldn’t let Muse in, I read “none found” as “couldn’t check.”
+*Jollybot taps away at a laptop while Muse works. In the chat below, Muse confirms that the requests from Claude Code made it through (Korean). Screenshot of the Muse app. Muse and Jollybot are Meta’s service and character.*
 
-Once I have the ticket, I pass it to `muse_wait.py` in a background shell and get back to my code. The script checks on the request, and Claude reads it once the result comes in. I finally get to keep coding while someone else looks around the shops.
+I read the unverified items first now. The price and stock at any shop Muse couldn’t open stay unverified. Submitting and looking up requests worked on Windows 11 too, and Claude’s Chrome extension could see the price and stock on an Amazon.ca product page Muse couldn’t open. I use the extension there and leave other Canadian retailers, such as Best Buy.ca, to Muse.
 
 ## If you’d like to try it
 
-Give the [Muse Shopping MCP package](../assets/downloads/muse-mcp-client-package.en.md) to your own Claude Code and say, “Follow this file.” It walks through the first connection and the full set of checks, including whether a request comes back with a result. To save the file as is, grab the [raw .md](https://raw.githubusercontent.com/butt2rflow/butt2rflow.github.io/main/docs/assets/downloads/muse-mcp-client-package.en.md).
+Give Claude Code the [package page](../assets/downloads/muse-mcp-client-package.en.md) or the [raw .md](https://raw.githubusercontent.com/butt2rflow/butt2rflow.github.io/main/docs/assets/downloads/muse-mcp-client-package.en.md) and say, “Follow this file.” It takes you from the first connection to sending a request and checking that the result comes back under the same ticket.
 
-### 1. Try a lookup inside the VM
+### Try looking up one ticket
 
-My server can search the catalog, look up product details, and read saved shopping preferences. For longer research, `ask_muse_to_shop` adds a job to the queue. Give `check_shopping_request` the request ID to read its status and result. The server can also queue a purchase request for a person to review in Muse chat. It places no orders and makes no payments.
-
-Here's the little server I used to show the lookup. To use it with Muse itself, you'd need access to Muse's tools from the VM. In the server directory, run `(umask 077; set -o noclobber; openssl rand -hex 32 > .token)` to create a private token file and save `{"status":"pending"}` in `queue/demo.json`. Use `demo` as the request ID. Save the example as `server.py` and run `python3 server.py`. It listens on `127.0.0.1:8765` inside the VM. The `/mcp` endpoint exchanges MCP messages over HTTP (**Streamable HTTP**) and requires `Bearer <token>` in the authorization header. The `/healthz` endpoint just tells me whether the server answers. [Python MCP SDK docs](https://py.sdk.modelcontextprotocol.io/run/asgi/)
+This example just reads a file by its ticket number. To add the real catalog, you’ll need to be able to call Muse’s tools inside the VM. In the server directory, create a private token file with `(umask 077; set -o noclobber; openssl rand -hex 32 > .token)` and save `{"status":"pending"}` in `demo.json` in a `queue` folder. Save the example as `server.py` and run `python3 server.py`. [Python MCP SDK docs](https://py.sdk.modelcontextprotocol.io/run/asgi/)
 
 ```python
 import json
@@ -180,13 +147,11 @@ app.add_middleware(BaseHTTPMiddleware, dispatch=require_token)
 uvicorn.run(app, host="127.0.0.1", port=8765)
 ```
 
-I ran this example on my PC with Python MCP SDK 2.3.0. `/healthz` answered 200, and `/mcp` returned 401 without a token. With the token I could read the queue file. On the real server, the worker and researcher above move that file's status from `pending` to `researching` to `done`.
+In my test with Python MCP SDK 2.3.0, `/healthz` returned 200 and `/mcp` without a token returned 401. The `/mcp` endpoint exchanges MCP messages over HTTP (Streamable HTTP). With the token, I called `check_shopping_request` with `demo` and got back the status from the file.
 
-### 2. Connect the tunnel and register the clients
+### Register the server and wait for a result
 
-Point the Cloudflare Published application route at `http://localhost:8765` inside the VM and try `/healthz` on the public hostname first. Put the bare public hostname, without a port, in the server’s allowed hosts. The MCP SDK answers 421 if that hostname is missing. Mine reads them from a `MUSE_ALLOWED_HOSTS` environment variable, so a new address needs no code change.
-
-On my PC, I kept the same token in a private file with `0600` permissions. Replace `/path/to/private/token` with the path to that file and replace `muse.example.com` in the server code and client settings with your public hostname. The Claude Code setting refers to the environment variable by name. The single quotes keep the shell from expanding `${MUSE_SHOPPING_TOKEN}` so Claude Code can read it when it connects. [Claude Code MCP docs](https://code.claude.com/docs/en/mcp)
+Replace `muse.example.com` with your public hostname and leave the port off in the allowed list. First, check `/healthz` at the public address. Both clients use the same token as the server. In the command below, `/path/to/private/token` is the file containing that token, with permissions set to `0600`. Claude Code reads the variable inside the single quotes when it connects. [Claude Code MCP docs](https://code.claude.com/docs/en/mcp)
 
 ```bash
 export MUSE_SHOPPING_TOKEN="$(cat /path/to/private/token)"
@@ -195,7 +160,7 @@ claude mcp add --transport http --scope user muse-shopping https://muse.example.
 claude
 ```
 
-In Codex’s `config.toml`, put the name (`MUSE_SHOPPING_TOKEN`) in `bearer_token_env_var`. Codex looks up the token in its environment using that name. [Codex MCP docs](https://developers.openai.com/codex/mcp)
+For Codex, add the entry below to `config.toml` and launch Codex from the terminal where you exported the token. I used `codex --no-daemon` to start fresh instead of reusing a process that was already up. [Codex MCP docs](https://developers.openai.com/codex/mcp)
 
 ```toml
 [mcp_servers.muse-shopping]
@@ -203,39 +168,29 @@ url = "https://muse.example.com/mcp"
 bearer_token_env_var = "MUSE_SHOPPING_TOKEN"
 ```
 
-Even with the name fixed, a Codex process launched somewhere else won't inherit the token from my terminal. I used a launcher that reads the file and hands the token to a fresh Codex process. This is the short version of the `--no-daemon` launch I used with CLI 0.169.0.
-
-```bash
-MUSE_SHOPPING_TOKEN="$(cat /path/to/private/token)" codex --no-daemon
-```
-
-On Windows 11 I connected both Claude Code and Codex to Muse. When I forgot the environment variable and opened Claude Code, a 401 came straight back. A job sent through the [bridge](ai-workbench-routing.md) needed one more thing. The bridge launches Codex with `-a never`, so a tool call fails if it needs approval and I haven't granted it in advance. The `search_memory` tool worked after I approved it in Codex's `config.toml` like this. I keep the Muse token out of Codex on Ubuntu, where Claude Code calls Muse directly.
-
-```toml
-[mcp_servers.muse-shopping.tools.search_memory]
-approval_mode = "approve"
-```
-
-### 3. Look up the same request ID
-
-On the real Muse server, save the ID from `ask_muse_to_shop`. For a single lookup, give it to `check_shopping_request`. To wait for a result, I run a short Python wait script (`muse_wait.py`, included in the package above) in a background shell instead of scheduling repeated model checks. The script polls directly, so the wait spends no model tokens. It checks straight away, then doubles the wait between checks from two minutes up to ten while the job is pending. It treats `researching` as still waiting. When Muse re-researches a request that already shows `done`, `--until-changed` skips the current result and waits for a new one. When the job finishes, the script prints one line with the ID, status, a short summary, and the path to the full JSON. I open that file only when I need the details.
-
-For a 502, I'd compare `/healthz` inside the VM with the public endpoint. If the local check fails, I'd check the server first. If only the local check works, I'd look at the tunnel and its service URL. An expired MCP session after a restart needs a fresh connection.
+On the real Muse server, send the errand with `ask_muse_to_shop` and give the same ticket to `check_shopping_request` to see the status and result. I pass the ticket to the package’s Python script, `muse_wait.py`, let it run in the background, and get on with my code. It checks right away without using model tokens. While the job is still underway, it waits two minutes, then doubles the interval up to ten minutes. If Muse is redoing a finished request, `--until-changed` waits for the new result. When it finishes, Claude gets a one-line summary and the path to the full result.
 
 ### Where to look when it gets stuck
 
 | Symptom | What to check |
 | --- | --- |
-| Healthy, Routes 0 | Add a route from the public hostname to the service URL inside the VM. |
-| 401 or zero tools | Check the authorization header and the launched process’s token environment. |
-| 502 | Compare `/healthz` inside the VM and at the public hostname. |
-| Search fails after approval | Check the permission card and its record in Muse chat. |
-| 421 | Add the public hostname to the server's allowed hosts and restart it. |
-| ngrok won't connect | Switch on Other TCP connections in Muse's settings and start ngrok without the proxy. |
-| `ERR_NGROK_3200`, `/healthz` fails from every PC | Check the server side. If the VM has been replaced, ask Muse to run the start script. |
-| Connection keeps dropping and comes back on its own a few minutes later | Check for boot ID changes in the watchdog log. Launch with `systemd-run` and check that the watchdog runs every five minutes. |
-| A request sent to the home PC is still pending after ten minutes | Check whether the researcher pulled the request and whether it has the right token. |
-| `done` in seconds, budget ignored | The server only runs a catalog search. Split it into a worker and a researcher. |
-| Stuck at `researching` | Check that the researcher task ran and whether an approval is waiting in Muse. |
+| Healthy, Routes 0, or 502 | Check the public route and Service URL. Compare `/healthz` where the server runs with the public endpoint. If the session has expired, reconnect and use the same ticket. |
+| 401 or zero tools | Check the authorization header and whether the client was launched with the token in its environment. |
+| Catalog search fails after Allow | Check the approval card and its record in Muse chat. |
+| 421, or 403 only for Python requests | For 421, check the server’s allowed hosts. If only Python gets 403, check its User-Agent. |
+| ngrok won’t connect or shows `ERR_NGROK_3200` | For a new connection, check Other TCP connections and the proxy settings. If an address that used to work fails, check whether ngrok is running on the VM. |
+| The connection drops and comes back | Check the watchdog’s boot ID. If the VM is the same, check that the start script launches the programs with `systemd-run`. |
+| Stuck at `pending` or `researching` | Check that the researcher ran, that it has the right token to pull from the home PC, and whether an approval is waiting in Muse. |
+| `done` in seconds, with the budget ignored | Check whether the server returned only catalog candidates and whether the researcher checked retailer totals against the budget. |
 
 **Related** [Reading a 1,069-page book with local AI](local-llm-reading.md) · [Claude Directs, Codex Does the Work: A Bridge to Save Claude Usage](ai-workbench-routing.md)
+
+## Glossary
+
+- *MCP*: A protocol AI apps use to discover and call outside tools.
+- *VM*: A virtual computer that acts like a separate machine inside another computer.
+- *Tunnel and route*: A tunnel carries outside requests in. A route tells it which server gets the requests.
+- *Token*: A unit of text when counting model usage, or a secret value that proves you have access to a server.
+- *Worker and researcher*: The program that picks catalog candidates and the scheduled task that checks them at retailers.
+- *Watchdog and boot ID*: The scheduled task that checks the server and tunnel, and the identifier assigned each time the VM boots.
+- *Queue and ticket*: The list of requests waiting to be handled and the number used to look up a specific request later.
