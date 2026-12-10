@@ -102,6 +102,10 @@ Now the watchdog runs the start script if the VM booted less than 30 minutes ago
 
 The camera was just the first errand. Now I ask Muse for manuals and kit contents too, or to compare prices for a robot-hand kit across sellers and find a filament sale. I put `intent: find` in the request and say, “Find it. Don’t buy it.”
 
+For my light box, I needed 7 mm and 11 mm round punches I could strike with a hammer. Muse searched Canadian shops and said no set within my CA$50 budget had an exact 7 mm punch, so it suggested a set sized in inches.
+
+But Muse never got in: Amazon.ca answered with a 403 and Walmart.ca blocked it as a bot. When I searched Amazon.ca myself, I found a 13-piece metric set with both sizes for about CA$23. I left it in the Muse chat, and Claude in my coding window pulled it out of Muse’s memory with `search_memory`. Since then, when a shop wouldn’t let Muse in, I read “none found” as “couldn’t check.”
+
 Once I have the ticket, I pass it to `muse_wait.py` in a background shell and get back to my code. The script checks on the request, and Claude reads it once the result comes in. I finally get to keep coding while someone else looks around the shops.
 
 ## If you’d like to try it
