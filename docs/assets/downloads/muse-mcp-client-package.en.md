@@ -103,7 +103,7 @@ Muse research usually takes 5–20 minutes, with up to ten extra minutes in setu
 
 - Have Claude Code save the code below verbatim to `~/.claude/muse/muse_wait.py`, creating the directory if needed. It uses the Python standard library.
 - It can read the address and token from the `muse-shopping` entry in `~/.claude.json` without printing either.
-- On Windows PowerShell run `py -3 "$env:USERPROFILE\.claude\muse\muse_wait.py" <ID> --every 120`. Elsewhere run `python3 ~/.claude/muse/muse_wait.py <ID> --every 120`. In Claude Code, start it once in the background and wait for its completion notification.
+- On Windows PowerShell run `py -3 "$env:USERPROFILE\.claude\muse\muse_wait.py" <ID> --interval 120`. Elsewhere run `python3 ~/.claude/muse/muse_wait.py <ID> --interval 120`. In Claude Code, start it once in the background and wait for its completion notification.
 - The interval starts at 120 seconds and doubles up to 600. It stops after five consecutive failed checks (24 minutes of scheduled waits at the default settings, plus time spent on the checks). A 401 stops it immediately. Both ngrok and Cloudflare use the same script.
 - It saves the result to `~/.cache/muse-results/<ID>.json` and prints a one-line summary. Verify the saved file with `py -3 -m py_compile <path>` or `python3 -m py_compile <path>`.
 
@@ -347,7 +347,7 @@ Current setup: <one of ①–④>
   Ask for other local sellers too in case a site blocks Muse. Try Amazon.ca and Best Buy in Canada, or Amazon.com and Best Buy in the US.
 - Start muse_wait.py once in the background if check_shopping_request accepts request_id and returns status. For other schemas, check directly at intervals of at least five minutes.
   While the script waits, answer "still waiting" if asked for the result, without checking again.
-- Read unverified[] first. If a seller blocked access, report "unverified."
+- Read unverified[] first (some servers list unverified sellers only in notes, so read notes too). If a seller blocked access, report "unverified."
 - If requirements change, include both "supersedes request <ID>" and "replaces earlier request <ID>" in the new request. Use the same actual ID in both phrases.
 - ngrok ERR_NGROK_3200, Cloudflare 1033/530, a 502, or a connection failure can signal a restart, VM swap, or tunnel outage.
   Reconnect in 5–10 minutes and keep the same ID. If the outage lasts more than 30 minutes, tell the user.
@@ -383,7 +383,7 @@ After installation, have Claude Code go through A–H. Allow about 40–60 minut
 1. In the MCP config (`~/.claude.json` or `.mcp.json`), check the `muse-shopping` type, URL format, and header names only.
    - Expect type `http`, a URL of the form `https://<public-address>/mcp`, and an `Authorization` header key.
 2. Check the server without a token.
-   - `GET <address>/healthz` should return 200 with `"ok": true` in the body.
+   - `GET <address>/healthz` should return 200 with an OK marker in the body (`"ok": true` or `"status": "ok"`, depending on the server).
    - `POST <address>/mcp` with an empty JSON object should return **401** with authentication enabled. For **421**, check the server’s allowed hosts. For **403**, also check the ngrok or Cloudflare tunnel response.
    - Set a custom User-Agent on Python requests. The tunnel can block a User-Agent even if the server doesn’t check it.
 3. Load the `muse-shopping` tools with ToolSearch. Before B–H, read each tool’s input schema and adapt the examples below to the actual parameter names and types.
@@ -421,13 +421,13 @@ For D3, add “Try Amazon.ca” for Canada or “Try Amazon.com” for the US.
 
 Wait for results.
 
-- If `muse_wait.py` is installed and `check_shopping_request` accepts `request_id` and returns `status`, start `python3 <path>/muse_wait.py <ID> --every 120` once in the background per request. On Windows use the 2-2 command.
+- If `muse_wait.py` is installed and `check_shopping_request` accepts `request_id` and returns `status`, start `python3 <path>/muse_wait.py <ID> --interval 120` once in the background per request. On Windows use the 2-2 command.
 - Otherwise use the server’s schema to call `check_shopping_request` directly, with at least five minutes between checks and up to six checks per request.
 
 For each result, check the following.
 
 - Final `status`, elapsed minutes, and a one-line `summary`.
-- The criteria, options, recommendation, and notes the server provides. Read `unverified[]` first if present.
+- The criteria, options, recommendation, and notes the server provides. Read `unverified[]` first if present; otherwise look for unverified sellers in notes (servers differ).
 - Prices in the requested currency (CAD or USD) and a total with sales tax or HST and shipping included.
 - If a request is still `pending` or `researching` after 40 minutes, record “researcher hasn’t processed it.” Check whether the Muse scheduled task ran.
 
@@ -471,7 +471,7 @@ If `file_purchase_request` is absent, record “G skipped (no tool).” If it’
 | Only the catalog fails and an approval is pending | Muse approval card needs attention | Ask the user to select Allow. |
 | Request still pending after 40 minutes | Researcher task hasn’t processed it. On ② and ④ check the researcher token and pull. | Have the user ask Muse to check. |
 | `failed` with a budget explanation | Nothing fits the criteria | The round trip succeeded. |
-| Seller in `unverified[]` | Muse could not verify the seller, for example because Amazon.ca or Amazon.com blocked the listing | Report the seller as unverified and check other local sellers. |
+| Unverified seller in `unverified[]` or notes | Muse could not verify the seller, for example because Amazon.ca or Amazon.com blocked the listing | Report the seller as unverified and check other local sellers. |
 
 ### Check report for the user (up to 12 lines)
 

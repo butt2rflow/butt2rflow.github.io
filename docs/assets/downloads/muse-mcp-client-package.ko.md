@@ -110,7 +110,7 @@ Muse 조사는 5~20분(②·④는 최대 10분 더) 걸려요. 그동안 모델
 
 - 아래 코드를 **그대로** `~/.claude/muse/muse_wait.py`에 저장해요(폴더 없으면 만들기). 표준 라이브러리만 써요.
 - 주소·토큰은 `~/.claude.json`의 `muse-shopping` 항목에서 자동으로 읽어요(출력하지 않음).
-- 실행: Windows PowerShell에서는 `py -3 "$env:USERPROFILE\.claude\muse\muse_wait.py" <ID> --every 120`, 그 밖 `python3 ~/.claude/muse/muse_wait.py <ID> --every 120`.
+- 실행: Windows PowerShell에서는 `py -3 "$env:USERPROFILE\.claude\muse\muse_wait.py" <ID> --interval 120`, 그 밖 `python3 ~/.claude/muse/muse_wait.py <ID> --interval 120`.
   Claude Code에서는 **백그라운드로 한 번** 띄우고 완료 알림을 기다려요.
 - 동작: 120초부터 두 배씩 최대 600초 간격으로 확인해요. 5번 연속 실패하면 멈춰요. 기본 간격에선 대기만 총 24분이고 연결·조회 시간은 별도예요. 401이면 즉시 멈춰요.
   결과는 `~/.cache/muse-results/<ID>.json`에 저장하고 한 줄 요약만 출력해요. ngrok·Cloudflare 둘 다 그대로 써요.
@@ -355,7 +355,7 @@ description: Rules for the muse-shopping MCP and muse_wait.py. Use whenever send
   일부 쇼핑몰은 페이지 읽기를 막을 수 있으니 다른 국내 판매처도 확인해 달라고 적는다.
 - check_shopping_request가 request_id를 받고 상태를 status로 반환하면 muse_wait.py를 백그라운드로 한 번 띄운다. 다른 스키마라면 서버에 맞춰 5분 이상 간격으로 직접 조회한다.
   스크립트가 실행되는 동안 "결과 나왔어?"에는 다시 조회하지 말고 "대기 중"이라고 답한다.
-- 결과는 unverified[]부터 읽는다. 판매처가 막혀 확인 못 한 것은 "없음"이 아니라 "미확인"으로 보고한다.
+- 결과는 unverified[]부터 읽는다(서버에 따라 미확인 판매처가 notes에만 적히기도 하니 notes도 읽는다). 판매처가 막혀 확인 못 한 것은 "없음"이 아니라 "미확인"으로 보고한다.
 - 조건이 바뀌면 새 요청 본문에 "supersedes request <ID>"와 "replaces earlier request <ID>"를 모두 적는다. 두 곳에 같은 실제 접수 번호를 넣는다.
 - ngrok `ERR_NGROK_3200`, Cloudflare 1033/530, 502, 연결 실패는 서버 쪽 재시작·VM 교체나 터널 중단 때 나타날 수 있다.
   5~10분 뒤 다시 연결하고, 요청 ID는 그대로 유효하니 같은 요청을 새로 보내지 않는다. 30분 넘게 안 되면 사용자에게 알린다.
@@ -394,7 +394,7 @@ description: Rules for the muse-shopping MCP and muse_wait.py. Use whenever send
 1. MCP 설정(`~/.claude.json` 또는 `.mcp.json`)에서 `muse-shopping`의 `type`, `url` 모양, 헤더 이름만 확인해요.
    - 기대: `type: http`, `url`이 `https://<공개 주소>/mcp`, 헤더 `Authorization` 있음.
 2. 서버 상태(토큰 없이):
-   - `GET <주소>/healthz` → 기대 200, 본문 `"ok": true`.
+   - `GET <주소>/healthz` → 기대 200, 본문에 정상 표시(`"ok": true`나 `"status": "ok"` 등 서버마다 달라요).
    - `POST <주소>/mcp`(빈 JSON) → 기대 **401**(인증 켜짐). **421**이면 Muse 서버 허용 호스트를 확인해요. **403**이면 ngrok 또는 Cloudflare 터널 응답도 확인해요.
    - Python으로 조회할 때는 자체 User-Agent를 지정해요. 서버가 User-Agent를 검사하지 않아도 터널에서 차단할 수 있어요.
 3. ToolSearch로 `muse-shopping` 도구 목록을 불러와요. B~H를 시작하기 전에 각 도구의 입력 스키마를 읽고, 아래 예시의 필드 이름과 형태를 실제 스키마에 맞춰요.
@@ -431,13 +431,13 @@ description: Rules for the muse-shopping MCP and muse_wait.py. Use whenever send
 
 기다리기:
 
-- `muse_wait.py`가 있고 `check_shopping_request`가 `request_id` 입력과 `status` 출력을 쓰면 요청마다 `python3 <경로>/muse_wait.py <ID> --every 120`을 백그라운드로 한 번씩 실행해요. Windows에선 2-2의 명령을 써요.
+- `muse_wait.py`가 있고 `check_shopping_request`가 `request_id` 입력과 `status` 출력을 쓰면 요청마다 `python3 <경로>/muse_wait.py <ID> --interval 120`을 백그라운드로 한 번씩 실행해요. Windows에선 2-2의 명령을 써요.
 - 그 외에는 실제 스키마에 맞춰 5분 이상 간격으로 `check_shopping_request`를 요청당 최대 6번 호출해요.
 
 확인할 것(요청마다):
 
 - 최종 `status`, 걸린 시간(분), `summary` 한 줄.
-- 서버가 제공하는 조건·후보·추천·참고 사항을 확인해요. `unverified[]`가 있으면 먼저 읽어요.
+- 서버가 제공하는 조건·후보·추천·참고 사항을 확인해요. `unverified[]`가 있으면 먼저 읽어요. 없으면 notes에서 미확인 판매처를 찾아요(서버마다 달라요).
 - 가격이 원화로 표시되고 부가세·배송비 포함 총액이 있는지.
 - 40분이 지나도 `pending`/`researching`이면 실패로 단정하지 말고 "연구 담당 미처리"로 적어요(Muse 크론 문제일 수 있음).
 
@@ -483,7 +483,7 @@ D1이 끝나기 **전에**(아직 `pending`/`researching`일 때) 한 번:
 | 카탈로그만 안 됨, 승인 대기 | Muse 앱 카드 미승인 | 사용자에게 Allow 요청 |
 | 요청이 40분 넘게 pending | 연구 담당(크론) 미처리. ②·④면 연구 담당 토큰·pull 확인 | 사용자가 Muse에 확인 요청 |
 | `failed` + 예산 설명 | 맞는 상품 없음 | 정상 |
-| `unverified[]`에 판매처 | 쇼핑몰의 페이지 읽기 차단 등으로 확인하지 못함 | "미확인"으로 보고하고 다른 국내 판매처도 확인 |
+| `unverified[]`나 notes에 미확인 판매처 | 쇼핑몰의 페이지 읽기 차단 등으로 확인하지 못함 | "미확인"으로 보고하고 다른 국내 판매처도 확인 |
 
 ### 점검 결과 보고 (사용자에게, 12줄 이내)
 
