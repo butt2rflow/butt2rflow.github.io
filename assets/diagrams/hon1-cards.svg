@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 315" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">시범의 한 장면을 카드 한 장으로</title>
+  <desc id="desc">앞면의 상황으로 다음 동작을 예측해 뒷면의 시범과 비교한다.</desc>
+  <style>
+    text { font-family: "IBM Plex Sans KR", "Noto Sans KR", sans-serif; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  </style>
+  <rect width="680" height="315" rx="14" fill="#FAF8F2"/>
+  <text x="28" y="40" text-anchor="start" font-size="25" font-weight="700" style="fill:#18332F">시범의 한 장면을 카드 한 장으로</text>
+  <rect x="28" y="66" width="294" height="157" rx="10" style="fill:#D9EBE4"/>
+  <text x="46" y="102" text-anchor="start" font-size="22" font-weight="700" style="fill:#18332F">앞면 · 지금 상황</text>
+  <text x="46" y="136" text-anchor="start" font-size="20" font-weight="500" style="fill:#18332F">카메라 화면 두 개</text>
+  <text x="46" y="165" text-anchor="start" font-size="20" font-weight="500" style="fill:#18332F">팔과 집게의 관절값</text>
+  <text x="46" y="194" text-anchor="start" font-size="20" font-weight="500" style="fill:#18332F">“3번 구멍에 꽂아”</text>
+  <rect x="358" y="66" width="294" height="157" rx="10" style="fill:#F6E4D5"/>
+  <text x="376" y="102" text-anchor="start" font-size="22" font-weight="700" style="fill:#18332F">뒷면 · 시범의 답</text>
+  <text x="376" y="136" text-anchor="start" font-size="20" font-weight="500" style="fill:#18332F">다음 관절 명령 묶음</text>
+  <text x="376" y="165" text-anchor="start" font-size="20" font-weight="500" style="fill:#18332F">예: 집게를 닫고</text>
+  <text x="376" y="194" text-anchor="start" font-size="20" font-weight="500" style="fill:#18332F">팔을 들어 올리기</text>
+  <path d="M330 147 h20 m-6 -6 l6 6 -6 6" stroke="#186E60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="fill:none"/>
+  <rect x="28" y="244" width="624" height="47" rx="10" style="fill:#FFFFFF"/>
+  <text x="340" y="275" text-anchor="middle" font-size="20" font-weight="700" style="fill:#18332F">앞면만 보고 맞힌 뒤, 시범의 동작과 비교</text>
+</svg>

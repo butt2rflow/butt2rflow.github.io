@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 259" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Try a move and learn from points</title>
+  <desc id="desc">An arm holding a tube earns points for moving closer to the hole or straightening the tube and learns to favor those moves.</desc>
+  <style>
+    text { font-family: "IBM Plex Sans KR", "Noto Sans KR", sans-serif; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  </style>
+  <rect width="680" height="259" rx="14" fill="#FAF8F2"/>
+  <text x="28" y="40" text-anchor="start" font-size="25" font-weight="700" style="fill:#18332F">Try a move and learn from points</text>
+  <rect x="25" y="66" width="190" height="108" rx="10" style="fill:#D9EBE4"/>
+  <text x="120" y="99" text-anchor="middle" font-size="22" font-weight="700" style="fill:#18332F">Try a move</text>
+  <text x="120" y="129" text-anchor="middle" font-size="19" font-weight="500" style="fill:#18332F">Move the arm</text>
+  <text x="120" y="153" text-anchor="middle" font-size="19" font-weight="500" style="fill:#18332F">holding the tube</text>
+  <rect x="245" y="66" width="190" height="108" rx="10" style="fill:#F6E4D5"/>
+  <text x="340" y="99" text-anchor="middle" font-size="22" font-weight="700" style="fill:#18332F">Earn points</text>
+  <text x="340" y="129" text-anchor="middle" font-size="19" font-weight="500" style="fill:#18332F">Get closer</text>
+  <text x="340" y="153" text-anchor="middle" font-size="19" font-weight="500" style="fill:#18332F">or straighten it</text>
+  <rect x="465" y="66" width="190" height="108" rx="10" style="fill:#D9EBE4"/>
+  <text x="560" y="99" text-anchor="middle" font-size="22" font-weight="700" style="fill:#18332F">Try again</text>
+  <text x="560" y="129" text-anchor="middle" font-size="19" font-weight="500" style="fill:#18332F">Favor moves</text>
+  <text x="560" y="153" text-anchor="middle" font-size="19" font-weight="500" style="fill:#18332F">that score well</text>
+  <path d="M219 118 h20 m-6 -6 l6 6 -6 6" stroke="#186E60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="fill:none"/>
+  <path d="M439 118 h20 m-6 -6 l6 6 -6 6" stroke="#186E60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="fill:none"/>
+  <path d="M561 175 v26 H120 v-22 m-6 6 l6 -6 6 6" stroke="#186E60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="fill:none"/>
+  <text x="340" y="233" text-anchor="middle" font-size="19" font-weight="500" style="fill:#4B625B">512 simulated arms practise for about 20 minutes</text>
+</svg>

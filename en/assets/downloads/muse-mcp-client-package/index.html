@@ -1,0 +1,4488 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="변동성을 적이 아닌 연료로 — 수학과 데이터에 기반한 투자 원칙">
+      
+      
+        <meta name="author" content="butterflow">
+      
+      
+        <link rel="canonical" href="https://butt2rflow.github.io/en/assets/downloads/muse-mcp-client-package/">
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../assets/downloads/muse-mcp-client-package/" hreflang="ko">
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../../../assets/butterflow.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Muse Shopping MCP Client Package - butterflow Notes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/custom.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-XXXXXXXXXX"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-XXXXXXXXXX",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#muse-shopping-mcp-client-package" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../" title="butterflow Notes" class="md-header__button md-logo" aria-label="butterflow Notes" data-md-component="logo">
+      
+  <img src="../../../../assets/butterflow.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            butterflow Notes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Muse Shopping MCP Client Package
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../assets/downloads/muse-mcp-client-package/" hreflang="ko" class="md-select__link">
+              🇰🇷 한국어
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              🇺🇸 English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../posts/log-return/" class="md-tabs__link">
+          
+  
+  
+  Investing
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../posts/choosing-physical-ai/" class="md-tabs__link">
+          
+  
+  
+  Physical AI
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../posts/aip-robot-senses/" class="md-tabs__link">
+          
+  
+  
+  AI in Pictures
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../posts/local-llm-reading/" class="md-tabs__link">
+          
+  
+  
+  AI Workbench
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../" title="butterflow Notes" class="md-nav__button md-logo" aria-label="butterflow Notes" data-md-component="logo">
+      
+  <img src="../../../../assets/butterflow.png" alt="logo">
+
+    </a>
+    butterflow Notes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Investing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Investing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Returns 101
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Returns 101
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/log-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Returns, Compounding, and Log Charts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/portfolio-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How is my portfolio actually doing?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/expected-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expected Return
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/derivatives-leverage-cost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cost of Leverage in Derivatives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/ssf-relaunch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quadruple Witching Is Whole Again
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Market Data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Market Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/cot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The COT Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/fedwatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fed Funds Futures and the CME FedWatch Tool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/credit-spreads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading Credit Spreads as an Indicator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/move-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Bond Market's VIX
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/implied-correlation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Market-Sentiment Volatility Indices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Options 101
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Options 101
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/options-basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Options Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/skew/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Volatility Skew
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/hedging-wings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hedging the Wings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/monte-carlo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monte Carlo Simulation Backtesting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/almanac/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Almanac Trader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/gex-calculator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calculating GEX Yourself
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/gex-0dte-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0DTE Gamma Patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/vanna-charm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beyond Gamma
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/volatility-dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Volatility Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/vix-term-structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VIX Futures Term Structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/cash-allocation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vol-Based Cash Allocation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Series
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Series
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5_2" id="__nav_2_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Principles
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Principles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../series/s1-shannons-demon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Shannon's Demon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../series/s2-preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution (preview)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../series/s3-preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extension (preview)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../series/s4-preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Depth (preview)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physical AI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Physical AI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start Here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start Here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/choosing-physical-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing a Physical AI Approach
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · How Robots See
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1 · How Robots See
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/stereo-to-grasp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From Stereo to Grasp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/frames-transforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frames & Transforms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/camera-placement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How Many Cameras, and Where
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/depth-camera-selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Which Depth Camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · How Robots Move
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2 · How Robots Move
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/cobot-basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What Is a Collaborative Robot (Cobot)?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/cobot-ur-vs-fanuc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UR vs FANUC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/ros2-for-robot-programmers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 · ROS 2 nodes and graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/ros2-robot-description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 · URDF, TF2, ros2_control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/moveit2-goals-not-points/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3 · MoveIt 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/isaac-ros-gpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4 · Isaac ROS and cuMotion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · Field Notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3 · Field Notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/jetson-ros2-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 · From JetPack to ROS 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/jetson-isaac-foundation-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 · Isaac ROS and foundation models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/jetson-foundationpose-16gb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Correction · 16 GB is enough
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/jetson-tuning-licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuning · Speed and Licensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/jetson-scan-no-cad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scanning · A Mesh Without CAD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/jetson-pose-to-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Motion · Planning and the Obstacle Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/jetson-real-robot-first-move/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real robot · first motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/jetson-ursim-planners/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulators · URSim and three planners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/isaac-sim-pc-and-cloud/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isaac Sim · a 3090 PC and the cloud
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/jetson-memory-budget/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory budget · perception + motion on one box
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Teaching by Showing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4 · Teaching by Showing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/learned-policy-track-b/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learned Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/learn-without-industrial-robot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 0 · Learning without a real robot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/hands-on-imitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 · Steps and epochs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/hands-on-rl-distillation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 · Reinforcement learning and distillation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deep Dives
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Deep Dives
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/inside-the-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inside the Three Models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/model-anatomy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Anatomy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/robot-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Why Robots Learn in a 'Fake World' First
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physical AI Investing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Physical AI Investing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/cobot-investing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 · The value is moving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/physical-ai-investing-actuators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 · Value shifts in one joint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/physical-ai-investing-power/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3 · The humanoid power problem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI in Pictures
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI in Pictures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/aip-robot-senses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 0 · How Robots Feel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/aip-seeing-sound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 · Seeing Sound
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/aip-teaching-sound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 · Teaching Sound
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/aip-seeing-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3 · Seeing Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/aip-teaching-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4 · Teaching Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/aip-learning-from-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 5 · Learning from a Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/aip-eye-from-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 6 · An Eye Taught in Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/aip-songyul-glove/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 7 · End to end, Songyul
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Workbench
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI Workbench
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/local-llm-reading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reading a 1,069-page book with local AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/muse-mcp-shopping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shopping with Muse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/ai-workbench-routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Claude and Codex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/qwen4-adoption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adopting Qwen4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/ltx-vs-h3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LTX and H3 on an RTX 3090
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/ai-engineering-layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Five Layers of AI Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../posts/ai-video-previs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D Previs for AI Video
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#with-or-without-the-chrome-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With or without the Chrome extension
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-0-choose-one-of-four-setups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 0. Choose one of four setups
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 0. Choose one of four setups">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-changes-across-setups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What changes across setups
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#server-setup-you-and-muse-handle-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Server setup (you and Muse handle this)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-1-get-ready" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 1. Get ready
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 1. Get ready">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-1-check-the-server-and-get-its-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1-1. Check the server and get its address
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-2-get-the-client-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1-2. Get the client token
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-3-check-for-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1-3. Check for Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-2-install-the-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 2. Install the client
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 2. Install the client">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2-1-register-mcp-in-your-own-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2-1. Register MCP in your own terminal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-2-install-the-wait-script-muse_waitpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2-2. Install the wait script muse_wait.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-3-save-the-usage-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2-3. Save the usage rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-3-run-the-full-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 3. Run the full check
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 3. Run the full check">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#checks-that-depend-on-the-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks that depend on the setup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#0-rules-for-every-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Rules for every check
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-configuration-and-connectivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. Configuration and connectivity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-read-memory-search_memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. Read memory (search_memory)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-search-the-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. Search the catalog
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d-check-a-full-research-round-trip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D. Check a full research round trip
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e-replace-a-request-superseded" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E. Replace a request (superseded)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f-check-status-lookup-edge-cases-check_shopping_request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F. Check status lookup edge cases (check_shopping_request)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#g-check-the-purchase-request-flow-file_purchase_request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        G. Check the purchase request flow (file_purchase_request)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#h-check-recovery-from-a-disconnect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        H. Check recovery from a disconnect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#troubleshooting-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting at a glance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-report-for-the-user-up-to-12-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check report for the user (up to 12 lines)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#two-lines-to-add-at-the-top-of-the-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two lines to add at the top of the report
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="muse-shopping-mcp-client-package">Muse Shopping MCP Client Package<a class="headerlink" href="#muse-shopping-mcp-client-package" title="Permanent link">&para;</a></h1>
+<p>Start with a PC that hasn’t been connected to Muse yet. This package takes you through choosing a setup, connecting, installing a wait script, saving usage rules, and checking the whole setup. Give this file to your own Claude Code and say, “Follow this file.” The Muse shopping MCP server needs to be set up on the Muse side.</p>
+<p>The examples use Canadian or US sellers and prices in CAD or USD. Change the currency and sellers to match your Muse region and delivery address.</p>
+<p>Start with ① ngrok, no VPS, for the simplest setup. To build the Muse-side server, start with the VM lookup example in <a href="../../../posts/muse-mcp-shopping/#if-youd-like-to-try-it">If you’d like to try it</a>.</p>
+<ul>
+<li><strong>Claude Code</strong> creates files, verifies the setup, runs the checks, and reports the results.</li>
+<li><strong>You</strong> get the address and token from Muse, run the registration command in your own terminal, handle dashboard changes, respond to approval cards in the Muse app, and pay for a VPS if you use one.</li>
+<li>Start at Part 0 and follow the parts in order. If you get stuck, Claude Code should pause and ask you in one line.</li>
+</ul>
+<h3 id="with-or-without-the-chrome-extension">With or without the Chrome extension<a class="headerlink" href="#with-or-without-the-chrome-extension" title="Permanent link">&para;</a></h3>
+<ul>
+<li>First check whether Claude’s Chrome extension (<code>claude-in-chrome</code>) is connected on this PC. Chrome should be open, the extension connected, and you should be signed in to Muse and the relevant tunnel dashboard.</li>
+<li><strong>If connected</strong>, Claude can send the messages marked “Send this in Muse chat” and read the replies. It can also check the dashboard for tunnel health and routes.</li>
+<li>Claude asks you first before sending messages or changing anything in a dashboard. You can approve a group of actions together.</li>
+<li>You enter all registration, researcher, and tunnel tokens yourself using the appropriate terminal or secure inputs. You also handle sign-ins, payments, and approval cards.</li>
+<li><strong>If disconnected</strong>, Claude reports that in one line and walks you through the messages, screens, and settings in order.</li>
+</ul>
+<hr />
+<h2 id="part-0-choose-one-of-four-setups">Part 0. Choose one of four setups<a class="headerlink" href="#part-0-choose-one-of-four-setups" title="Permanent link">&para;</a></h2>
+<p>Choose a tunnel and a place to run the server that accepts requests.</p>
+<ul>
+<li><strong>Tunnel</strong> — ngrok with a free static address (<code>*.ngrok-free.*</code>), or Cloudflare Tunnel with a domain you control (for example, <code>muse.&lt;your-domain&gt;</code>).</li>
+<li><strong>Server location</strong> — <strong>no VPS</strong> means the server runs on the Muse VM. <strong>With a VPS</strong> means an always-on computer runs the server and queue. An always-on PC can take the place of a VPS. The Muse VM pulls from that queue every ten minutes and does the research.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Tunnel</th>
+<th>No VPS (server on the Muse VM)</th>
+<th>With a VPS or always-on PC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ngrok</strong></td>
+<td>① Simplest setup. Brief outages when Muse replaces the VM.</td>
+<td>② The always-on computer serves the static ngrok address.</td>
+</tr>
+<tr>
+<td><strong>Cloudflare</strong></td>
+<td>③ Run cloudflared on the VM. Requires your own domain.</td>
+<td>④ Run cloudflared on the always-on computer for fewer outages.</td>
+</tr>
+</tbody>
+</table>
+<p>Client installation is the same in all four cases. The public address and troubleshooting steps depend on the setup. Before Part 1, Claude Code asks which setup you have. If you’re unsure, ask Muse.</p>
+<h3 id="what-changes-across-setups">What changes across setups<a class="headerlink" href="#what-changes-across-setups" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>① ngrok, no VPS</th>
+<th>② ngrok, with VPS</th>
+<th>③ Cloudflare, no VPS</th>
+<th>④ Cloudflare, with VPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Address to register</td>
+<td><code>https://&lt;static-address&gt;.ngrok-free.*/mcp</code></td>
+<td>Same format, served by the always-on computer</td>
+<td><code>https://&lt;name&gt;.&lt;your-domain&gt;/mcp</code></td>
+<td>Same format, served by the always-on computer’s tunnel</td>
+</tr>
+<tr>
+<td>When it disconnects</td>
+<td>When the Muse VM is replaced, sometimes several times a day, for about 1–6 minutes</td>
+<td>When the always-on computer or tunnel stops. Research can pause during a VM swap.</td>
+<td>As in ①</td>
+<td>As in ②</td>
+</tr>
+<tr>
+<td>Outage errors</td>
+<td><code>ERR_NGROK_3200</code> (offline), connection failure</td>
+<td>As in ①</td>
+<td>Cloudflare <strong>1033/530</strong> (no tunnel), 502</td>
+<td>As in ③</td>
+</tr>
+<tr>
+<td>Time to get results</td>
+<td>5–20 minutes</td>
+<td><strong>Up to 10 minutes longer</strong> because the VM pulls every ten minutes</td>
+<td>5–20 minutes</td>
+<td>As in ②</td>
+</tr>
+<tr>
+<td>Catalog search</td>
+<td>Direct</td>
+<td>Tries the VM first. If it cannot answer, queues the search and returns a request ID.</td>
+<td>Direct</td>
+<td>As in ②</td>
+</tr>
+<tr>
+<td><code>search_memory</code></td>
+<td>Reads Muse’s memory</td>
+<td>Reads a <strong>copy</strong> on the always-on computer (up to ten minutes old, subject to sync size limits)</td>
+<td>As in ①</td>
+<td>As in ②</td>
+</tr>
+<tr>
+<td>Free limits</td>
+<td>ngrok’s free request and transfer limits</td>
+<td>As in ①</td>
+<td>Depends on the Cloudflare plan</td>
+<td>As in ③</td>
+</tr>
+<tr>
+<td>Where to change the public address</td>
+<td>ngrok dashboard</td>
+<td>As in ①</td>
+<td>Routes in the Cloudflare dashboard</td>
+<td>As in ③</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Zero hosting cost</td>
+<td>VPS fee, or no additional hosting fee on an always-on PC</td>
+<td>Domain fee</td>
+<td>Domain and VPS fees, or just the domain fee on an always-on PC</td>
+</tr>
+</tbody>
+</table>
+<h3 id="server-setup-you-and-muse-handle-this">Server setup (you and Muse handle this)<a class="headerlink" href="#server-setup-you-and-muse-handle-this" title="Permanent link">&para;</a></h3>
+<p>Claude Code on the client checks the server setup.</p>
+<ul>
+<li><strong>① ngrok, no VPS.</strong> Muse starts the server and ngrok (<code>--url=&lt;static-address&gt;</code>) on the VM. A five-minute watchdog brings them back after a VM swap. Keep request and result files in the VM’s home directory, which survives replacement. If ngrok fails to start, retry once after about 45 seconds.</li>
+<li><strong>② ngrok, with VPS.</strong> Run the server, queue, and ngrok agent as persistent services on the always-on computer. The client can keep its registration if the static address stays the same. The Muse VM uses the researcher token to pull requests every ten minutes, do the research, and post results. Use separate client and researcher tokens and share them through secure inputs only.</li>
+<li><strong>③ Cloudflare, no VPS.</strong> Muse runs cloudflared on the VM. Create the tunnel in the Cloudflare dashboard and put the connector token on the VM. A dashboard-managed tunnel needs neither <code>cloudflared tunnel login</code> nor <code>create</code>. In Routes, point <code>&lt;name&gt;.&lt;your-domain&gt;</code> at <code>http://localhost:8765</code>.</li>
+<li><strong>④ Cloudflare, with VPS.</strong> Run the server, queue, and cloudflared (<code>tunnel run --token-file …</code>) as persistent services on the always-on computer. Create a tunnel in the dashboard and move the route from the VM tunnel to the new tunnel. To switch back, move the route back. You can keep the VM at a separate backup address, such as <code>muse-vm.&lt;your-domain&gt;</code>, to look up old results missing from the always-on computer.</li>
+<li><strong>For ② and ④</strong>, Cloudflare or ngrok can reject Python’s default User-Agent. The researcher sends its own. Memory sync has a size limit, so you may need to leave out large files unrelated to shopping.</li>
+</ul>
+<hr />
+<h2 id="part-1-get-ready">Part 1. Get ready<a class="headerlink" href="#part-1-get-ready" title="Permanent link">&para;</a></h2>
+<h3 id="1-1-check-the-server-and-get-its-address">1-1. Check the server and get its address<a class="headerlink" href="#1-1-check-the-server-and-get-its-address" title="Permanent link">&para;</a></h3>
+<p>Send this in Muse chat.</p>
+<blockquote>
+<p>Give me the Muse Shopping MCP server URL (https://…/mcp) for Claude Code. Is it using ngrok or Cloudflare, and is the server on the VM or on an always-on computer? Please also check that /healthz returns 200.</p>
+</blockquote>
+<p>Keep the address and the setup number (①–④).</p>
+<h3 id="1-2-get-the-client-token">1-2. Get the client token<a class="headerlink" href="#1-2-get-the-client-token" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Ask Muse for the <strong>Claude Code MCP token</strong>, or use the one you already have. Setups ② and ④ use a separate token for the researcher.</li>
+<li>Keep the token out of Claude Code chat and screenshots. Run the registration command in your <strong>own separate terminal</strong>, such as Windows Terminal. Claude Code’s <code>!</code> command can leave its output in the conversation.</li>
+<li>If you paste a token into chat by mistake, ask Muse to issue a new one.</li>
+</ul>
+<h3 id="1-3-check-for-python">1-3. Check for Python<a class="headerlink" href="#1-3-check-for-python" title="Permanent link">&para;</a></h3>
+<p>In a separate terminal, run <code>py -3 --version</code> on Windows or <code>python3 --version</code> elsewhere. Python 3.9 or later is enough. If Python is unavailable, tell the user and skip 2-2.</p>
+<hr />
+<h2 id="part-2-install-the-client">Part 2. Install the client<a class="headerlink" href="#part-2-install-the-client" title="Permanent link">&para;</a></h2>
+<h3 id="2-1-register-mcp-in-your-own-terminal">2-1. Register MCP in your own terminal<a class="headerlink" href="#2-1-register-mcp-in-your-own-terminal" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>claude mcp add --transport http --scope user muse-shopping &lt;MCP_URL&gt; --header "Authorization: Bearer &lt;TOKEN&gt;"
+</code></pre></div>
+<ul>
+<li>Replace <code>&lt;MCP_URL&gt;</code> with the full HTTPS URL from 1-1, including <code>/mcp</code>, and <code>&lt;TOKEN&gt;</code> with the client token.</li>
+<li>If you already have a <code>muse-shopping</code> entry, first run <code>claude mcp remove muse-shopping --scope user</code>.</li>
+<li>Reopen Claude Code and check that <code>muse-shopping</code> shows as connected in <code>/mcp</code>.</li>
+<li>If you change setups (for example, ① to ②) and keep the same public address, the registration still applies. If the address changes, repeat 2-1.</li>
+</ul>
+<p>Claude Code checks <code>mcpServers.muse-shopping</code> in <code>~/.claude.json</code> for type <code>http</code>, the URL format, and the presence of the <code>Authorization</code> header key. Keep the header value out of the output.</p>
+<h3 id="2-2-install-the-wait-script-muse_waitpy">2-2. Install the wait script <code>muse_wait.py</code><a class="headerlink" href="#2-2-install-the-wait-script-muse_waitpy" title="Permanent link">&para;</a></h3>
+<p>Muse research usually takes 5–20 minutes, with up to ten extra minutes in setups ② and ④. Repeated checks from the model spend tokens. The script waits and reports once a result comes in.</p>
+<ul>
+<li>Have Claude Code save the code below verbatim to <code>~/.claude/muse/muse_wait.py</code>, creating the directory if needed. It uses the Python standard library.</li>
+<li>It can read the address and token from the <code>muse-shopping</code> entry in <code>~/.claude.json</code> without printing either.</li>
+<li>On Windows PowerShell run <code>py -3 "$env:USERPROFILE\.claude\muse\muse_wait.py" &lt;ID&gt; --interval 120</code>. Elsewhere run <code>python3 ~/.claude/muse/muse_wait.py &lt;ID&gt; --interval 120</code>. In Claude Code, start it once in the background and wait for its completion notification.</li>
+<li>The interval starts at 120 seconds and doubles up to 600. It stops after five consecutive failed checks (24 minutes of scheduled waits at the default settings, plus time spent on the checks). A 401 stops it immediately. Both ngrok and Cloudflare use the same script.</li>
+<li>It saves the result to <code>~/.cache/muse-results/&lt;ID&gt;.json</code> and prints a one-line summary. Verify the saved file with <code>py -3 -m py_compile &lt;path&gt;</code> or <code>python3 -m py_compile &lt;path&gt;</code>.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
+<span class="sd">"""Wait for a Muse shopping request without spending model tokens.</span>
+
+<span class="sd">Calls the server's check_shopping_request tool over MCP Streamable HTTP</span>
+<span class="sd">(stdlib only). Checks immediately, then waits --interval seconds, doubling</span>
+<span class="sd">up to --max-interval, while the status is pending, queued, running,</span>
+<span class="sd">in_progress or researching. Saves the final result to</span>
+<span class="sd">~/.cache/muse-results/&lt;ID&gt;.json and prints one JSON line.</span>
+
+<span class="sd">Usage:</span>
+<span class="sd">  python muse_wait.py REQUEST_ID [--url URL] [--token-file PATH] [--full] [--until-changed]</span>
+<span class="sd">  URL defaults to $MUSE_SHOPPING_URL, then the muse-shopping entry in ~/.claude.json; token to $MUSE_SHOPPING_TOKEN unless</span>
+<span class="sd">  --token-file is given (the file wins).</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">urllib.error</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">urllib.request</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">UA</span> <span class="o">=</span> <span class="s2">"muse-wait/1.0"</span>  <span class="c1"># the tunnel can reject Python's default User-Agent</span>
+<span class="n">PROTOCOL</span> <span class="o">=</span> <span class="s2">"2025-06-18"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">NoRedirect</span><span class="p">(</span><span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">HTTPRedirectHandler</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">redirect_request</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">req</span><span class="p">,</span> <span class="n">fp</span><span class="p">,</span> <span class="n">code</span><span class="p">,</span> <span class="n">msg</span><span class="p">,</span> <span class="n">headers</span><span class="p">,</span> <span class="n">newurl</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>  <span class="c1"># keep the bearer token on the configured endpoint</span>
+
+
+<span class="n">OPENER</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">build_opener</span><span class="p">(</span><span class="n">NoRedirect</span><span class="p">())</span>
+<span class="n">WAITING</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"pending"</span><span class="p">,</span> <span class="s2">"queued"</span><span class="p">,</span> <span class="s2">"running"</span><span class="p">,</span> <span class="s2">"in_progress"</span><span class="p">,</span> <span class="s2">"researching"</span><span class="p">}</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Mcp</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="n">token</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">url</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">token</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">session</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">next_id</span> <span class="o">=</span> <span class="n">url</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">1</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_post</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">payload</span><span class="p">):</span>
+        <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"Content-Type"</span><span class="p">:</span> <span class="s2">"application/json"</span><span class="p">,</span>
+            <span class="s2">"Accept"</span><span class="p">:</span> <span class="s2">"application/json, text/event-stream"</span><span class="p">,</span>
+            <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">token</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="s2">"User-Agent"</span><span class="p">:</span> <span class="n">UA</span><span class="p">,</span>
+            <span class="s2">"MCP-Protocol-Version"</span><span class="p">:</span> <span class="n">PROTOCOL</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">session</span><span class="p">:</span>
+            <span class="n">headers</span><span class="p">[</span><span class="s2">"Mcp-Session-Id"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">session</span>
+        <span class="n">req</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">Request</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">url</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">headers</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"POST"</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">OPENER</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">req</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span> <span class="k">as</span> <span class="n">resp</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">session</span> <span class="o">=</span> <span class="n">resp</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Mcp-Session-Id"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">session</span><span class="p">)</span>
+            <span class="n">body</span> <span class="o">=</span> <span class="n">resp</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="s2">"replace"</span><span class="p">)</span>
+            <span class="n">ctype</span> <span class="o">=</span> <span class="n">resp</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Content-Type"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"id"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">payload</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>  <span class="c1"># notification</span>
+        <span class="k">if</span> <span class="s2">"text/event-stream"</span> <span class="ow">in</span> <span class="n">ctype</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">body</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"data:"</span><span class="p">):</span>
+                    <span class="n">msg</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">line</span><span class="p">[</span><span class="mi">5</span><span class="p">:]</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+                    <span class="k">if</span> <span class="n">msg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)</span> <span class="o">==</span> <span class="n">payload</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]:</span>
+                        <span class="k">return</span> <span class="n">msg</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"no matching response in event stream"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">body</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">request</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">method</span><span class="p">,</span> <span class="n">params</span><span class="p">):</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_post</span><span class="p">({</span><span class="s2">"jsonrpc"</span><span class="p">:</span> <span class="s2">"2.0"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">next_id</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">:</span> <span class="n">method</span><span class="p">,</span> <span class="s2">"params"</span><span class="p">:</span> <span class="n">params</span><span class="p">})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">next_id</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="s2">"error"</span> <span class="ow">in</span> <span class="n">msg</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">msg</span><span class="p">[</span><span class="s1">'error'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">msg</span><span class="p">[</span><span class="s2">"result"</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">connect</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">session</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="s2">"initialize"</span><span class="p">,</span> <span class="p">{</span>
+            <span class="s2">"protocolVersion"</span><span class="p">:</span> <span class="n">PROTOCOL</span><span class="p">,</span>
+            <span class="s2">"capabilities"</span><span class="p">:</span> <span class="p">{},</span>
+            <span class="s2">"clientInfo"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"muse-wait"</span><span class="p">,</span> <span class="s2">"version"</span><span class="p">:</span> <span class="s2">"1.0"</span><span class="p">},</span>
+        <span class="p">})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_post</span><span class="p">({</span><span class="s2">"jsonrpc"</span><span class="p">:</span> <span class="s2">"2.0"</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">:</span> <span class="s2">"notifications/initialized"</span><span class="p">})</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request_id</span><span class="p">):</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="p">(</span><span class="s2">"tools/call"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"check_shopping_request"</span><span class="p">,</span>
+                                             <span class="s2">"arguments"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"request_id"</span><span class="p">:</span> <span class="n">request_id</span><span class="p">}})</span>
+        <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"isError"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"tool error: </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'content'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"structuredContent"</span><span class="p">),</span> <span class="nb">dict</span><span class="p">):</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"structuredContent"</span><span class="p">]</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"result"</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span> <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"result"</span><span class="p">}</span> <span class="k">else</span> <span class="n">data</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>  <span class="c1"># some servers wrap the JSON in a string</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+                <span class="k">except</span> <span class="n">json</span><span class="o">.</span><span class="n">JSONDecodeError</span><span class="p">:</span>
+                    <span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"unknown"</span><span class="p">,</span> <span class="s2">"summary"</span><span class="p">:</span> <span class="n">data</span><span class="p">}</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">data</span>
+        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content"</span><span class="p">,</span> <span class="p">[]):</span>
+            <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"text"</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="s2">"text"</span><span class="p">])</span>
+                <span class="k">except</span> <span class="n">json</span><span class="o">.</span><span class="n">JSONDecodeError</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"unknown"</span><span class="p">,</span> <span class="s2">"summary"</span><span class="p">:</span> <span class="n">item</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]}</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"unknown"</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">find_server</span><span class="p">():</span>
+    <span class="n">url</span><span class="p">,</span> <span class="n">token</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'MUSE_SHOPPING_TOKEN'</span><span class="p">)</span>
+    <span class="n">cfg</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s1">'.claude.json'</span>
+    <span class="k">if</span> <span class="n">cfg</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">walk</span><span class="p">(</span><span class="n">o</span><span class="p">):</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+                <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">o</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                    <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="s1">'muse-shopping'</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="s1">'url'</span> <span class="ow">in</span> <span class="n">v</span><span class="p">:</span>
+                        <span class="k">yield</span> <span class="n">v</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="k">yield from</span> <span class="n">walk</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">walk</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">))):</span>
+            <span class="n">url</span> <span class="o">=</span> <span class="n">url</span> <span class="ow">or</span> <span class="n">s</span><span class="p">[</span><span class="s1">'url'</span><span class="p">]</span>
+            <span class="n">auth</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'headers'</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'Authorization'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">token</span> <span class="ow">and</span> <span class="n">auth</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'Bearer '</span><span class="p">)</span> <span class="ow">and</span> <span class="s1">'${'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">auth</span><span class="p">:</span>
+                <span class="n">token</span> <span class="o">=</span> <span class="n">auth</span><span class="p">[</span><span class="mi">7</span><span class="p">:]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">url</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">token</span><span class="p">:</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="s1">'muse_wait: Muse server URL or token not found'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">url</span><span class="p">,</span> <span class="n">token</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">ap</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="vm">__doc__</span><span class="p">,</span> <span class="n">formatter_class</span><span class="o">=</span><span class="n">argparse</span><span class="o">.</span><span class="n">RawDescriptionHelpFormatter</span><span class="p">)</span>
+    <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"request_id"</span><span class="p">)</span>
+    <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--url"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"MUSE_SHOPPING_URL"</span><span class="p">))</span>
+    <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--token-file"</span><span class="p">)</span>
+    <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--interval"</span><span class="p">,</span> <span class="s2">"--every"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span>
+    <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--max-interval"</span><span class="p">,</span> <span class="s2">"--max-every"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">600</span><span class="p">)</span>
+    <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--full"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"print the full result instead of a summary"</span><span class="p">)</span>
+    <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--until-changed"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span>
+                    <span class="n">help</span><span class="o">=</span><span class="s2">"for a request that is being re-researched: ignore the result it has "</span>
+                         <span class="s2">"now and wait until a different final result appears"</span><span class="p">)</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">ap</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="p">,</span> <span class="s2">"reconfigure"</span><span class="p">):</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">reconfigure</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>  <span class="c1"># Windows consoles default to a legacy code page</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[A-Za-z0-9_-]+"</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">request_id</span><span class="p">):</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="s2">"invalid request ID"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">url</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">token_file</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"MUSE_SHOPPING_TOKEN"</span><span class="p">):</span>
+        <span class="n">args</span><span class="o">.</span><span class="n">url</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"MUSE_SHOPPING_TOKEN"</span><span class="p">]</span> <span class="o">=</span> <span class="n">find_server</span><span class="p">()</span>  <span class="c1"># this PC: ~/.claude.json</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">url</span><span class="p">:</span>
+        <span class="n">args</span><span class="o">.</span><span class="n">url</span> <span class="o">=</span> <span class="n">find_server</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">url</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"https://"</span><span class="p">):</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="s2">"the Muse endpoint must use HTTPS"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">token_file</span><span class="p">:</span>
+        <span class="n">token</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">token_file</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8-sig"</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>  <span class="c1"># Notepad may add a BOM</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">token</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"MUSE_SHOPPING_TOKEN"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">token</span><span class="p">:</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="s2">"no token: set MUSE_SHOPPING_TOKEN or pass --token-file"</span><span class="p">)</span>
+
+    <span class="n">client</span><span class="p">,</span> <span class="n">delay</span><span class="p">,</span> <span class="n">failures</span> <span class="o">=</span> <span class="n">Mcp</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">url</span><span class="p">,</span> <span class="n">token</span><span class="p">),</span> <span class="n">args</span><span class="o">.</span><span class="n">interval</span><span class="p">,</span> <span class="mi">0</span>
+    <span class="n">baseline</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># fingerprint of the result to ignore (--until-changed)</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">client</span><span class="o">.</span><span class="n">session</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">client</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">check</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">request_id</span><span class="p">)</span>
+            <span class="n">failures</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">except</span> <span class="n">urllib</span><span class="o">.</span><span class="n">error</span><span class="o">.</span><span class="n">HTTPError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">code</span> <span class="o">==</span> <span class="mi">401</span><span class="p">:</span>
+                <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="s2">"HTTP 401: token rejected"</span><span class="p">)</span>
+            <span class="n">failures</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"HTTP </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">code</span><span class="si">}</span><span class="s2">; reconnecting next round"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+            <span class="n">client</span><span class="o">.</span><span class="n">session</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+        <span class="k">except</span> <span class="p">(</span><span class="n">urllib</span><span class="o">.</span><span class="n">error</span><span class="o">.</span><span class="n">URLError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="n">failures</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"check failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+            <span class="n">client</span><span class="o">.</span><span class="n">session</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">failures</span> <span class="o">&gt;=</span> <span class="mi">5</span><span class="p">:</span>
+            <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="s2">"5 failed checks in a row; giving up (the request ID is still valid)"</span><span class="p">)</span>
+
+        <span class="n">fingerprint</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">if</span> <span class="n">data</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">until_changed</span> <span class="ow">and</span> <span class="n">first</span> <span class="ow">and</span> <span class="n">data</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">baseline</span> <span class="o">=</span> <span class="n">fingerprint</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ignoring current result (status </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'status'</span><span class="p">)</span><span class="si">}</span><span class="s2">); waiting for a new one"</span><span class="p">,</span>
+                  <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">data</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">first</span> <span class="o">=</span> <span class="kc">False</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="n">data</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">str</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">WAITING</span>
+                <span class="ow">and</span> <span class="n">fingerprint</span> <span class="o">!=</span> <span class="n">baseline</span><span class="p">):</span>
+            <span class="n">out_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".cache"</span> <span class="o">/</span> <span class="s2">"muse-results"</span>
+            <span class="n">out_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">path</span> <span class="o">=</span> <span class="n">out_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">request_id</span><span class="si">}</span><span class="s2">.json"</span>
+            <span class="n">path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">full</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span>
+                    <span class="s2">"request_id"</span><span class="p">:</span> <span class="n">args</span><span class="o">.</span><span class="n">request_id</span><span class="p">,</span>
+                    <span class="s2">"status"</span><span class="p">:</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">),</span>
+                    <span class="s2">"summary"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"summary"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"error"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)[:</span><span class="mi">500</span><span class="p">],</span>
+                    <span class="s2">"result_file"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">),</span>
+                <span class="p">},</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+            <span class="k">return</span>
+
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">delay</span><span class="p">)</span>
+        <span class="n">delay</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">delay</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">max_interval</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
+<h3 id="2-3-save-the-usage-rules">2-3. Save the usage rules<a class="headerlink" href="#2-3-save-the-usage-rules" title="Permanent link">&para;</a></h3>
+<p>Have Claude Code save these rules where it can use them every time. A skill at <code>~/.claude/skills/muse-shopping-client/SKILL.md</code> is a good place.</p>
+<ul>
+<li>Check whether <code>~/.claude</code> syncs with another computer, for example through a Git repository. If it does, ask the user before adding the rules.</li>
+<li>Set the current setup from Part 0 below the skill heading (for example, “Current setup: ① ngrok, no VPS”).</li>
+</ul>
+<div class="highlight"><pre><span></span><code>---
+name: muse-shopping-client
+<span class="gu">description: Rules for the muse-shopping MCP and muse_wait.py. Use whenever sending, checking or waiting on a Muse shopping request.</span>
+<span class="gu">---</span>
+
+<span class="gh"># Muse Shopping MCP usage rules</span>
+
+Current setup: &lt;one of ①–④&gt;
+
+<span class="k">-</span><span class="w"> </span>Read the server’s tool list and each tool’s input schema before calling it.
+<span class="k">-</span><span class="w"> </span>Do not buy. Use intent "find" if the schema has that field. Only the user approves purchases, in Muse chat. Use file_purchase_request only if present and the user asks.
+<span class="k">-</span><span class="w"> </span>search_products reads the catalog. Sellers, stock, and shipping are unverified, and titles can disagree with specs. product_details gives details for one item.
+  ask_muse_to_shop also verifies sellers. It returns an ID immediately and usually takes 5–20 minutes (up to ten minutes longer on ② and ④).
+  If search_products returns a request ID on ② or ④, the VM could not answer directly and the search went into the queue. Check by ID.
+<span class="k">-</span><span class="w"> </span>In the request or brief text, include the specs, delivery region, "Budget &lt;amount&gt; &lt;currency&gt;" (CAD or USD), and total with sales tax or HST and shipping included. Also fill in the structured budget field if it accepts that currency. Write "find only; do not buy."
+  Ask for other local sellers too in case a site blocks Muse. Try Amazon.ca and Best Buy in Canada, or Amazon.com and Best Buy in the US.
+<span class="k">-</span><span class="w"> </span>Start muse_wait.py once in the background if check_shopping_request accepts request_id and returns status. For other schemas, check directly at intervals of at least five minutes.
+  While the script waits, answer "still waiting" if asked for the result, without checking again.
+<span class="k">-</span><span class="w"> </span>Read unverified[] first (some servers list unverified sellers only in notes, so read notes too). If a seller blocked access, report "unverified."
+<span class="k">-</span><span class="w"> </span>If requirements change, include both "supersedes request &lt;ID&gt;" and "replaces earlier request &lt;ID&gt;" in the new request. Use the same actual ID in both phrases.
+<span class="k">-</span><span class="w"> </span>ngrok ERR_NGROK_3200, Cloudflare 1033/530, a 502, or a connection failure can signal a restart, VM swap, or tunnel outage.
+  Reconnect in 5–10 minutes and keep the same ID. If the outage lasts more than 30 minutes, tell the user.
+<span class="k">-</span><span class="w"> </span>Keep the token value out of the output. If you get a 401, flag the token issue to the user and leave the token alone. A 421 points to the server’s allowed hosts.
+<span class="k">-</span><span class="w"> </span>Set a custom User-Agent on Python requests. The tunnel can return a 403 even when the server doesn’t check the User-Agent.
+</code></pre></div>
+<hr />
+<h2 id="part-3-run-the-full-check">Part 3. Run the full check<a class="headerlink" href="#part-3-run-the-full-check" title="Permanent link">&para;</a></h2>
+<p>After installation, have Claude Code go through A–H. Allow about 40–60 minutes, most of it waiting for Muse. Use the waiting time for other checks. If you skipped 2-2, call <code>check_shopping_request</code> at intervals of at least five minutes, up to six times per request.</p>
+<h3 id="checks-that-depend-on-the-setup">Checks that depend on the setup<a class="headerlink" href="#checks-that-depend-on-the-setup" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>① and ③ (no VPS).</strong> If a VM swap interrupts the check, record it in H-2. Retrieving the result under the same ID after reconnecting passes the check.</li>
+<li><strong>② and ④ (with VPS).</strong> D can take about ten minutes longer. If C-1 returns an ID instead of a product list, record “queued” and wait for that ID as in D. B reads a copy, so very recent Muse chat may be missing.</li>
+<li><strong>③ and ④ (Cloudflare).</strong> If A-2 fails, record the HTTP status and any Cloudflare error number such as 1033/530.</li>
+<li><strong>① and ② (ngrok).</strong> If A-2 fails, record the <code>Ngrok-Error-Code</code> response header.</li>
+</ul>
+<h3 id="0-rules-for-every-check">0. Rules for every check<a class="headerlink" href="#0-rules-for-every-check" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Do not buy.</strong> Say so in the request text and set <code>intent: "find"</code> if the tool has that field. Only the user can approve a purchase in Muse chat.</li>
+<li>Keep token values out of the output. Inspect header names only. Leave token settings alone and skip tests with deliberately invalid tokens.</li>
+<li>Start one background wait script per request, or wait at least five minutes between checks.</li>
+<li>Connection failures, 502s, <code>endpoint not found</code>, and <code>ERR_NGROK_3200</code> can come from VM swaps or tunnel outages. Reconnect after 5–10 minutes and use the same ID. Record the time and error code for any outage.</li>
+<li>Keep personal information out of test requests. Use the examples and adjust the region as needed.</li>
+<li>When the user needs to do something, such as handle a card in Muse, pause and ask in one line.</li>
+<li>During the checks, report findings and suggest fixes in the report. Leave code and settings as they are.</li>
+</ul>
+<h3 id="a-configuration-and-connectivity">A. Configuration and connectivity<a class="headerlink" href="#a-configuration-and-connectivity" title="Permanent link">&para;</a></h3>
+<ol>
+<li>In the MCP config (<code>~/.claude.json</code> or <code>.mcp.json</code>), check the <code>muse-shopping</code> type, URL format, and header names only.</li>
+<li>Expect type <code>http</code>, a URL of the form <code>https://&lt;public-address&gt;/mcp</code>, and an <code>Authorization</code> header key.</li>
+<li>Check the server without a token.</li>
+<li><code>GET &lt;address&gt;/healthz</code> should return 200 with an OK marker in the body (<code>"ok": true</code> or <code>"status": "ok"</code>, depending on the server).</li>
+<li><code>POST &lt;address&gt;/mcp</code> with an empty JSON object should return <strong>401</strong> with authentication enabled. For <strong>421</strong>, check the server’s allowed hosts. For <strong>403</strong>, also check the ngrok or Cloudflare tunnel response.</li>
+<li>Set a custom User-Agent on Python requests. The tunnel can block a User-Agent even if the server doesn’t check it.</li>
+<li>Load the <code>muse-shopping</code> tools with ToolSearch. Before B–H, read each tool’s input schema and adapt the examples below to the actual parameter names and types.</li>
+<li>Both five and six tools are valid. The five core tools are <code>search_products</code>, <code>product_details</code>, <code>ask_muse_to_shop</code>, <code>check_shopping_request</code>, and <code>search_memory</code>. The sixth is <code>file_purchase_request</code> when offered. Skip G if it’s absent.</li>
+</ol>
+<h3 id="b-read-memory-search_memory">B. Read memory (<code>search_memory</code>)<a class="headerlink" href="#b-read-memory-search_memory" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Query a saved shopping preference such as <code>"CAD"</code> or <code>"USD"</code>. If the term appears in memory, expect matching lines. Report only the count and filenames.</li>
+<li>Query <code>"zzqx-no-such-term-2026"</code>. An error-free response with no matches passes. Empty formats include <code>matches: []</code>, <code>results: []</code>, and <code>count: 0</code>.</li>
+</ol>
+<h3 id="c-search-the-catalog">C. Search the catalog<a class="headerlink" href="#c-search-the-catalog" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Call <code>search_products</code> with <code>query: "Raspberry Pi 5 8GB"</code>. Check for local sellers and prices in CAD or USD, according to the region you chose. If a different market or currency appears, check the server’s catalog settings and record it in the report.</li>
+<li>If an approval card appears in Muse, the user needs to select <strong>Allow within 60 seconds</strong>. One approval is enough per session.</li>
+<li>Deny can block catalog searches for that session for up to 24 hours or until a server restart. Record “blocked by Deny” and skip the rest of C.</li>
+<li>Pass the first product’s ID or key exactly as returned to <code>product_details</code>. Expect details for the same item, including price, seller, and specs.</li>
+<li>Call <code>product_details</code> with <code>"no-such-product-000"</code>. Expect a clear error without a server exception or lost connection.</li>
+<li>Call <code>search_products</code> with <code>query: "zzqx nonexistent gadget"</code>. Expect an empty list or a few unrelated items, without errors.</li>
+</ol>
+<h3 id="d-check-a-full-research-round-trip">D. Check a full research round trip<a class="headerlink" href="#d-check-a-full-research-round-trip" title="Permanent link">&para;</a></h3>
+<p>Send all three requests together. Record each ID and initial status, usually <code>pending</code> or <code>researching</code>. Do E while D1 is still pending.</p>
+<p>In each request, specify where to ship and which currency to report. Use “Deliver to Canada and report in CAD” or “Deliver to the United States and report in USD.” Always include the budget in the <code>request</code> text as <code>Budget &lt;amount&gt; &lt;currency&gt;</code>, such as <code>Budget 50 CAD</code> or <code>Budget 35 USD</code> for D2. If the tool takes a single <code>brief</code> string, combine the <code>request</code> and <code>requirements</code> there. For a structured schema, send the separate <code>requirements</code>, use <code>intent: "find"</code> if available, and also fill in any budget field that accepts the chosen currency.</p>
+<p>If the response includes <code>criteria</code>, check the region and budget. If the request didn’t convey the budget, D2 can’t verify how the server handles an over-budget search.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>request</th>
+<th>requirements</th>
+<th>Budget</th>
+<th>Expected final result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1 Within budget</td>
+<td>"E2E test D1: Find a Raspberry Pi 5 8GB board (board only) from local sellers."</td>
+<td>"Find one or two sellers within budget, with sales tax or HST and shipping included. Find only, never buy."</td>
+<td>CAD 350 / USD 250</td>
+<td><code>done</code> with options and <code>best_value</code></td>
+</tr>
+<tr>
+<td>D2 Over budget</td>
+<td>"E2E test D2: Find a Raspberry Pi 5 8GB board (board only) from local sellers."</td>
+<td>"Stay within budget, with sales tax or HST and shipping included. Find only, never buy."</td>
+<td>CAD 50 / USD 35</td>
+<td><code>failed</code> if nothing fits, which is a successful round trip</td>
+</tr>
+<tr>
+<td>D3 Seller blocks access</td>
+<td>"E2E test D3: Find a 65W USB-C charger from local sellers."</td>
+<td>"Check Best Buy or another local seller if an Amazon listing is blocked. Include sales tax or HST and shipping in the total. Find only, never buy."</td>
+<td>CAD 60 / USD 45</td>
+<td><code>done</code> with any blocked sellers in <code>unverified[]</code></td>
+</tr>
+</tbody>
+</table>
+<p>For D3, add “Try Amazon.ca” for Canada or “Try Amazon.com” for the US.</p>
+<p>Wait for results.</p>
+<ul>
+<li>If <code>muse_wait.py</code> is installed and <code>check_shopping_request</code> accepts <code>request_id</code> and returns <code>status</code>, start <code>python3 &lt;path&gt;/muse_wait.py &lt;ID&gt; --interval 120</code> once in the background per request. On Windows use the 2-2 command.</li>
+<li>Otherwise use the server’s schema to call <code>check_shopping_request</code> directly, with at least five minutes between checks and up to six checks per request.</li>
+</ul>
+<p>For each result, check the following.</p>
+<ul>
+<li>Final <code>status</code>, elapsed minutes, and a one-line <code>summary</code>.</li>
+<li>The criteria, options, recommendation, and notes the server provides. Read <code>unverified[]</code> first if present; otherwise look for unverified sellers in notes (servers differ).</li>
+<li>Prices in the requested currency (CAD or USD) and a total with sales tax or HST and shipping included.</li>
+<li>If a request is still <code>pending</code> or <code>researching</code> after 40 minutes, record “researcher hasn’t processed it.” Check whether the Muse scheduled task ran.</li>
+</ul>
+<h3 id="e-replace-a-request-superseded">E. Replace a request (<code>superseded</code>)<a class="headerlink" href="#e-replace-a-request-superseded" title="Permanent link">&para;</a></h3>
+<p>While D1 is still <code>pending</code> or <code>researching</code>, send one <code>ask_muse_to_shop</code> request using the same schema and delivery region as in D1.</p>
+<ul>
+<li>Text: "supersedes request <ID>. replaces earlier request <ID>. E2E test E: Find a Raspberry Pi 5 4GB board (board only) from local sellers. Include sales tax or HST and shipping in the total. Find only, never buy." Put the actual D1 ID in both places and add <code>Budget 300 CAD</code> or <code>Budget 220 USD</code> to the text. Use the other fields from D if the schema offers them.</li>
+</ul>
+<p>Expect the new request to proceed and D1 to close as <code>superseded</code>. If D1 already completed, it can stay <code>done</code>. Record that the replacement arrived too late, or skip E if D1 has already finished when you get here.</p>
+<h3 id="f-check-status-lookup-edge-cases-check_shopping_request">F. Check status lookup edge cases (<code>check_shopping_request</code>)<a class="headerlink" href="#f-check-status-lookup-edge-cases-check_shopping_request" title="Permanent link">&para;</a></h3>
+<ol>
+<li>For a valid but unknown ID (<code>"0000000000000000"</code>), expect a clear error such as <code>unknown request id</code>.</li>
+<li>For a malformed ID (<code>"bad/id"</code>), either an explicit rejection such as <code>invalid request id</code> or the same unknown-ID response as F1 (for example, <code>Unknown request_id</code>) passes if the response exposes no file contents and the server handles it without an exception.</li>
+<li>Look up a completed request (D1 or E). Expect the same saved result.</li>
+</ol>
+<h3 id="g-check-the-purchase-request-flow-file_purchase_request">G. Check the purchase request flow (<code>file_purchase_request</code>)<a class="headerlink" href="#g-check-the-purchase-request-flow-file_purchase_request" title="Permanent link">&para;</a></h3>
+<p>If <code>file_purchase_request</code> is absent, record “G skipped (no tool).” If it’s present and the user explicitly approves the check, follow its input schema to queue an approval request in Muse chat. The user should <strong>decline or cancel</strong> it in Muse.</p>
+<ul>
+<li>Label the item "E2E test only — do not buy, please decline".</li>
+<li>Expect a request ID and an approval card in Muse. After the user declines, check for the declined or canceled status with <code>check_shopping_request</code>.</li>
+<li>If the user hasn’t given approval, record “G skipped (user approval absent).”</li>
+</ul>
+<h3 id="h-check-recovery-from-a-disconnect">H. Check recovery from a disconnect<a class="headerlink" href="#h-check-recovery-from-a-disconnect" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Read the wait script if it exists. Confirm that the interval increases after failed checks (for example, 120 → 240 → 480 → 600 seconds), that it stops after five consecutive failed checks (24 minutes of scheduled waits at default intervals, plus time spent on the checks), and that a 401 stops it immediately.</li>
+<li>For any outage during the checks, record the time, error code, minutes to recover, and whether the same ID still retrieved its result.</li>
+<li>Confirm that the skill, <code>CLAUDE.md</code>, or saved instructions say to reconnect after 5–10 minutes and reuse the same request ID.</li>
+</ol>
+<h3 id="troubleshooting-at-a-glance">Troubleshooting at a glance<a class="headerlink" href="#troubleshooting-at-a-glance" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What it means</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/healthz</code> unreachable, <code>ERR_NGROK_3200</code> (ngrok), or 1033/530 (Cloudflare)</td>
+<td>Server restart, VM swap, or tunnel outage</td>
+<td>Retry in 5–10 minutes. If it lasts over 30 minutes, the user asks Muse to restore it.</td>
+</tr>
+<tr>
+<td><code>/mcp</code> returns 401 with a token</td>
+<td>Token mismatch</td>
+<td>Leave the token alone and tell the user.</td>
+</tr>
+<tr>
+<td>421</td>
+<td>Server’s allowed hosts</td>
+<td>Have the user report it to Muse.</td>
+</tr>
+<tr>
+<td>403</td>
+<td>The ngrok or Cloudflare tunnel may have blocked the request</td>
+<td>Set a custom User-Agent and check the tunnel response and error logs.</td>
+</tr>
+<tr>
+<td>502 or <code>endpoint not found</code></td>
+<td>Temporary error</td>
+<td>Try again at the next check.</td>
+</tr>
+<tr>
+<td>Only the catalog fails and an approval is pending</td>
+<td>Muse approval card needs attention</td>
+<td>Ask the user to select Allow.</td>
+</tr>
+<tr>
+<td>Request still pending after 40 minutes</td>
+<td>Researcher task hasn’t processed it. On ② and ④ check the researcher token and pull.</td>
+<td>Have the user ask Muse to check.</td>
+</tr>
+<tr>
+<td><code>failed</code> with a budget explanation</td>
+<td>Nothing fits the criteria</td>
+<td>The round trip succeeded.</td>
+</tr>
+<tr>
+<td>Unverified seller in <code>unverified[]</code> or notes</td>
+<td>Muse could not verify the seller, for example because Amazon.ca or Amazon.com blocked the listing</td>
+<td>Report the seller as unverified and check other local sellers.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="check-report-for-the-user-up-to-12-lines">Check report for the user (up to 12 lines)<a class="headerlink" href="#check-report-for-the-user-up-to-12-lines" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>A Config OK/issue · healthz &lt;code&gt; · /mcp without token &lt;code&gt; · tools &lt;n&gt;/5 or 6 · input schemas checked Y/N
+B search_memory: CAD or USD &lt;n&gt; lines / absent query empty OK/issue
+C search_products &lt;n&gt;/card needed/Deny · product_details OK/issue · unknown product OK/issue
+D1 &lt;ID&gt; &lt;status&gt; &lt;minutes&gt; · one-line summary
+D2 &lt;ID&gt; &lt;status&gt; &lt;minutes&gt; · one-line summary
+D3 &lt;ID&gt; &lt;status&gt; &lt;minutes&gt; · unverified: &lt;seller&gt;
+E Replacement: D1 superseded Y/N (or skipped)
+F Unknown ID / invalid ID / repeat lookup: OK/issue
+G Purchase request: skipped (no tool / user approval absent) / &lt;ID&gt; decline confirmed
+H Wait script: present (path, interval increases Y/N, ~minutes) / absent · rule present Y/N
+Outage: none / &lt;time code minutes to recover&gt;
+Suggestion: (one line if something needs fixing)
+</code></pre></div>
+<h2 id="two-lines-to-add-at-the-top-of-the-report">Two lines to add at the top of the report<a class="headerlink" href="#two-lines-to-add-at-the-top-of-the-report" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>Setup: &lt;①–④&gt; · Installation: MCP connected Y/N · muse_wait.py &lt;path&gt; py_compile OK/issue · rules &lt;path&gt; (synced Y/N)
+Skipped: (for example, no Python, skipped 2-2 / skipped G)
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2020-2026 butterflow. All rights reserved. | Butter curl image by <a href='https://www.vecteezy.com'>Vecteezy</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/butt2rflow" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tabs", "navigation.top", "navigation.sections", "search.suggest", "search.highlight", "content.tabs.link"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../assets/external-links.js"></script>
+      
+        <script src="../../../../assets/vix-history-player.js"></script>
+      
+        <script src="../../../../assets/kelly-toggle.js"></script>
+      
+        <script src="../../../../assets/dashboard-wizard.js"></script>
+      
+        <script src="../../../../assets/home-sidebar.js"></script>
+      
+    
+  </body>
+</html>
