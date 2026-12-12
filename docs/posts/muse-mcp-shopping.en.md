@@ -101,6 +101,18 @@ I left the set in Muse chat, and Claude later found it with `search_memory` from
 
 I read the unverified items first now. The price and stock at any shop Muse couldn’t open stay unverified. Submitting and looking up requests worked on Windows 11 too, and Claude’s Chrome extension could see the price and stock on an Amazon.ca product page Muse couldn’t open. I use the extension there and leave other Canadian retailers, such as Best Buy.ca, to Muse.
 
+## I ask it questions now, too
+
+Even when I was only after a manual, the shopping tool ran my note through budget and seller fields. So I added a second tool to the home PC’s server, just for web research. It uses the same tickets and the same queue, but the researcher goes to official documentation instead of stores. Each answer comes with source addresses and sentences copied straight from those pages. Anything it couldn’t confirm, and any page it couldn’t open, goes in its own list.
+
+Before trusting it with real questions, I gave it a test. One question asked for the default value of a setting that doesn’t exist. I made up `TimeoutStopGraceSec=`, a name that sounds like it belongs in Linux’s systemd. Muse said two official references had no such setting and that I probably meant `TimeoutStopSec=`. When I asked for a camera’s price on Amazon.ca, it said it couldn’t open the page and didn’t know the price. That was the answer I’d wanted the day I was looking for punches.
+
+I also asked about the charging current on a small development board. Muse noticed that the explanation on the maker’s wiki and the sample code on the same wiki disagreed. It left a note under `unverified` saying the documents alone couldn’t settle which was right.
+
+I had Claude check thirty-five quotes against their sources, and thirty-two were there word for word. It couldn’t confirm the other three because it couldn’t read the source pages. Sites that block automated reading stop Claude just as they stop Muse. If I really need one of those pages, I open it through the Chrome extension.
+
+The researcher only comes by every ten minutes, so I look up anything urgent right in the coding window. If a question can wait, I take a ticket and get back to my code.
+
 ## If you’d like to try it
 
 Give Claude Code the [package page](../assets/downloads/muse-mcp-client-package.en.md) or the [raw .md](https://raw.githubusercontent.com/butt2rflow/butt2rflow.github.io/main/docs/assets/downloads/muse-mcp-client-package.en.md) and say, “Follow this file.” It takes you from the first connection to sending a request and checking that the result comes back under the same ticket.
