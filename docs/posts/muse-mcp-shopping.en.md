@@ -23,7 +23,9 @@ Cloudflare said **Healthy**, and I thought I was done. Then I saw **Routes 0** b
 
 ![A healthy tunnel with zero routes has nowhere to send requests until a route points to the VM’s HTTP server](../assets/diagrams_en/muse-routes.png)
 
-I got ngrok working later on a second Muse account. I turned on **Other TCP connections** under **Permissions → Direct network protocols**, skipped the proxy, and got a free static address. That took less work when I didn’t have a domain.
+I got ngrok working later on a second Muse account. I turned on **Other TCP connections** under **Permissions → Direct network protocols**, skipped the proxy, and got a free static address.
+
+Having used both, I find the choice simple. **If you have your own domain, use a named Cloudflare tunnel. If you don’t, use ngrok’s free static address.** With Cloudflare the address is on your own domain, so you can move the server to another computer later and only change the route. That makes it the steadier choice for the long run. Quick Tunnel needs no domain, but its address changes every time you start it, so it’s a poor fit for something you register in your coding window. Either way, the connection still drops for a moment when the VM is replaced.
 
 ![Muse settings, Direct network protocols: SSH, email, database, FTP and the other direct connections are all off, and only Other TCP connections is on](../assets/diagrams/muse-other-tcp.png){ width="420" }
 

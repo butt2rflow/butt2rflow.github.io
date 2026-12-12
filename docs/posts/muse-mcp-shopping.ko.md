@@ -23,7 +23,9 @@ Cloudflare 화면에 **Healthy**가 뜨길래 다 된 줄 알았어요. 그런�
 
 ![Healthy여도 라우트가 없으면 요청이 막히고, 라우트를 추가하면 VM 안 HTTP 서버에 도착하는 모습](../assets/diagrams/muse-routes.png)
 
-나중에 다른 Muse 계정에서는 ngrok도 연결됐어요. **Permissions → Direct network protocols**에서 **Other TCP connections**를 켜고 중계 서버를 거치지 않으니 무료 고정 주소가 생겼어요. 도메인이 없을 때는 이쪽이 손이 덜 갔어요.
+나중에 다른 Muse 계정에서는 ngrok도 연결됐어요. **Permissions → Direct network protocols**에서 **Other TCP connections**를 켜고 중계 서버를 거치지 않으니 무료 고정 주소가 생겼어요.
+
+둘 다 써 보니 고르는 기준은 간단했어요. **내 도메인이 있으면 이름 있는 Cloudflare 터널, 없으면 ngrok의 무료 고정 주소**예요. Cloudflare 쪽은 주소가 내 도메인이라 나중에 서버를 다른 컴퓨터로 옮겨도 라우트만 바꾸면 돼서, 오래 쓰기에 더 안정적이에요. 도메인 없이 바로 열 수 있는 Quick Tunnel은 켤 때마다 주소가 바뀌니, 코딩 창에 등록해 두고 쓰기에는 맞지 않아요. 다만 VM이 바뀔 때 잠깐 끊기는 건 어느 터널이든 같았어요.
 
 ![Muse 설정의 Direct network protocols 화면. SSH, 메일, 데이터베이스, FTP 같은 직접 연결 항목은 모두 꺼져 있고 Other TCP connections만 켜져 있다](../assets/diagrams/muse-other-tcp.png){ width="420" }
 

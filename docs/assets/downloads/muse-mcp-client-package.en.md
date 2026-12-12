@@ -4,7 +4,7 @@ Start with a PC that hasn’t been connected to Muse yet. This package takes you
 
 The examples use Canadian or US sellers and prices in CAD or USD. Change the currency and sellers to match your Muse region and delivery address.
 
-Start with ① ngrok, no VPS, for the simplest setup. To build the Muse-side server, start with the VM lookup example in [If you’d like to try it](../../posts/muse-mcp-shopping.en.md#if-youd-like-to-try-it).
+If you don’t have a domain, start with ① ngrok, no VPS, for the simplest setup. To build the Muse-side server, start with the VM lookup example in [If you’d like to try it](../../posts/muse-mcp-shopping.en.md#if-youd-like-to-try-it).
 
 - **Claude Code** creates files, verifies the setup, runs the checks, and reports the results.
 - **You** get the address and token from Muse, run the registration command in your own terminal, handle dashboard changes, respond to approval cards in the Muse app, and pay for a VPS if you use one.
@@ -24,7 +24,7 @@ Start with ① ngrok, no VPS, for the simplest setup. To build the Muse-side ser
 
 Choose a tunnel and a place to run the server that accepts requests.
 
-- **Tunnel** — ngrok with a free static address (`*.ngrok-free.*`), or Cloudflare Tunnel with a domain you control (for example, `muse.<your-domain>`).
+- **Tunnel** — ngrok with a free static address (`*.ngrok-free.*`), or Cloudflare Tunnel with a domain you control (for example, `muse.<your-domain>`). **Use Cloudflare if you have your own domain, and ngrok if you don’t.**
 - **Server location** — **no VPS** means the server runs on the Muse VM. **With a VPS** means an always-on computer runs the server and queue. An always-on PC can take the place of a VPS. The Muse VM pulls from that queue every ten minutes and does the research.
 
 | Tunnel | No VPS (server on the Muse VM) | With a VPS or always-on PC |

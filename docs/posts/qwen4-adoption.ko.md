@@ -77,6 +77,14 @@ Qwen4가 받는 생각 수준은 off·low·high·xhigh 네 단계예요. 커뮤�
 
 그래서 로컬 도구에 검사기를 하나 붙였어요. 한국어 결과에 한자가 보이면 그 결과를 버리고 다시 쓰게 해요. 바꾼 뒤 실제 GPU에서 한 번 시험해 보니 한국어 요약에 한자가 하나도 나오지 않았어요.
 
+## 더 빠른데도 되돌린 업데이트
+
+입양하고 며칠 뒤, 다음 토큰을 짐작하는 보조 머리의 새 판이 나왔어요. 모델은 그대로 두고 그 부분만 갈아 끼우면 되는 작은 업데이트예요. 바꿔 보니 일에 따라 4~7%쯤 빨라졌어요. 체감은 거의 없지만 손해 볼 것도 없어서 그대로 쓰기로 했어요.
+
+내친김에 llama.cpp도 새 버전으로 올려 봤어요. 이번에는 차이가 보였어요. 처음에 초당 163토큰이던 한국어 요약이 187토큰까지 올라갔어요. 그런데 늘 내던 도면 문제에서 답이 달라졌어요. 지름 6.65 mm인 구멍을 6.85 mm로 읽은 거예요. 여섯 번 물으면 여섯 번 다 6.85였고, 쓰던 버전은 여섯 번 다 6.65라고 맞혔어요. 사진 검사에서는 스물한 장 중 한 장에서 같은 문장을 끝없이 되풀이했어요.
+
+도면 두 장에서 읽어 낸 다른 숫자들은 두 버전이 같았으니, 새 버전이 나쁘다고 할 정도는 아니에요. 그래도 도면에서 0.2 mm면 부품이 안 맞을 수 있는 차이예요. 조금 빨라지자고 받아들일 일은 아니어서 llama.cpp는 쓰던 버전으로 되돌렸어요. 대신 이 도면과 사진 스물한 장은 다음 버전이 나올 때마다 먼저 풀게 할 입학시험이 됐어요.
+
 ## 둘에서 하나로
 
 ![전에는 원문 충실은 Qwen3.8 27B, 속도는 Qwen3.6 35B였어요. 이제 로컬은 Qwen4 하나이고, 코딩은 Codex, 예비는 클라우드 Claude Code가 맡아요](../assets/diagrams/qwen4-roles.svg)
@@ -110,7 +118,7 @@ Qwen4가 3.6에 가깝게 빠르고, 사진 검사와 책 요약을 빼면 3.8�
 
 ### 출처와 표기
 
-모델 구조, 라이선스(Apache-2.0)와 공식 벤치마크는 Qwen의 Hugging Face 모델 카드를 따랐어요. Artificial Analysis 지수는 Qwen4-35B-A3B 25, Qwen3.8-27B 20이에요. n-gram 표를 디스크에 두는 방법과 4비트 파일별 크기·정확도는 Unsloth 문서와 llama.cpp의 `--lazy-mode` 설명을, "로컬에서 돌리기엔 너무 뚱뚱하다"는 토론은 Hugging Face 모델 페이지의 토론 글을 참고했어요. 생각 수준 네 단계는 모델 카드에 나와 있고, 제 llama.cpp 서버에서도 직접 확인했어요. 속도와 품질 숫자는 모두 제 RTX 3090에서 직접 잰 값이에요. 책 시험은 장 세 개, 질문 48개, 요약 6개를 채점한 숫자만 옮겼고 내용은 싣지 않았어요. Qwen은 Alibaba Cloud, Ollama는 Ollama Inc., Claude와 Claude Code는 Anthropic, Codex는 OpenAI, NVIDIA·RTX·Isaac Sim은 NVIDIA Corporation의 상표이며, 지칭 목적으로만 썼어요.
+모델 구조, 라이선스(Apache-2.0)와 공식 벤치마크는 Qwen의 Hugging Face 모델 카드를 따랐어요. Artificial Analysis 지수는 Qwen4-35B-A3B 25, Qwen3.8-27B 20이에요. n-gram 표를 디스크에 두는 방법과 4비트 파일별 크기·정확도는 Unsloth 문서와 llama.cpp의 `--lazy-mode` 설명을, 보조 머리의 새 판은 Unsloth의 Hugging Face 안내를, "로컬에서 돌리기엔 너무 뚱뚱하다"는 토론은 Hugging Face 모델 페이지의 토론 글을 참고했어요. 생각 수준 네 단계는 모델 카드에 나와 있고, 제 llama.cpp 서버에서도 직접 확인했어요. 속도와 품질 숫자는 모두 제 RTX 3090에서 직접 잰 값이에요. 책 시험은 장 세 개, 질문 48개, 요약 6개를 채점한 숫자만 옮겼고 내용은 싣지 않았어요. Qwen은 Alibaba Cloud, Ollama는 Ollama Inc., Claude와 Claude Code는 Anthropic, Codex는 OpenAI, NVIDIA·RTX·Isaac Sim은 NVIDIA Corporation의 상표이며, 지칭 목적으로만 썼어요.
 
 ### 용어 설명
 

@@ -77,6 +77,14 @@ One weakness came back more than once: asked to summarize in Korean, Qwen4 somet
 
 So the local tools got a checker. If a Korean answer contains Chinese characters, it is thrown away and written again. After that change, one test run on the real GPU produced Korean summaries with none.
 
+## The faster update I sent back
+
+A few days after the adoption, a new version of the small head that guesses the next tokens came out. It was a small update: the model stays as it is and only that part gets swapped. Depending on the job, it made things 4–7% faster. I can barely feel it, but it cost nothing, so it stayed.
+
+While I was at it, I tried a newer llama.cpp too. This time the difference showed. Korean summaries, which had started at 163 tokens per second, went up to 187. Then the drawing question I always ask came back with a different answer: it read a 6.65 mm hole as 6.85 mm. I asked six times and got 6.85 six times, while the version I had been using got 6.65 right all six times. In the photo check, one photo out of twenty-one sent it into repeating the same sentence without end.
+
+The other numbers it read from two drawings matched between versions, so I wouldn't call the new one bad. But on a drawing, 0.2 mm can be the difference between a part that fits and one that doesn't. That's not worth a little speed, so llama.cpp went back to the version I had. The drawing and the twenty-one photos are now the entrance exam every new version takes first.
+
 ## From two models to one
 
 ![Before: Qwen3.8 27B for faithfulness, Qwen3.6 35B for speed. Now one local Qwen4; coding goes to Codex and the backup is hosted Claude Code](../assets/diagrams_en/qwen4-roles.svg)
@@ -110,7 +118,7 @@ The direction was still clear. The new family member fit the house and took over
 
 ### Sources and notices
 
-Model structure, licence (Apache-2.0) and official benchmarks follow Qwen's Hugging Face model card. The Artificial Analysis Intelligence Index is 25 for Qwen4-35B-A3B and 20 for Qwen3.8-27B. Keeping the n-gram table on disk, and the size and accuracy of each 4-bit build, follow Unsloth's documentation and llama.cpp's `--lazy-mode` description; the "too fat to be local" discussion is on the Hugging Face model page. The four thinking levels are listed on the model card, and I checked them directly on my own llama.cpp server. All speed and quality numbers were measured on my own RTX 3090. For the book test I report only the counts (three chapters, 48 questions, 6 summaries), not the content. Qwen is a trademark of Alibaba Cloud, Ollama of Ollama Inc., Claude and Claude Code of Anthropic, Codex of OpenAI, and NVIDIA, RTX and Isaac Sim of NVIDIA Corporation; they are used only to refer to the products.
+Model structure, licence (Apache-2.0) and official benchmarks follow Qwen's Hugging Face model card. The Artificial Analysis Intelligence Index is 25 for Qwen4-35B-A3B and 20 for Qwen3.8-27B. Keeping the n-gram table on disk, and the size and accuracy of each 4-bit build, follow Unsloth's documentation and llama.cpp's `--lazy-mode` description; the new version of the guessing head follows Unsloth's notes on Hugging Face; the "too fat to be local" discussion is on the Hugging Face model page. The four thinking levels are listed on the model card, and I checked them directly on my own llama.cpp server. All speed and quality numbers were measured on my own RTX 3090. For the book test I report only the counts (three chapters, 48 questions, 6 summaries), not the content. Qwen is a trademark of Alibaba Cloud, Ollama of Ollama Inc., Claude and Claude Code of Anthropic, Codex of OpenAI, and NVIDIA, RTX and Isaac Sim of NVIDIA Corporation; they are used only to refer to the products.
 
 ### Glossary
 
