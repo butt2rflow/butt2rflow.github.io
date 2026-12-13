@@ -256,4 +256,4 @@ Claude가 직접 찾았다면 검색 결과와 페이지 서너 장을 읽느라
 - *MoE(전문가 혼합)*: 모델 안을 여러 "전문가"로 나눠, 일마다 그중 일부만 쓰는 구조. 크기에 비해 빠르다
 - *Whisper*: 말소리를 글자로 옮기는 공개 받아쓰기 모델
 
-**후속 글:** [새 식구 Qwen4 입양기: 3090 한 장에 모델 하나로](qwen4-adoption.md) · [Claude는 감독, Codex는 일꾼: 사용량 아끼려고 만든 작업 브리지](ai-workbench-routing.md) · [Claude 토큰으로 쇼핑하지 마세요: 공짜 토큰 많은 Muse에게 심부름 보내기](muse-mcp-shopping.md)
+**후속 글:** [새 식구 Qwen4 입양기: 3090 한 장에 모델 하나로](qwen4-adoption.md) · [Claude는 감독, Codex는 일꾼: 사용량 아끼려고 만든 작업 브리지](ai-workbench-routing.md) · [Claude 토큰 아끼기: 공짜 토큰 많은 Muse에게 쇼핑·조사·영상 맡기기](muse-mcp-shopping.md)

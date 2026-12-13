@@ -256,4 +256,4 @@ Settings (KV cache quantization, context length, keep-alive) follow the official
 - *MoE (mixture of experts)*: a model split into many "experts," using only some of them for each job. Fast for its size
 - *Whisper*: an open speech-to-text model
 
-**Follow-up:** [Adopting Qwen4: One Model on One RTX 3090](qwen4-adoption.md) · [Claude Directs, Codex Does the Work: A Bridge to Save Claude Usage](ai-workbench-routing.md) · [Don’t Spend Claude Tokens on Shopping: Send Muse and Use Its Free Allowance](muse-mcp-shopping.md)
+**Follow-up:** [Adopting Qwen4: One Model on One RTX 3090](qwen4-adoption.md) · [Claude Directs, Codex Does the Work: A Bridge to Save Claude Usage](ai-workbench-routing.md) · [Saving Claude Tokens: Send Muse Shopping, Research, and Video Errands](muse-mcp-shopping.md)
