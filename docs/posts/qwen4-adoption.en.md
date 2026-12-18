@@ -116,7 +116,7 @@ The direction was still clear. The new family member fit the house and took over
 
 ---
 
-**Earlier posts** [Reading a 1,069-page book with local AI](local-llm-reading.md) · [Claude Directs, Codex Does the Work: A Bridge to Save Claude Usage](ai-workbench-routing.md)
+**Earlier posts** [Saving Claude Tokens by Having Local AI Read a 1,069-Page Book](local-llm-reading.md) · [Claude Directs, Codex Does the Work: A Bridge to Save Claude Usage](ai-workbench-routing.md)
 
 ### Sources and notices
 

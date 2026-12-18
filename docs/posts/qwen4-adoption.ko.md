@@ -116,7 +116,7 @@ Qwen4가 3.6에 가깝게 빠르고, 사진 검사와 책 요약을 빼면 3.8�
 
 ---
 
-**이어지는 글** [1,069쪽 책을 로컬 AI에 맡기기](local-llm-reading.md) · [Claude는 감독, Codex는 일꾼: 사용량 아끼려고 만든 작업 브리지](ai-workbench-routing.md)
+**이어지는 글** [1,069쪽 책을 로컬 AI에 읽혀 Claude 토큰 아끼기](local-llm-reading.md) · [Claude는 감독, Codex는 일꾼: 사용량 아끼려고 만든 작업 브리지](ai-workbench-routing.md)
 
 ### 출처와 표기
 
