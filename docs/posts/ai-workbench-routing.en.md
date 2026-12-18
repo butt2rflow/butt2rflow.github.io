@@ -25,6 +25,8 @@ OpenAI had been undercounting some requests to Astra and Sol, Codex’s top and 
 
 ![OpenAI email about Codex usage: some Astra and Sol requests used less of the allowance than intended, so limits may now be reached sooner](../assets/screens/codex-usage-email.jpg)
 
+So before handing work off, I check both meters. For Codex, one script reads the 5-hour and weekly usage and the reset times. For Claude, I used to run the `/usage` command and read the numbers out to it. Then I had Claude Code save the data it passes to its status line, the bar at the bottom of the screen, to a file, and now Claude reads it itself. The two also play different roles. Codex is there to take load off Claude, so it gets the big jobs first, and it’s fine if it runs dry before its own reset. Claude makes the final calls, so it has to keep a little in reserve until the end of the week. If the reset is close and plenty is left, Claude takes on more work then.
+
 Then a web search made me rethink what I was handing off. I wanted a robot-arm vendor’s manual and a robot-hand wiki. Claude searched the web itself and sent subagents to read the pages. One run ate about 100,000 tokens. When I saw the count, I asked Claude, “Why aren’t you using Codex?”
 
 Now I send product, seller, kit-content, and manual lookups to Muse with one instruction: “Find it. Don’t buy it.” For code, repos, or tracing a wiki page back to the relevant code, I send Codex a read-only job. Claude does a single quick web search when I only need one fact. When the GPU is free, local Qwen now gets general web research as well as long documents, and I unload the model as soon as it’s done.
