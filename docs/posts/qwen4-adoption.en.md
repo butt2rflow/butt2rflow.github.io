@@ -85,6 +85,8 @@ While I was at it, I tried a newer llama.cpp too. This time the difference showe
 
 The other numbers it read from two drawings matched between versions, so I wouldn't call the new one bad. But on a drawing, 0.2 mm can be the difference between a part that fits and one that doesn't. That's not worth a little speed, so llama.cpp went back to the version I had. The drawing and the twenty-one photos are now the entrance exam every new version takes first.
 
+The first one to sit it was Google's LiteRT-LM, an engine that runs a smaller, squeezed-down copy of the same Qwen4. It needed about 7 GB less GPU memory, so I had my hopes up. In practice it was slower, and it read that hole as 6.85 again, because it shrinks the drawing before looking at it. It failed the exam, so llama.cpp stays.
+
 ## From two models to one
 
 ![Before: Qwen3.8 27B for faithfulness, Qwen3.6 35B for speed. Now one local Qwen4; coding goes to Codex and the backup is hosted Claude Code](../assets/diagrams_en/qwen4-roles.svg)
