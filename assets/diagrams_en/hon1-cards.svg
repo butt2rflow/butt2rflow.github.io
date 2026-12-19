@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 315" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">One frame becomes one card</title>
+  <desc id="desc">Predict the next action from the front and compare it with the demonstration on the back.</desc>
+  <style>
+    text { font-family: "IBM Plex Sans KR", "Noto Sans KR", sans-serif; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  </style>
+  <rect width="680" height="315" rx="14" fill="#FAF8F2"/>
+  <text x="28" y="40" text-anchor="start" font-size="25" font-weight="700" style="fill:#18332F">One frame becomes one card</text>
+  <rect x="28" y="66" width="294" height="157" rx="10" style="fill:#D9EBE4"/>
+  <text x="46" y="102" text-anchor="start" font-size="22" font-weight="700" style="fill:#18332F">Front · What the arm sees</text>
+  <text x="46" y="136" text-anchor="start" font-size="20" font-weight="500" style="fill:#18332F">Two camera views</text>
+  <text x="46" y="165" text-anchor="start" font-size="20" font-weight="500" style="fill:#18332F">Joint and gripper positions</text>
+  <text x="46" y="194" text-anchor="start" font-size="20" font-weight="500" style="fill:#18332F">“Put the tube in hole 3”</text>
+  <rect x="358" y="66" width="294" height="157" rx="10" style="fill:#F6E4D5"/>
+  <text x="376" y="102" text-anchor="start" font-size="22" font-weight="700" style="fill:#18332F">Back · What it did next</text>
+  <text x="376" y="136" text-anchor="start" font-size="20" font-weight="500" style="fill:#18332F">A short set of commands</text>
+  <text x="376" y="165" text-anchor="start" font-size="20" font-weight="500" style="fill:#18332F">For example, close the</text>
+  <text x="376" y="194" text-anchor="start" font-size="20" font-weight="500" style="fill:#18332F">gripper and lift the arm</text>
+  <path d="M330 147 h20 m-6 -6 l6 6 -6 6" stroke="#186E60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="fill:none"/>
+  <rect x="28" y="244" width="624" height="47" rx="10" style="fill:#FFFFFF"/>
+  <text x="340" y="275" text-anchor="middle" font-size="20" font-weight="700" style="fill:#18332F">Predict the action → compare with the back → update</text>
+</svg>

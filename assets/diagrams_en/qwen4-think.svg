@@ -1,0 +1,30 @@
+<svg width="100%" viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ti de">
+<title id="ti">How fast it reaches the same answer (seconds)</title>
+<desc id="de">One reasoning question: Qwen4 8–12 s, Qwen3.8 33–85 s, Qwen3.6 58–67 s (hit the thinking cap). claude-local search, 20 facts in total: Qwen4 291 s, Qwen3.8 1,155 s.</desc>
+<style>
+:root{--card:#ffffff;--fg:#2f2f2c;--mut:#6f6e68;--bd:#ddd9cc;--blue:#2f6fed;--teal:#0d9488;--amber:#d97706;}
+@media (prefers-color-scheme: dark){:root{--card:#1e1e19;--fg:#e8e6df;--mut:#a3a199;--bd:#3a382f;--blue:#7aa5ff;--teal:#4fd1c5;--amber:#fbbf24;}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;fill:var(--fg);}
+.bg{fill:var(--card);stroke:var(--bd)}.t{font-size:14px;font-weight:700}.lb{font-size:12px;font-weight:600}.st{font-size:11px;fill:var(--mut)}.v{font-size:12px;font-weight:700}
+.box{stroke:var(--bd);fill:var(--card)}.sm{font-size:11.5px;font-weight:600}</style>
+<rect class="bg" x="1" y="1" width="678" height="328" rx="10"/>
+<text class="t" x="24" y="34">How fast it reaches the same answer (seconds)</text>
+<text class="lb" x="24" y="66">One reasoning question (thinking on)</text>
+<text class="sm" x="24" y="96">Qwen4</text>
+<rect x="234" y="83" width="17" height="18" rx="4" style="fill:var(--teal)"/>
+<text class="v" x="259" y="97">8–12</text>
+<text class="sm" x="24" y="126">Qwen3.8 27B</text>
+<rect x="339" y="113" width="220" height="18" rx="4" style="fill:var(--amber)"/>
+<text class="v" x="567" y="127">33–85</text>
+<text class="sm" x="24" y="156">Qwen3.6 35B</text>
+<rect x="445" y="143" width="38" height="18" rx="4" style="fill:var(--amber)"/>
+<text class="v" x="491" y="157">58–67 *</text>
+<text class="st" x="24" y="186">* hit the 8,192 thinking-token cap and was forced to answer. Qwen4 used 3–8x fewer thinking tokens.</text>
+<text class="lb" x="24" y="222">claude-local looking up 20 facts, total</text>
+<text class="sm" x="24" y="252">Qwen4</text>
+<rect x="200" y="239" width="92" height="18" rx="4" style="fill:var(--teal)"/>
+<text class="v" x="300" y="253">291 · 18/20</text>
+<text class="sm" x="24" y="282">Qwen3.8 27B</text>
+<rect x="200" y="269" width="366" height="18" rx="4" style="fill:var(--amber)"/>
+<text class="v" x="574" y="283">1,155 · 19/20</text>
+<text class="st" x="24" y="318">One run each; only the 3.8 search value is from October on the older Ollama. Similar scores, very different times.</text></svg>

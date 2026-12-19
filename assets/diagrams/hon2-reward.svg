@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 259" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">동작을 해 보고 점수로 배워요</title>
+  <desc id="desc">튜브를 든 팔이 움직여 보고, 구멍에 다가가거나 튜브를 세우면 점수를 받아 그 동작을 더 자주 시도한다.</desc>
+  <style>
+    text { font-family: "IBM Plex Sans KR", "Noto Sans KR", sans-serif; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  </style>
+  <rect width="680" height="259" rx="14" fill="#FAF8F2"/>
+  <text x="28" y="40" text-anchor="start" font-size="25" font-weight="700" style="fill:#18332F">동작을 해 보고 점수로 배워요</text>
+  <rect x="25" y="66" width="190" height="108" rx="10" style="fill:#D9EBE4"/>
+  <text x="120" y="99" text-anchor="middle" font-size="22" font-weight="700" style="fill:#18332F">움직여 보기</text>
+  <text x="120" y="129" text-anchor="middle" font-size="19" font-weight="500" style="fill:#18332F">튜브를 쥐고</text>
+  <text x="120" y="153" text-anchor="middle" font-size="19" font-weight="500" style="fill:#18332F">조금 움직여요</text>
+  <rect x="245" y="66" width="190" height="108" rx="10" style="fill:#F6E4D5"/>
+  <text x="340" y="99" text-anchor="middle" font-size="22" font-weight="700" style="fill:#18332F">점수 받기</text>
+  <text x="340" y="129" text-anchor="middle" font-size="19" font-weight="500" style="fill:#18332F">구멍에 다가가거나</text>
+  <text x="340" y="153" text-anchor="middle" font-size="19" font-weight="500" style="fill:#18332F">튜브를 세워요</text>
+  <rect x="465" y="66" width="190" height="108" rx="10" style="fill:#D9EBE4"/>
+  <text x="560" y="99" text-anchor="middle" font-size="22" font-weight="700" style="fill:#18332F">다시 해 보기</text>
+  <text x="560" y="129" text-anchor="middle" font-size="19" font-weight="500" style="fill:#18332F">점수가 높은</text>
+  <text x="560" y="153" text-anchor="middle" font-size="19" font-weight="500" style="fill:#18332F">동작을 더 자주</text>
+  <path d="M219 118 h20 m-6 -6 l6 6 -6 6" stroke="#186E60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="fill:none"/>
+  <path d="M439 118 h20 m-6 -6 l6 6 -6 6" stroke="#186E60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="fill:none"/>
+  <path d="M561 175 v26 H120 v-22 m-6 6 l6 -6 6 6" stroke="#186E60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="fill:none"/>
+  <text x="340" y="233" text-anchor="middle" font-size="19" font-weight="500" style="fill:#4B625B">가상 팔 512대가 약 20분 동안 함께 연습</text>
+</svg>
