@@ -776,14 +776,25 @@ def previous_brief(date: str) -> dict | None:
     return None
 
 
-def commentary(d: dict) -> str | None:
+def _api_error_reason(status: int, message: str) -> str:
+    """Short Slack wording for a failed Claude call. The raw message stays in
+    the CI log; an empty balance is a 400 or 402, told apart by its text."""
+    if status == 402 or "credit balance" in message.lower():
+        return "API 크레딧 부족"
+    if status in (401, 403):
+        return f"API 키 오류 ({status})"
+    return f"API 오류 ({status})"
+
+
+def commentary(d: dict) -> tuple[str | None, str | None]:
+    """(commentary, None), or (None, why it is missing) so the brief can say so."""
     if not os.environ.get("ANTHROPIC_API_KEY"):
-        return None
+        return None, "API 키 없음"
     try:
         import anthropic
     except ImportError:
         print("  [WARN] anthropic SDK not installed; commentary skipped")
-        return None
+        return None, "anthropic SDK 없음"
     payload = {k: d[k] for k in ("m", "cs", "vs", "ks", "ts", "credit", "move", "gex", "gex0", "base", "events", "pre", "pc")}
     amp = amplifier(d)
     conflict = gex_conflict(d)
@@ -807,18 +818,18 @@ def commentary(d: dict) -> str | None:
         )
     except anthropic.APIStatusError as e:
         print(f"  [WARN] Claude API {e.status_code}: {e.message}")
-        return None
+        return None, _api_error_reason(e.status_code, str(e.message))
     except anthropic.APIConnectionError as e:
         print(f"  [WARN] Claude API connection failed: {e}")
-        return None
+        return None, "API 연결 실패"
     except Exception as e:  # noqa: BLE001 — commentary is optional; never block the brief
         print(f"  [WARN] commentary failed ({type(e).__name__}: {e})")
-        return None
+        return None, f"오류 ({type(e).__name__})"
     if resp.stop_reason in ("refusal", "max_tokens"):
         print(f"  [WARN] commentary dropped (stop_reason={resp.stop_reason})")
-        return None
+        return None, f"응답 중단 ({resp.stop_reason})"
     text = "".join(b.text for b in resp.content if b.type == "text").strip()
-    return text or None
+    return (text, None) if text else (None, "빈 응답")
 
 
 # ============================================================
@@ -1015,9 +1026,11 @@ def main():
     if backup:
         text = ("⏰ *지연 발송* — 07:30 ET 트리거(cron-job.org)가 실패해 "
                 "GitHub 예비 스케줄로 늦게 보냅니다.\n\n" + text)
-    note = commentary(d)
+    note, note_missing = commentary(d)
     if note:
         text += "\n\n*해설 (Claude)*\n" + note
+    else:
+        text += f"\n\n⚠️ *Claude 해설 없음:* {note_missing}"
     text += f"\n\n<{SITE_URL}|대시보드 열기>"
     print(text)
 

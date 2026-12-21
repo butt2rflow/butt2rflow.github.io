@@ -9,8 +9,8 @@ Outputs: brief_review/<YYYY-MM>.md (report: tables + Claude's read)
          brief_playbook.md (Claude's edits to Findings / Open questions — lands via PR)
 
 Run from project root (after score_briefs.py):
-    python scripts/review_briefs.py            # needs ANTHROPIC_API_KEY
-    python scripts/review_briefs.py --no-llm   # tables only
+    python scripts/review_briefs.py --no-llm   # tables only; Claude writes the review in the session
+    python scripts/review_briefs.py            # calls the API (ANTHROPIC_API_KEY); no longer used
 """
 from __future__ import annotations
 
