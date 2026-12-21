@@ -266,6 +266,16 @@
    "skew_chg": NaN,
    "worst_state": "🔴"
   },
-  "complete": false
+  "complete": false,
+  "h10": {
+   "end": "2026-12-18",
+   "ret": 0.05837959619410249,
+   "maxdd": -5.5311241361258645,
+   "maxup": 0.05837959619410249,
+   "vix_chg": NaN,
+   "rv": 27.259370514245244,
+   "skew_chg": NaN,
+   "worst_state": "🔴"
+  }
  }
 }
