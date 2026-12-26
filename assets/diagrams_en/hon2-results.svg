@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 279" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Inserting a tube without a hole number</title>
+  <desc id="desc">New tube insertions out of 180 attempts per model. SmolVLA trained on ACT and insertion-model demonstrations got 70, ACT got 89, and SmolVLA trained on GR00T demonstrations got 101.</desc>
+  <style>
+    text { font-family: "IBM Plex Sans KR", "Noto Sans KR", sans-serif; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  </style>
+  <rect width="680" height="279" rx="14" fill="#FAF8F2"/>
+  <text x="28" y="40" text-anchor="start" font-size="25" font-weight="700" style="fill:#18332F">Inserting a tube without a hole number</text>
+  <text x="30" y="78" text-anchor="start" font-size="22" font-weight="700" style="fill:#186E60">New tube insertions into any hole</text>
+  <text x="30" y="114" text-anchor="start" font-size="19" font-weight="500" style="fill:#18332F">SmolVLA · ACT and insertion model demos</text>
+  <text x="647" y="114" text-anchor="end" font-size="19" font-weight="700" class="mono" style="fill:#186E60">70/180</text>
+  <rect x="30" y="125" width="618" height="10" rx="5" style="fill:#E4E3D9"/>
+  <rect x="30" y="125" width="240.3" height="10" rx="5" style="fill:#186E60"/>
+  <text x="30" y="172" text-anchor="start" font-size="19" font-weight="500" style="fill:#18332F">ACT tested directly</text>
+  <text x="647" y="172" text-anchor="end" font-size="19" font-weight="700" class="mono" style="fill:#186E60">89/180</text>
+  <rect x="30" y="183" width="618" height="10" rx="5" style="fill:#E4E3D9"/>
+  <rect x="30" y="183" width="305.6" height="10" rx="5" style="fill:#186E60"/>
+  <text x="30" y="230" text-anchor="start" font-size="19" font-weight="500" style="fill:#18332F">SmolVLA · GR00T-only demos</text>
+  <text x="647" y="230" text-anchor="end" font-size="19" font-weight="700" class="mono" style="fill:#186E60">101/180</text>
+  <rect x="30" y="241" width="618" height="10" rx="5" style="fill:#E4E3D9"/>
+  <rect x="30" y="241" width="346.8" height="10" rx="5" style="fill:#186E60"/>
+</svg>

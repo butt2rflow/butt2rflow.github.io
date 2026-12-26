@@ -1,0 +1,33 @@
+<svg width="100%" viewBox="0 0 680 338" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ti de">
+<title id="ti">One Ollama update made the same models faster (RTX 3090, tokens/s)</title>
+<desc id="de">Updating Ollama from 0.40.11 to 0.40.21 took Qwen3.8 27B from 57 to 124 and Qwen3.6 35B from 164 to 197. The new Qwen4 runs at 112 on Ollama and 178 on llama.cpp with MTP. Short outputs, one or two runs; old values used a different prompt.</desc>
+<style>
+:root{--card:#ffffff;--fg:#2f2f2c;--mut:#6f6e68;--bd:#ddd9cc;--blue:#2f6fed;--teal:#0d9488;--amber:#d97706;}
+@media (prefers-color-scheme: dark){:root{--card:#1e1e19;--fg:#e8e6df;--mut:#a3a199;--bd:#3a382f;--blue:#7aa5ff;--teal:#4fd1c5;--amber:#fbbf24;}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;fill:var(--fg);}
+.bg{fill:var(--card);stroke:var(--bd)}.t{font-size:14px;font-weight:700}.lb{font-size:12px;font-weight:600}.st{font-size:11px;fill:var(--mut)}.v{font-size:12px;font-weight:700}
+</style>
+<rect class="bg" x="1" y="1" width="678" height="336" rx="10"/>
+<text class="t" x="24" y="34">One Ollama update made the same models faster (RTX 3090, tokens/s)</text>
+<text class="lb" x="24" y="88">Qwen3.8 27B</text>
+<text class="st" x="242" y="75" text-anchor="end">0.40.11</text>
+<rect x="250" y="61" width="103" height="22" rx="4" style="fill:var(--amber)" opacity="0.45"/>
+<text class="v" x="361" y="77">57</text>
+<text class="st" x="242" y="107" text-anchor="end">0.40.21</text>
+<rect x="250" y="93" width="223" height="22" rx="4" style="fill:var(--amber)" opacity="1"/>
+<text class="v" x="481" y="109">124</text>
+<text class="lb" x="24" y="166">Qwen3.6 35B</text>
+<text class="st" x="242" y="153" text-anchor="end">0.40.11</text>
+<rect x="250" y="139" width="295" height="22" rx="4" style="fill:var(--amber)" opacity="0.45"/>
+<text class="v" x="553" y="155">164</text>
+<text class="st" x="242" y="185" text-anchor="end">0.40.21</text>
+<rect x="250" y="171" width="355" height="22" rx="4" style="fill:var(--amber)" opacity="1"/>
+<text class="v" x="613" y="187">197</text>
+<text class="lb" x="24" y="244">Qwen4 35B-A3B</text>
+<text class="st" x="242" y="231" text-anchor="end">Ollama 0.40.21</text>
+<rect x="250" y="217" width="202" height="22" rx="4" style="fill:var(--blue)" opacity="1"/>
+<text class="v" x="460" y="233">112</text>
+<text class="st" x="242" y="263" text-anchor="end">llama.cpp + MTP</text>
+<rect x="250" y="249" width="320" height="22" rx="4" style="fill:var(--teal)" opacity="1"/>
+<text class="v" x="578" y="265">178</text>
+<text class="st" x="24" y="322">Rough: short outputs, one or two runs. The 0.40.11 values were measured earlier with a different prompt.</text></svg>

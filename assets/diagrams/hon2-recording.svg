@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 465" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">한 팔, 두 선생님, 한 편의 시범</title>
+  <desc id="desc">빈 구멍을 먼저 정한다. GR00T가 나르고 마무리 모델이 꽂는다. 947번 시도해 성공한 시범 600개를 남겼다.</desc>
+  <style>
+    text { font-family: "IBM Plex Sans KR", "Noto Sans KR", sans-serif; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  </style>
+  <rect width="680" height="465" rx="14" fill="#FAF8F2"/>
+  <text x="28" y="40" text-anchor="start" font-size="25" font-weight="700" style="fill:#18332F">한 팔, 두 선생님, 한 편의 시범</text>
+  <rect x="78" y="62" width="524" height="66" rx="10" style="fill:#E4EBF6"/>
+  <text x="340" y="90" text-anchor="middle" font-size="22" font-weight="700" style="fill:#18332F">목표 구멍을 골라요</text>
+  <text x="340" y="114" text-anchor="middle" font-size="18" font-weight="500" style="fill:#4B625B">시도하기 전에 번호를 정해요</text>
+  <path d="M340 134 v20 m-6 -6 l6 6 6 -6" stroke="#186E60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="fill:none"/>
+  <rect x="78" y="162" width="524" height="66" rx="10" style="fill:#D9EBE4"/>
+  <text x="340" y="190" text-anchor="middle" font-size="22" font-weight="700" style="fill:#18332F">GR00T가 튜브를 옮겨요</text>
+  <text x="340" y="214" text-anchor="middle" font-size="18" font-weight="500" style="fill:#4B625B">팔로 튜브를 받침대 위까지 옮겨요</text>
+  <path d="M340 234 v20 m-6 -6 l6 6 6 -6" stroke="#186E60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="fill:none"/>
+  <rect x="78" y="262" width="524" height="66" rx="10" style="fill:#F6E4D5"/>
+  <text x="340" y="290" text-anchor="middle" font-size="22" font-weight="700" style="fill:#18332F">마무리 모델이 이어받아요</text>
+  <text x="340" y="314" text-anchor="middle" font-size="18" font-weight="500" style="fill:#4B625B">알려 준 목표 구멍에 튜브를 꽂아요</text>
+  <path d="M340 334 v20 m-6 -6 l6 6 6 -6" stroke="#186E60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="fill:none"/>
+  <rect x="78" y="362" width="524" height="66" rx="10" style="fill:#D9EBE4"/>
+  <text x="340" y="390" text-anchor="middle" font-size="22" font-weight="700" style="fill:#18332F">947번 시도 → 시범 600개</text>
+  <text x="340" y="414" text-anchor="middle" font-size="18" font-weight="500" style="fill:#4B625B">지정한 구멍에 꽂힌 시범만 남겨요</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg width="100%" viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ti de">
+<title id="ti">From two models to one</title>
+<desc id="de">Before: Qwen3.8 27B when faithfulness mattered, Qwen3.6 35B when speed did. Now: one local Qwen4; coding goes to Codex and the backup is hosted Claude Code.</desc>
+<style>
+:root{--card:#ffffff;--fg:#2f2f2c;--mut:#6f6e68;--bd:#ddd9cc;--blue:#2f6fed;--teal:#0d9488;--amber:#d97706;}
+@media (prefers-color-scheme: dark){:root{--card:#1e1e19;--fg:#e8e6df;--mut:#a3a199;--bd:#3a382f;--blue:#7aa5ff;--teal:#4fd1c5;--amber:#fbbf24;}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;fill:var(--fg);}
+.bg{fill:var(--card);stroke:var(--bd)}.t{font-size:14px;font-weight:700}.lb{font-size:12px;font-weight:600}.st{font-size:11px;fill:var(--mut)}.v{font-size:12px;font-weight:700}
+.box{stroke:var(--bd);fill:var(--card)}.sm{font-size:11.5px;font-weight:600}</style>
+<rect class="bg" x="1" y="1" width="678" height="248" rx="10"/>
+<text class="t" x="24" y="34">From two models to one</text>
+<text class="sm" x="24" y="66">Before</text>
+<rect x="24" y="76" width="290" height="58" rx="8" style="fill:var(--amber)" opacity="0.18"/>
+<rect x="24" y="76" width="290" height="58" rx="8" fill="none" style="stroke:var(--amber)"/>
+<text class="lb" x="36" y="100">Qwen3.8 27B</text><text class="st" x="36" y="120">when it must stay faithful</text>
+<rect x="24" y="144" width="290" height="58" rx="8" style="fill:var(--amber)" opacity="0.18"/>
+<rect x="24" y="144" width="290" height="58" rx="8" fill="none" style="stroke:var(--amber)"/>
+<text class="lb" x="36" y="168">Qwen3.6 35B</text><text class="st" x="36" y="188">when speed matters</text>
+<text class="t" x="330" y="146">→</text>
+<text class="sm" x="366" y="66">After</text>
+<rect x="366" y="76" width="290" height="58" rx="8" style="fill:var(--teal)" opacity="0.18"/>
+<rect x="366" y="76" width="290" height="58" rx="8" fill="none" style="stroke:var(--teal)"/>
+<text class="lb" x="378" y="100">Qwen4 35B-A3B · llama.cpp</text><text class="st" x="378" y="120">long reading, search, OCR, drawings, photo checks</text>
+<rect x="366" y="144" width="140" height="58" rx="8" style="fill:var(--blue)" opacity="0.18"/>
+<rect x="366" y="144" width="140" height="58" rx="8" fill="none" style="stroke:var(--blue)"/>
+<text class="lb" x="378" y="168">Codex</text><text class="st" x="378" y="188">coding</text>
+<rect x="516" y="144" width="140" height="58" rx="8" style="fill:var(--blue)" opacity="0.18"/>
+<rect x="516" y="144" width="140" height="58" rx="8" fill="none" style="stroke:var(--blue)"/>
+<text class="lb" x="528" y="168">Claude Code</text><text class="st" x="528" y="188">backup (hosted)</text>
+<text class="st" x="24" y="234">Why no spare local model: Codex takes coding, and hosted Claude Code covers when the local one is busy.</text></svg>
