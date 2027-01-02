@@ -7,55 +7,55 @@
     {
       "symbol": "VX/F7",
       "expiration": "2027-01-20",
-      "dte": 19,
+      "dte": 18,
       "price": 19.0395
     },
     {
       "symbol": "VX/G7",
       "expiration": "2027-02-17",
-      "dte": 47,
+      "dte": 46,
       "price": 19.7196
     },
     {
       "symbol": "VX/H7",
       "expiration": "2027-03-17",
-      "dte": 75,
+      "dte": 74,
       "price": 20.1981
     },
     {
       "symbol": "VX/J7",
       "expiration": "2027-04-21",
-      "dte": 110,
+      "dte": 109,
       "price": 20.8467
     },
     {
       "symbol": "VX/K7",
       "expiration": "2027-05-18",
-      "dte": 137,
+      "dte": 136,
       "price": 21.0987
     },
     {
       "symbol": "VX/M7",
       "expiration": "2027-06-16",
-      "dte": 166,
+      "dte": 165,
       "price": 21.3
     },
     {
       "symbol": "VX/N7",
       "expiration": "2027-07-21",
-      "dte": 201,
+      "dte": 200,
       "price": 21.746
     },
     {
       "symbol": "VX/Q7",
       "expiration": "2027-08-18",
-      "dte": 229,
+      "dte": 228,
       "price": 21.7542
     },
     {
       "symbol": "VX/U7",
       "expiration": "2027-09-15",
-      "dte": 257,
+      "dte": 256,
       "price": 21.975
     }
   ],
