@@ -1,0 +1,30 @@
+<svg width="100%" viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ti de">
+<title id="ti">모델 둘에서 하나로</title>
+<desc id="de">전에는 원문에 충실해야 할 때 Qwen3.8 27B, 빨라야 할 때 Qwen3.6 35B를 골라 썼어요. 이제 로컬은 Qwen4 하나이고, 코딩은 Codex, 예비는 클라우드 Claude Code가 맡아요.</desc>
+<style>
+:root{--card:#ffffff;--fg:#2f2f2c;--mut:#6f6e68;--bd:#ddd9cc;--blue:#2f6fed;--teal:#0d9488;--amber:#d97706;}
+@media (prefers-color-scheme: dark){:root{--card:#1e1e19;--fg:#e8e6df;--mut:#a3a199;--bd:#3a382f;--blue:#7aa5ff;--teal:#4fd1c5;--amber:#fbbf24;}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;fill:var(--fg);}
+.bg{fill:var(--card);stroke:var(--bd)}.t{font-size:14px;font-weight:700}.lb{font-size:12px;font-weight:600}.st{font-size:11px;fill:var(--mut)}.v{font-size:12px;font-weight:700}
+.box{stroke:var(--bd);fill:var(--card)}.sm{font-size:11.5px;font-weight:600}</style>
+<rect class="bg" x="1" y="1" width="678" height="248" rx="10"/>
+<text class="t" x="24" y="34">모델 둘에서 하나로</text>
+<text class="sm" x="24" y="66">전</text>
+<rect x="24" y="76" width="290" height="58" rx="8" style="fill:var(--amber)" opacity="0.18"/>
+<rect x="24" y="76" width="290" height="58" rx="8" fill="none" style="stroke:var(--amber)"/>
+<text class="lb" x="36" y="100">Qwen3.8 27B</text><text class="st" x="36" y="120">원문에 충실해야 할 때</text>
+<rect x="24" y="144" width="290" height="58" rx="8" style="fill:var(--amber)" opacity="0.18"/>
+<rect x="24" y="144" width="290" height="58" rx="8" fill="none" style="stroke:var(--amber)"/>
+<text class="lb" x="36" y="168">Qwen3.6 35B</text><text class="st" x="36" y="188">빨라야 할 때</text>
+<text class="t" x="330" y="146">→</text>
+<text class="sm" x="366" y="66">후</text>
+<rect x="366" y="76" width="290" height="58" rx="8" style="fill:var(--teal)" opacity="0.18"/>
+<rect x="366" y="76" width="290" height="58" rx="8" fill="none" style="stroke:var(--teal)"/>
+<text class="lb" x="378" y="100">Qwen4 35B-A3B · llama.cpp</text><text class="st" x="378" y="120">긴 글 읽기, 검색, OCR, 도면, 사진 검사</text>
+<rect x="366" y="144" width="140" height="58" rx="8" style="fill:var(--blue)" opacity="0.18"/>
+<rect x="366" y="144" width="140" height="58" rx="8" fill="none" style="stroke:var(--blue)"/>
+<text class="lb" x="378" y="168">Codex</text><text class="st" x="378" y="188">코딩</text>
+<rect x="516" y="144" width="140" height="58" rx="8" style="fill:var(--blue)" opacity="0.18"/>
+<rect x="516" y="144" width="140" height="58" rx="8" fill="none" style="stroke:var(--blue)"/>
+<text class="lb" x="528" y="168">Claude Code</text><text class="st" x="528" y="188">예비 (클라우드)</text>
+<text class="st" x="24" y="234">예비 모델을 남기지 않은 이유: 코딩은 Codex가, 로컬이 막히면 클라우드 Claude Code가 받아 줘요.</text></svg>

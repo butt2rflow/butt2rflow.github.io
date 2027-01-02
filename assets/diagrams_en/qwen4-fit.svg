@@ -1,0 +1,22 @@
+<svg width="100%" viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ti de">
+<title id="ti">How a 56B model fits in 24 GB</title>
+<desc id="de">Qwen4-35B-A3B is about 56B including its n-gram table. The Ollama 4-bit file is 36 GB, over a 24 GB GPU. llama.cpp keeps the lookup-only 11.5 GB n-gram table on the SSD and reads only the rows it needs, so the GPU holds 20.5 GB.</desc>
+<style>
+:root{--card:#ffffff;--fg:#2f2f2c;--mut:#6f6e68;--bd:#ddd9cc;--blue:#2f6fed;--teal:#0d9488;--amber:#d97706;--chip:#f3efe4;}
+@media (prefers-color-scheme: dark){:root{--card:#1e1e19;--fg:#e8e6df;--mut:#a3a199;--bd:#3a382f;--blue:#7aa5ff;--teal:#4fd1c5;--amber:#fbbf24;--chip:#26251e;}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;fill:var(--fg);}
+.bg{fill:var(--card);stroke:var(--bd)}.t{font-size:14px;font-weight:700}.lb{font-size:12px;font-weight:600}.st{font-size:11px;fill:var(--mut)}.v{font-size:12px;font-weight:700}
+</style>
+<rect class="bg" x="1" y="1" width="678" height="248" rx="10"/>
+<text class="t" x="24" y="34">How a 56B model fits in 24 GB</text>
+<text class="lb" x="24" y="66">Ollama 4-bit · 36 GB</text>
+<rect x="24" y="74" width="560" height="26" rx="4" style="fill:var(--blue)" opacity="0.5"/>
+<line x1="397" y1="66" x2="397" y2="190" style="stroke:var(--mut)" stroke-dasharray="4 3"/>
+<text class="st" x="403" y="66">24 GB</text>
+<text class="st" x="24" y="118">Does not fit a 24 GB GPU (CPU 39% / GPU 61%)</text>
+<text class="lb" x="24" y="148">llama.cpp UD-IQ4_XS</text>
+<rect x="24" y="156" width="319" height="26" rx="4" style="fill:var(--teal)"/>
+<text class="v" x="32" y="174" style="fill:#fff">GPU 20.5 GB (experts, attention)</text>
+<rect x="363" y="156" width="179" height="26" rx="4" style="fill:var(--amber)" opacity="0.55"/>
+<text class="v" x="371" y="174">SSD 11.5 GB</text>
+<text class="st" x="24" y="228">The n-gram table is lookup-only, so only the rows needed are read from disk</text></svg>

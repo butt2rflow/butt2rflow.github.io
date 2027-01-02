@@ -1,0 +1,57 @@
+{
+  "settlement_date": "2026-12-16",
+  "vix_spot": 23.77,
+  "shape": "contango",
+  "spread_M2_M1": 0.07649999999999935,
+  "contracts": [
+    {
+      "symbol": "VX/F7",
+      "expiration": "2027-01-20",
+      "dte": 34,
+      "price": 22.8234
+    },
+    {
+      "symbol": "VX/G7",
+      "expiration": "2027-02-17",
+      "dte": 62,
+      "price": 22.8999
+    },
+    {
+      "symbol": "VX/H7",
+      "expiration": "2027-03-17",
+      "dte": 90,
+      "price": 22.9691
+    },
+    {
+      "symbol": "VX/J7",
+      "expiration": "2027-04-21",
+      "dte": 125,
+      "price": 23.1995
+    },
+    {
+      "symbol": "VX/K7",
+      "expiration": "2027-05-18",
+      "dte": 152,
+      "price": 23.1168
+    },
+    {
+      "symbol": "VX/M7",
+      "expiration": "2027-06-16",
+      "dte": 181,
+      "price": 23.1153
+    },
+    {
+      "symbol": "VX/N7",
+      "expiration": "2027-07-21",
+      "dte": 216,
+      "price": 23.3575
+    },
+    {
+      "symbol": "VX/Q7",
+      "expiration": "2027-08-18",
+      "dte": 244,
+      "price": 23.35
+    }
+  ],
+  "source": "Cboe CFE settlement CSV"
+}

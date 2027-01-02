@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 279" role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">구멍 번호 없이 튜브 꽂기</title>
+  <desc id="desc">새 튜브를 꽂은 횟수. ACT와 마무리 모델의 시범을 배운 SmolVLA는 70회, ACT는 89회, GR00T 시범을 배운 SmolVLA는 101회다. 모델마다 180번 시험했다.</desc>
+  <style>
+    text { font-family: "IBM Plex Sans KR", "Noto Sans KR", sans-serif; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  </style>
+  <rect width="680" height="279" rx="14" fill="#FAF8F2"/>
+  <text x="28" y="40" text-anchor="start" font-size="25" font-weight="700" style="fill:#18332F">구멍 번호 없이 튜브 꽂기</text>
+  <text x="30" y="78" text-anchor="start" font-size="22" font-weight="700" style="fill:#186E60">아무 구멍에 새 튜브를 꽂은 횟수</text>
+  <text x="30" y="114" text-anchor="start" font-size="19" font-weight="500" style="fill:#18332F">SmolVLA · ACT와 마무리 모델 시범</text>
+  <text x="647" y="114" text-anchor="end" font-size="19" font-weight="700" class="mono" style="fill:#186E60">70/180</text>
+  <rect x="30" y="125" width="618" height="10" rx="5" style="fill:#E4E3D9"/>
+  <rect x="30" y="125" width="240.3" height="10" rx="5" style="fill:#186E60"/>
+  <text x="30" y="172" text-anchor="start" font-size="19" font-weight="500" style="fill:#18332F">ACT 자체 시험</text>
+  <text x="647" y="172" text-anchor="end" font-size="19" font-weight="700" class="mono" style="fill:#186E60">89/180</text>
+  <rect x="30" y="183" width="618" height="10" rx="5" style="fill:#E4E3D9"/>
+  <rect x="30" y="183" width="305.6" height="10" rx="5" style="fill:#186E60"/>
+  <text x="30" y="230" text-anchor="start" font-size="19" font-weight="500" style="fill:#18332F">SmolVLA · GR00T 단독 시범</text>
+  <text x="647" y="230" text-anchor="end" font-size="19" font-weight="700" class="mono" style="fill:#186E60">101/180</text>
+  <rect x="30" y="241" width="618" height="10" rx="5" style="fill:#E4E3D9"/>
+  <rect x="30" y="241" width="346.8" height="10" rx="5" style="fill:#186E60"/>
+</svg>

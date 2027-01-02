@@ -1,0 +1,33 @@
+<svg width="100%" viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ti de">
+<title id="ti">Two sessions sharing one GPU by message</title>
+<desc id="de">A robot-training chain (Isaac) and the local-LLM session agreed the order by message: chain pauses before training, Qwen4 speed test, GPU returned, chain resumes, pauses between evaluations, Qwen4 comparison, returned, resumes, 15-minute test, returned, resumes.</desc>
+<style>
+:root{--card:#ffffff;--fg:#2f2f2c;--mut:#6f6e68;--bd:#ddd9cc;--blue:#2f6fed;--teal:#0d9488;--amber:#d97706;}
+@media (prefers-color-scheme: dark){:root{--card:#1e1e19;--fg:#e8e6df;--mut:#a3a199;--bd:#3a382f;--blue:#7aa5ff;--teal:#4fd1c5;--amber:#fbbf24;}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;fill:var(--fg);}
+.bg{fill:var(--card);stroke:var(--bd)}.t{font-size:14px;font-weight:700}.lb{font-size:12px;font-weight:600}.st{font-size:11px;fill:var(--mut)}.v{font-size:12px;font-weight:700}
+.box{stroke:var(--bd);fill:var(--card)}.sm{font-size:11.5px;font-weight:600}</style>
+<rect class="bg" x="1" y="1" width="678" height="228" rx="10"/>
+<text class="t" x="24" y="34">Two sessions sharing one GPU by message</text>
+<rect x="24" y="80" width="356" height="30" rx="4" style="fill:var(--amber)" opacity="0.85"/>
+<text class="sm" x="30" y="100" style="fill:#fff">demo generation</text>
+<rect x="380" y="140" width="40" height="30" rx="4" style="fill:var(--teal)" opacity="0.85"/>
+<text class="sm" x="386" y="160" style="fill:#fff">speed</text>
+<rect x="419" y="80" width="99" height="30" rx="4" style="fill:var(--amber)" opacity="0.85"/>
+<text class="sm" x="425" y="100" style="fill:#fff">train</text>
+<rect x="518" y="80" width="20" height="30" rx="4" style="fill:var(--amber)" opacity="0.85"/>
+<rect x="538" y="140" width="47" height="30" rx="4" style="fill:var(--teal)" opacity="0.85"/>
+<text class="sm" x="544" y="160" style="fill:#fff">compare</text>
+<rect x="585" y="80" width="24" height="30" rx="4" style="fill:var(--amber)" opacity="0.85"/>
+<rect x="609" y="140" width="12" height="30" rx="4" style="fill:var(--teal)" opacity="0.85"/>
+<rect x="620" y="80" width="36" height="30" rx="4" style="fill:var(--amber)" opacity="0.85"/>
+<text class="st" x="24" y="72">Robot-training chain (Isaac Sim, SmolVLA)</text>
+<text class="st" x="24" y="132">Local-LLM session (Qwen4)</text>
+<line x1="380" y1="112" x2="380" y2="140" style="stroke:var(--mut)" stroke-dasharray="3 3"/>
+<line x1="419" y1="112" x2="419" y2="140" style="stroke:var(--mut)" stroke-dasharray="3 3"/>
+<line x1="538" y1="112" x2="538" y2="140" style="stroke:var(--mut)" stroke-dasharray="3 3"/>
+<line x1="585" y1="112" x2="585" y2="140" style="stroke:var(--mut)" stroke-dasharray="3 3"/>
+<line x1="609" y1="112" x2="609" y2="140" style="stroke:var(--mut)" stroke-dasharray="3 3"/>
+<line x1="620" y1="112" x2="620" y2="140" style="stroke:var(--mut)" stroke-dasharray="3 3"/>
+<text class="st" x="24" y="200">Each dotted line is one message: "paused" → measure → "GPU returned" → resume. Bar lengths are rough.</text>
+<text class="st" x="24" y="218">The next side started only after GPU memory was below 1.2 GB.</text></svg>

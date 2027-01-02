@@ -1,0 +1,33 @@
+<svg width="100%" viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ti de">
+<title id="ti">GPU 한 장을 두 세션이 메시지로 나눠 쓴 하루</title>
+<desc id="de">로봇 학습 체인(Isaac)과 로컬 LLM 세션이 메시지로 순서를 정했어요. 체인은 학습 전에 멈춤, Qwen4 측정, GPU 반납, 체인 재개, 평가 사이에 다시 멈춤, Qwen4 비교, 반납, 재개, 15분 시험, 반납, 재개.</desc>
+<style>
+:root{--card:#ffffff;--fg:#2f2f2c;--mut:#6f6e68;--bd:#ddd9cc;--blue:#2f6fed;--teal:#0d9488;--amber:#d97706;}
+@media (prefers-color-scheme: dark){:root{--card:#1e1e19;--fg:#e8e6df;--mut:#a3a199;--bd:#3a382f;--blue:#7aa5ff;--teal:#4fd1c5;--amber:#fbbf24;}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;fill:var(--fg);}
+.bg{fill:var(--card);stroke:var(--bd)}.t{font-size:14px;font-weight:700}.lb{font-size:12px;font-weight:600}.st{font-size:11px;fill:var(--mut)}.v{font-size:12px;font-weight:700}
+.box{stroke:var(--bd);fill:var(--card)}.sm{font-size:11.5px;font-weight:600}</style>
+<rect class="bg" x="1" y="1" width="678" height="228" rx="10"/>
+<text class="t" x="24" y="34">GPU 한 장을 두 세션이 메시지로 나눠 쓴 하루</text>
+<rect x="24" y="80" width="356" height="30" rx="4" style="fill:var(--amber)" opacity="0.85"/>
+<text class="sm" x="30" y="100" style="fill:#fff">시범 생성</text>
+<rect x="380" y="140" width="40" height="30" rx="4" style="fill:var(--teal)" opacity="0.85"/>
+<text class="sm" x="386" y="160" style="fill:#fff">속도</text>
+<rect x="419" y="80" width="99" height="30" rx="4" style="fill:var(--amber)" opacity="0.85"/>
+<text class="sm" x="425" y="100" style="fill:#fff">학습</text>
+<rect x="518" y="80" width="20" height="30" rx="4" style="fill:var(--amber)" opacity="0.85"/>
+<rect x="538" y="140" width="47" height="30" rx="4" style="fill:var(--teal)" opacity="0.85"/>
+<text class="sm" x="544" y="160" style="fill:#fff">비교</text>
+<rect x="585" y="80" width="24" height="30" rx="4" style="fill:var(--amber)" opacity="0.85"/>
+<rect x="609" y="140" width="12" height="30" rx="4" style="fill:var(--teal)" opacity="0.85"/>
+<rect x="620" y="80" width="36" height="30" rx="4" style="fill:var(--amber)" opacity="0.85"/>
+<text class="st" x="24" y="72">로봇 학습 체인 (Isaac Sim, SmolVLA)</text>
+<text class="st" x="24" y="132">로컬 LLM 세션 (Qwen4)</text>
+<line x1="380" y1="112" x2="380" y2="140" style="stroke:var(--mut)" stroke-dasharray="3 3"/>
+<line x1="419" y1="112" x2="419" y2="140" style="stroke:var(--mut)" stroke-dasharray="3 3"/>
+<line x1="538" y1="112" x2="538" y2="140" style="stroke:var(--mut)" stroke-dasharray="3 3"/>
+<line x1="585" y1="112" x2="585" y2="140" style="stroke:var(--mut)" stroke-dasharray="3 3"/>
+<line x1="609" y1="112" x2="609" y2="140" style="stroke:var(--mut)" stroke-dasharray="3 3"/>
+<line x1="620" y1="112" x2="620" y2="140" style="stroke:var(--mut)" stroke-dasharray="3 3"/>
+<text class="st" x="24" y="200">점선마다 메시지 한 통: "멈춤" → 측정 → "GPU 반납" → 재개. 막대 길이는 대략이에요.</text>
+<text class="st" x="24" y="218">GPU 메모리 1.2 GB 아래를 확인한 뒤에만 다음 쪽이 시작했어요.</text></svg>
